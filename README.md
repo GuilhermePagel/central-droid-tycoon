@@ -2,15 +2,22 @@
 
 Ferramenta de fã para a ilha **Star Wars: Droid Tycoon** do Fortnite (código da ilha `7865-8305-9184`, criada por FOAD). Disponível em português (PT), inglês (EN) e espanhol (ES). Feita por Master Djinn.
 
-- **Versão do site:** v0.4 Beta
+- **Versão do site:** v0.5 Beta
 - **Dados atualizados para a ilha:** v1.41.0, de 26/11/2026
 
-Tudo roda numa página só, sem cadastro:
+Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**:
 
-- **Droidex:** marque as variantes que você já fez de cada um dos 112 droids, como no Droidex do jogo (Padrão a Estelar, as cinco cores de Kyber e Flagelo), e quais saíram impecáveis. Também dá para ler prints do Droidex do jogo.
-- **Renascimentos:** os 40 renascimentos de cada um dos 6 caminhos, com a variante pedida, os chips que faltam, onde o droid volta a ser pedido, as fusões que valem por ele e o que já pode ser vendido.
-- **Controle Flagelo:** os 101 espaços do Scourgedex, os marcos, o contador de prestígios, um plano de fusões em Flagelo que gasta menos chips e a leitura de prints do Scourgedex.
-- **Fusões:** as 28 receitas, com ingredientes separados, fusões fabricadas e favoritas.
+- **Início:** três cards: continuar de onde parou, próximo passo do caminho e Scourgedex da semana.
+- **Droidex:** marque as variantes que você já fez de cada um dos 112 droids, como no Droidex do jogo (Padrão a Estelar, as cinco cores de Kyber e Flagelo). A estrela ao lado do nome marca o droid como impecável. Também dá para ler prints do Droidex do jogo.
+- **Renascimentos:** os 40 renascimentos de cada um dos 6 caminhos, com a variante pedida, os chips que faltam, o plano de chips, onde o droid volta a ser pedido, as fusões que valem por ele e o que já pode ser vendido.
+- **Controle Flagelo:** os 101 espaços do Scourgedex em 5 páginas, com Falta, Tenho e Entregue, as cópias Flagelo e Kyber que cada droid precisa, o plano de cada fusão em Flagelo, os marcos, o contador de prestígios e a leitura de prints.
+- **Em Mais:**
+  - **Inventário:** a base vaga por vaga (setores, saguão, fusões e projetos), com etiquetas curtas e venda por vaga.
+  - **Fusões:** as 28 receitas, com ingredientes separados, fusões fabricadas e favoritas.
+  - **Impecáveis:** os 101 droids e o bônus de renda.
+  - **Almanaque** e **Calculadora da base:** em breve.
+
+A aba aberta fica no endereço da página (por exemplo, `#impecaveis`), então dá para mandar o link direto.
 
 Há dois modos de visualização, escolhidos no topo: **Site** e **App** (mais limpo, com as abas no rodapé, pensado para o celular). No celular, a página pode ser instalada pelo navegador ("Adicionar à tela inicial") e funciona sem internet depois da primeira visita.
 
@@ -28,6 +35,13 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Novidades
 
+- **v0.5 Beta:**
+  - Barra nova com **Início**, **Droidex**, **Renascimentos**, **Controle Flagelo** e **Mais**, nos dois modos. A página abre no Início, e a aba usada por último ganha uma pequena marca.
+  - **Inventário** de volta, vaga por vaga, com siglas (OP01, BT01, AS01, SG01, TQ01, PJ01, CH01, OPbf, OPpc…) e etiquetas (R23, SDEX, FUZ, VND, AMG, PRX). Ele conversa com Renascimentos nos dois sentidos e preenche o Droidex. Vender marca só o droid daquela vaga. Há um botão **Limpar inventário**.
+  - Impecável agora vale para o droid, como no jogo: uma estrela ao lado do nome no Droidex e a nova aba **Impecáveis**, com filtros e o bônus de renda.
+  - **Plano de chips** em Renascimentos, descontando o que já foi feito.
+  - **Controle Flagelo** remodelado: receitas, "Entra em", cópias Flagelo e Kyber por droid, plano dentro de cada fusão, páginas do jogo, novos filtros e aviso de livro completo.
+  - Valores que não puderam ser confirmados aparecem como **valor estimado**.
 - **v0.4 Beta:**
   - A aba Inventário virou **Droidex**: marca as variantes feitas e as impecáveis, com filtros por variante e por raridade. Um botão traz o que estava marcado no inventário antigo (só nesta versão).
   - **Leitura de prints** do Droidex e do Scourgedex (prints de computador, 16:9).
@@ -50,7 +64,7 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Fontes dos dados
 
-Requisitos de renascimento: Tycoon Tools, Droidex (nackz.dev e droidex.dubtrackr.win) e Dilly. Droids, raridades, preços e receitas: SRB Control e DroidIndex. Scourgedex: guia do DroidIndex. Os dados vêm da comunidade e podem mudar com atualizações do jogo.
+Requisitos de renascimento: Tycoon Tools, Droidex (nackz.dev e droidex.dubtrackr.win) e Dilly. Droids, raridades e receitas: DroidIndex. Scourgedex: guia do DroidIndex. Bônus de impecáveis: conferido num print do jogo. Os preços usados para ordenar os projetos do amigo e o último passo dos chips (Estelar → Kyber) são valores estimados. Os dados vêm da comunidade e podem mudar com atualizações do jogo.
 
 ## Aviso
 
