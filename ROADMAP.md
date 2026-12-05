@@ -1,6 +1,6 @@
 # Roadmap: Central Droid Tycoon
 
-Versão atual: **v0.5 Beta**, com dados da ilha v1.41.0.
+Versão atual: **v0.6 Beta**, com dados da ilha v1.42.0.
 
 ## v0.5 Beta: concluída em 01/12/2026
 
@@ -37,34 +37,63 @@ Versão atual: **v0.5 Beta**, com dados da ilha v1.41.0.
 ### Fontes
 - [x] Conferir em outras fontes da comunidade (ou no jogo) todos os números usados pela página e atualizar as citações.
 
-## v0.6 Beta: próxima versão
+## v0.6 Beta: concluída em 05/12/2026
+
+### Atualização na primeira visita
+- [x] O site busca primeiro a versão mais nova quando há internet e usa a cópia guardada só sem conexão. Assim, uma versão nova aparece já na primeira visita, sem precisar abrir duas vezes.
+- [x] Quando chegar uma versão nova, a página recarrega sozinha (ou mostra um aviso com botão para recarregar).
+
+### Progresso do jogador (card principal do Início)
+- [x] Na primeira visita, a página pergunta o total de renascimentos e o total de Super Renascimentos, como nos dois contadores do jogo.
+- [x] Depois, os números se atualizam sozinhos: concluir um renascimento na aba Renascimentos soma no total, e fazer um Super Renascimento pelo botão soma no contador de Super Renascimentos.
+- [x] Botão **Atualizar** para corrigir os dois números à mão.
+- [x] Mais cards no Início: evento de inverno, sexta do Scourge, impecáveis e inventário.
 
 ### Super Renascimento
-- [ ] Botão **Fazer Super Renascimento** na aba Renascimentos, que aparece a partir do nível 12 e com pelo menos um droid Lendário na variante Arco-íris.
-  - Pede confirmação, fecha o caminho atual e abre o próximo (do 6 volta para o 1).
-  - Mostra a lista de projetos para o amigo antes de confirmar.
-  - Pergunta se o inventário deve ser limpo e o zera junto.
-- [ ] Botão para informar o nível atual. Depois, a página soma 1 a cada Super Renascimento feito pelo botão, sem concluir nem desmarcar renascimentos.
+- [x] Botão **Fazer Super Renascimento** na aba Renascimentos, que aparece a partir do nível 12 e com pelo menos um droid Lendário na variante Arco-íris.
+- [x] Abre uma janela só, com a confirmação e a explicação do que acontece:
+  - fecha o caminho atual e abre o próximo (do 6 volta para o 1);
+  - mostra quantos projetos para o amigo ainda não foram marcados como entregues;
+  - avisa que o inventário será limpo, porque o jogo zera a base.
 
 ### Sexta do Scourge
-- [ ] Contagem regressiva até a próxima sexta, que muda para "Acontecendo agora" durante a sexta.
+- [x] Contagem regressiva até a próxima sexta, que muda para "Acontecendo agora" durante a sexta.
   - Aparece no Controle Flagelo e no Início.
   - Confirmar o horário em que a sexta começa e termina no jogo, e conferir de novo a cada versão da Central.
 
-### Tutorial
-- [ ] Três passos na primeira visita: escolha o caminho, marque o que tem, veja o que vender. Dá para pular e rever depois.
-
 ### Busca única
-- [ ] Um campo que procura droids e fusões em todas as abas e mostra onde cada um aparece: renascimentos do caminho, receitas, Scourgedex, Impecáveis, inventário.
+- [x] Um campo que procura droids e fusões em todas as abas e mostra onde cada um aparece: renascimentos do caminho, receitas, Scourgedex, Impecáveis, inventário.
 
-### "Onde está" com botões
-- [ ] Trocar a lista de opções por dois botões: **Montado** (abre o mapa) e **Projeto**.
+### Ilha v1.42.0 e evento de inverno
+- [x] Renascimentos até o nível 50, com os pedidos novos (fusões, cores de Kyber e protocolos).
+- [x] Informações do evento de inverno, do evento B2-EMO e do Calendário do Advento (até 03/01/2027).
+- [x] Dados da ilha atualizados para a v1.42.0.
+
+### Abas "Em breve"
+- [x] Nova Shop e Minha Base aparecem no "Mais" com o selo "Em breve".
+
+## v0.7 Beta: próxima versão
+
+### "Onde está" em um botão só
+- [ ] Um botão único que abre os mapas da base, separados por área, incluindo um mapa para os projetos.
+- [ ] Conversa direto com a aba **Minha Base**, que vai ter as imagens e referências visuais da base.
+
+### Tutorial (dentro do Almanaque)
+- [ ] Fica salvo e acessível pela aba **Almanaque**, que entra com conteúdo na v0.7.
+- [ ] Explica as principais mecânicas do jogo e as ferramentas da Central, não só os três passos do começo.
+- [ ] Dá para pular, ou escolher uma ferramenta específica para ver como funciona.
 
 ## Mais tarde
 
-### Nova Shop
+Abas prometidas, com o selo "Em breve": **Nova Shop** e **Minha Base**.
+
+### Nova Shop (em breve)
 - [ ] Aba para marcar as melhorias compradas na Nova Shop.
 - [ ] As melhorias liberam as vagas que dependem delas no inventário (por exemplo, os 2 tanques de fusão extras). Até lá, todas as vagas aparecem disponíveis, com um aviso.
+
+### Minha Base (em breve)
+- [ ] Imagens e referências visuais da base, área por área, para controle e gestão mais fáceis.
+- [ ] Liga com o "Onde está" e com as vagas do Inventário.
 
 ### Almanaque (conteúdo)
 - [ ] Aba de referência com:

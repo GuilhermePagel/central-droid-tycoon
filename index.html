@@ -683,7 +683,51 @@ button.imp-star:hover { color: var(--gold); }
 .app .seg3 button { min-height: 44px; }
 @media (max-width: 860px) { .tab span { display: none; } }
 .app #pane-imp .tools, .app #pane-stk .tools { position: static; }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+/* ================= v0.6 ================= */
+/* Cores do Kyber nas etiquetas de variante */
+.tk0 { --dot: #e9ecf5; } .tk1 { --dot: #5be04a; } .tk2 { --dot: #22b8ff; } .tk3 { --dot: #9a2cff; } .tk4 { --dot: #ffd42a; }
+.crys { font: 600 13px var(--mono); color: var(--smoke); }
+
+/* Busca única */
+.gsearch { position: relative; }
+.gsearch input { width: 100%; min-height: 42px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.gsearch input:focus { border-color: var(--accent); }
+.gres { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; display: grid; gap: 6px; max-height: 60vh; overflow: auto; padding: 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+.g-row { display: grid; gap: 4px; padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.g-row small { color: var(--muted); font-size: 12px; }
+.g-links { display: flex; flex-wrap: wrap; gap: 4px; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--gold); } to { box-shadow: 0 0 0 3px transparent; } }
+.flash { animation: flash 2.2s ease-out; }
+
+/* Início: progresso e cards novos */
+.hcard.prog { border-top-color: var(--smoke); }
+.hc-pair { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.hc-pair > div { display: grid; }
+.hc-pair small { color: var(--muted); font-size: 12.5px; }
+.hc-in { display: grid; gap: 2px; font-size: 13.5px; }
+.hc-in input { min-height: 42px; padding: 6px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; max-width: 220px; }
+.hcard.evt { border-top-color: #22b8ff; }
+.hcard .opt-row .btn { margin-top: 6px; }
+
+/* Super Renascimento e sexta do Scourge */
+.sr-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--gold); border-radius: 12px; }
+.sexta { padding: 8px 12px; border: 1px dashed var(--scourge); border-radius: 12px; font-size: 14px; color: var(--muted); }
+.sexta.on { border-style: solid; background: var(--scourge-bg); color: var(--scourge); font-weight: 700; }
+
+/* Eventos */
+.evt-box { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid #22b8ff; border-radius: 12px; padding: 16px; }
+.evt-box.sc { border-top-color: var(--scourge); }
+.evt-box ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; max-width: 84ch; }
+.evt-when { font: 700 16px var(--display); color: var(--accent); }
+.adv-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.adv-head b { font: 400 22px var(--brand); color: var(--accent); }
+.adv-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 640px; }
+.adv { min-height: 44px; background: var(--bg); color: var(--ink); border: 1px dashed var(--line); border-radius: 10px; cursor: pointer; font: 700 15px var(--mono); }
+.adv:hover { border-color: var(--accent); }
+.adv.on { background: var(--gold); border: 1px solid var(--gold); color: var(--on-gold); }
+@media (max-width: 560px) { .adv-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } .flash { animation: none; } }
 </style>
 </head>
 <body>
@@ -705,8 +749,8 @@ button.imp-star:hover { color: var(--gold); }
   <section class="mode" aria-labelledby="mode-name">
     <div class="game-ver" title="Versão da ilha no Fortnite para a qual os dados desta página estão atualizados">
       <span>Atualizado para a ilha</span>
-      <b id="game-ver">v1.41.0</b>
-      <span id="game-ver-date">de 26/11/2026</span>
+      <b id="game-ver">v1.42.0</b>
+      <span id="game-ver-date">de 04/12/2026</span>
     </div>
     <div class="mode-id">
       <span class="mode-eyebrow">Ilha do Fortnite</span>
@@ -736,6 +780,10 @@ button.imp-star:hover { color: var(--gold); }
       <button type="button" class="tab" role="tab" id="tab-fla" aria-controls="pane-fla" data-tab="fla"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M12.5 7l-2.5 4 3 2-1.5 4"/></svg><b>Controle Flagelo</b><i class="tab-short">Flagelo</i><span id="tc-fla"></span></button>
       <button type="button" class="tab tab-more" role="tab" id="tab-more" aria-haspopup="dialog" data-tab="more"><svg class="tab-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg><b id="more-label">Mais</b><i class="tab-short" id="more-short">Mais</i><span id="tc-more"></span></button>
     </div>
+    <div class="gsearch">
+      <input type="search" id="gq" placeholder="Buscar droid em todas as abas" aria-label="Buscar droid em todas as abas" autocomplete="off">
+      <div class="gres" id="gres" hidden></div>
+    </div>
     <p class="save" id="save" role="status">Carregando suas marcações…</p>
     <p class="remind" id="bk-remind" hidden><span id="bk-remind-text"></span> <button type="button" class="btn mini primary" id="bk-remind-go">Fazer backup</button> <button type="button" class="btn mini" id="bk-remind-later">Agora não</button></p>
   </nav>
@@ -749,6 +797,21 @@ button.imp-star:hover { color: var(--gold); }
       </div>
     </header>
     <div class="home-cards">
+      <article class="hcard prog" id="hc-prog">
+        <span class="hc-eye">Seu progresso no jogo</span>
+        <div id="hc-prog-view">
+          <div class="hc-pair"><div><b class="hc-big" id="hc-prog-reb">0</b><small>renascimentos no total</small></div><div><b class="hc-big" id="hc-prog-sup">0</b><small>Super Renascimentos</small></div></div>
+          <p id="hc-prog-path"></p>
+          <button type="button" class="btn" id="hc-prog-edit">Atualizar</button>
+        </div>
+        <div id="hc-prog-form" hidden>
+          <p>Informe os dois contadores do jogo. Depois, a página soma sozinha: cada renascimento marcado como concluído e cada Super Renascimento feito pelo botão.</p>
+          <label class="hc-in">Renascimentos no total <input type="number" id="hc-prog-in-reb" min="0" inputmode="numeric"></label>
+          <label class="hc-in">Super Renascimentos <input type="number" id="hc-prog-in-sup" min="0" inputmode="numeric"></label>
+          <button type="button" class="btn primary" id="hc-prog-save">Salvar</button>
+          <span class="save bad" id="hc-prog-msg" role="status"></span>
+        </div>
+      </article>
       <article class="hcard" id="hc-last">
         <span class="hc-eye">Continuar de onde parou</span>
         <b class="hc-big" id="hc-last-tab"></b>
@@ -768,6 +831,30 @@ button.imp-star:hover { color: var(--gold); }
         <p id="hc-sdex-text"></p>
         <ul class="hc-list" id="hc-sdex-list"></ul>
         <button type="button" class="btn primary" id="hc-sdex-go">Abrir Controle Flagelo</button>
+      </article>
+      <article class="hcard evt" id="hc-evt">
+        <span class="hc-eye">Evento de inverno</span>
+        <b class="hc-big" id="hc-evt-adv"></b>
+        <p id="hc-evt-when"></p>
+        <div class="opt-row"><button type="button" class="btn primary" id="hc-evt-today">Peguei o presente de hoje</button><button type="button" class="btn" id="hc-evt-go">Abrir Eventos</button></div>
+      </article>
+      <article class="hcard sc" id="hc-sexta">
+        <span class="hc-eye">Sexta do Scourge</span>
+        <b class="hc-big" id="hc-sexta-n"></b>
+        <p id="hc-sexta-text"></p>
+        <button type="button" class="btn" id="hc-sexta-go">Abrir Controle Flagelo</button>
+      </article>
+      <article class="hcard" id="hc-imp">
+        <span class="hc-eye">Impecáveis</span>
+        <b class="hc-big" id="hc-imp-n"></b>
+        <p id="hc-imp-text"></p>
+        <button type="button" class="btn" id="hc-imp-go">Abrir Impecáveis</button>
+      </article>
+      <article class="hcard" id="hc-stk">
+        <span class="hc-eye">Inventário</span>
+        <b class="hc-big" id="hc-stk-n"></b>
+        <ul class="hc-list" id="hc-stk-list"></ul>
+        <button type="button" class="btn" id="hc-stk-go">Abrir Inventário</button>
       </article>
     </div>
   </div>
@@ -838,11 +925,12 @@ button.imp-star:hover { color: var(--gold); }
         <p class="cycle-note" id="cycle-note"></p>
       </div>
       <div class="stats">
-        <div class="stat ok"><b id="s-done">0/40</b><span>renascimentos concluídos</span></div>
+        <div class="stat ok"><b id="s-done">0/50</b><span>renascimentos concluídos</span></div>
         <div class="stat"><b id="s-next">R1</b><span id="s-next-sub">próximo</span></div>
         <div class="stat"><b id="s-ready">0/3</b><span>droids prontos para o próximo</span></div>
         <div class="stat warn"><b id="s-sell">0</b><span>droids para vender agora</span></div>
       </div>
+      <div class="sr-bar" id="sr-bar" hidden><button type="button" class="btn primary" id="sr-btn">Fazer Super Renascimento</button><span class="hidden-note">Liberado: renascimento 12 concluído e um Lendário Arco-íris no inventário.</span></div>
       <p class="cele" id="ren-cele" hidden><img class="mascot" data-mascot="joinha" alt=""><span>Caminho concluído! Você chegou à meta deste caminho.</span></p>
     </header>
 
@@ -979,6 +1067,7 @@ button.imp-star:hover { color: var(--gold); }
         <div class="stat ok"><b id="fla-prestige">0</b><span>prestígios feitos (Hive Mind +1 cada)</span></div>
       </div>
       <p class="cele" id="fla-cele" hidden><img class="mascot" data-mascot="mindblown" alt=""><span>Livro completo: prestigie nesta sexta.</span></p>
+      <p class="sexta" id="fla-sexta"></p>
     </header>
 
     <section class="block" aria-labelledby="marks-title">
@@ -1055,6 +1144,7 @@ button.imp-star:hover { color: var(--gold); }
         <li><strong>Entrega:</strong> consome o droid e pode ser feita em qualquer dia. O prestígio só acontece numa sexta-feira, com o livro cheio, falando com o Scourge nos arredores do mapa.</li>
         <li><strong>Prestígio:</strong> dá +1 de Hive Mind permanente e 500 Cristais Nova, e esvazia o Scourgedex para recomeçar. Os prêmios dos marcos só vêm na primeira vez.</li>
         <li><strong>Icônicos:</strong> ficam de fora. 112 droids no total, menos 11 icônicos, dá os 101 espaços do livro.</li>
+        <li><strong>Sexta do Scourge:</strong> pelo horário da comunidade, vai de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado: confira no jogo.</li>
         <li><strong>Fonte única:</strong> a regra de sexta, os marcos e a regra da fusão vêm de um guia de fã. Confira no jogo.</li>
         <li><strong>Prestígios:</strong> use + e − para acertar o contador quando você já tinha prestigiado antes de usar esta página.</li>
         <li><strong>Cópias:</strong> cada droid precisa de um Flagelo para a entrega e de mais um para cada fusão em que ele vai em Flagelo. Nas fusões em Flagelo, os outros ingredientes vão em Kyber (qualquer cor, mesmo ainda não ativado), e essas cópias não entram na conta de Flagelo. Dá para ajustar a quantidade com − e +.</li>
@@ -1202,6 +1292,62 @@ button.imp-star:hover { color: var(--gold); }
     </details>
   </div>
 
+  <!-- ================= Eventos ================= -->
+  <div class="pane" id="pane-evt" role="tabpanel" aria-label="Eventos">
+    <header class="top">
+      <div class="top-text">
+        <h1>Eventos</h1>
+        <p class="lede">Eventos em andamento na ilha e a sexta do Scourge. Datas e horários aparecem no horário do seu aparelho.</p>
+      </div>
+    </header>
+    <section class="evt-box">
+      <h2>Evento de inverno e evento B2-EMO</h2>
+      <p class="evt-when" id="evt-when"></p>
+      <p class="hidden-note" id="evt-dates"></p>
+      <ul>
+        <li><strong>Calendário do Advento:</strong> 20 presentes, um por dia de login, até domingo, 03/01/2027. Retire o presente na Winter Station e jogue-o no chão para abrir.</li>
+        <li><strong>O que pode vir:</strong> moedas, trajes de icônicos, consumíveis e a chance de pacotes da Cantina Shop.</li>
+        <li><strong>Trajes de inverno:</strong> 11 trajes novos para os icônicos.</li>
+        <li><strong>B2-EMO:</strong> chega junto com o evento de inverno.</li>
+        <li>O desenvolvedor adiantou o evento em um dia por causa de uma manutenção.</li>
+      </ul>
+      <div class="adv-head"><h3>Calendário do Advento</h3><b id="adv-count">0/20</b><button type="button" class="btn primary" id="adv-today">Peguei o presente de hoje</button></div>
+      <div class="adv-grid" id="adv-grid"></div>
+      <p class="hidden-note">Toque num número para marcar ou desmarcar um presente.</p>
+    </section>
+    <section class="evt-box sc">
+      <h2>Sexta do Scourge</h2>
+      <p class="evt-when" id="evt-sexta"></p>
+      <p class="hidden-note">Horário da comunidade: de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado: confira no jogo.</p>
+    </section>
+    <details class="notes fold">
+      <summary><h2>Novidades da ilha v1.42.0</h2><span class="fold-btn" aria-hidden="true"><span class="when-closed">Mostrar</span><span class="when-open">Recolher</span></span></summary>
+      <ul>
+        <li><strong>Renascimentos até o nível 50:</strong> 10 níveis novos, com pedidos de fusões, cores de Kyber e protocolos. Chegar ao 50 pela primeira vez dá uma pintura de base exclusiva.</li>
+        <li><strong>Nova Shop:</strong> rolagem automática de Kyber e de característica. Escolha a característica e a rolagem segue até acertar ou acabar o saldo.</li>
+        <li><strong>Fusões:</strong> droids de fusão podem sair de qualquer fusão de resultado aleatório.</li>
+        <li><strong>Passes de evento:</strong> o bônus de 2x de progresso vale também para o progresso já feito.</li>
+        <li><strong>Fonte:</strong> notas da versão no Discord oficial, lidas numa cópia da comunidade. Confira no jogo.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- ================= Nova Shop e Minha Base (em breve) ================= -->
+  <div class="pane" id="pane-shop" role="tabpanel" aria-label="Nova Shop">
+    <header class="top"><div class="top-text">
+      <h1>Nova Shop <span class="soon">Em breve</span></h1>
+      <p class="lede">Marque as melhorias que você comprou na Nova Shop. Elas vão liberar no Inventário as vagas que dependem delas, como os tanques de fusão extras, as estações de chips e as vagas de projeto.</p>
+    </div></header>
+    <p class="empty"><img class="mascot" data-mascot="joinha" alt="">Esta aba ainda está sendo preparada.</p>
+  </div>
+  <div class="pane" id="pane-base" role="tabpanel" aria-label="Minha Base">
+    <header class="top"><div class="top-text">
+      <h1>Minha Base <span class="soon">Em breve</span></h1>
+      <p class="lede">Imagens e referências visuais da base, área por área, ligadas às vagas do Inventário e ao botão "Onde está".</p>
+    </div></header>
+    <p class="empty"><img class="mascot" data-mascot="joinha" alt="">Esta aba ainda está sendo preparada.</p>
+  </div>
+
   <!-- ================= Almanaque (em breve) ================= -->
   <div class="pane" id="pane-alm" role="tabpanel" aria-label="Almanaque">
     <header class="top">
@@ -1243,7 +1389,7 @@ button.imp-star:hover { color: var(--gold); }
 
   <footer class="site-foot">
     <span id="privacy">Suas marcações são privadas: só a sua conta vê.</span>
-    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.5 Beta</span></span>
+    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.6 Beta</span></span>
   </footer>
 </div>
 
@@ -1940,7 +2086,95 @@ const I18N = {
 "Isso apaga deste caminho as fusões montadas, os renascimentos concluídos, os droids vendidos e os projetos marcados como entregues ao amigo, e a meta volta para o nível 40. O inventário, os outros caminhos, o Droidex e o Scourgedex não mudam. Logo depois, um aviso deixa desfazer.": "This clears this path's built fusions, completed rebirths, sold droids and blueprints marked as given to a friend, and the goal goes back to level 40. The inventory, the other paths, the Droidex and the Scourgedex don't change. Right after, a notice lets you undo.",
 "Pré v0.5 Beta": "Pre v0.5 Beta",
 "Projetos guardados não contam para os renascimentos até serem montados. As 9 vagas de projeto são desbloqueadas na Nova Shop.": "Stored blueprints don't count for rebirths until they're built. The 9 blueprint slots are unlocked in the Nova Shop.",
-"Abrir o Inventário": "Open Inventory"
+"Abrir o Inventário": "Open Inventory",
+"Buscar droid em todas as abas": "Search a droid in every tab",
+"Seu progresso no jogo": "Your progress in the game",
+"renascimentos no total": "rebirths in total",
+"Super Renascimentos": "Super Rebirths",
+"Atualizar": "Update",
+"Informe os dois contadores do jogo. Depois, a página soma sozinha: cada renascimento marcado como concluído e cada Super Renascimento feito pelo botão.": "Enter the game's two counters. After that, the page adds up on its own: each rebirth marked as completed and each Super Rebirth done with the button.",
+"Renascimentos no total": "Rebirths in total",
+"Salvar": "Save",
+"Evento de inverno": "Winter event",
+"Peguei o presente de hoje": "I got today's gift",
+"Abrir Eventos": "Open Events",
+"Sexta do Scourge": "Scourge Friday",
+"Abrir Impecáveis": "Open Flawless",
+"Abrir Inventário": "Open Inventory",
+"Fazer Super Renascimento": "Do a Super Rebirth",
+"Liberado: renascimento 12 concluído e um Lendário Arco-íris no inventário.": "Unlocked: rebirth 12 completed and a Rainbow Legendary in the inventory.",
+"<strong>Sexta do Scourge:</strong> pelo horário da comunidade, vai de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado: confira no jogo.": "<strong>Scourge Friday:</strong> by the community's timing, it runs from Thursday 7 PM to Friday 7 PM Pacific time (Friday 03:00 to Saturday 03:00 UTC). Estimated value: check in the game.",
+"Eventos": "Events",
+"Eventos em andamento na ilha e a sexta do Scourge. Datas e horários aparecem no horário do seu aparelho.": "Events running on the island and Scourge Friday. Dates and times show in your device's time zone.",
+"Evento de inverno e evento B2-EMO": "Winter event and B2-EMO event",
+"<strong>Calendário do Advento:</strong> 20 presentes, um por dia de login, até domingo, 03/01/2027. Retire o presente na Winter Station e jogue-o no chão para abrir.": "<strong>Advent Calendar:</strong> 20 gifts, one per day you log in, until Sunday, Jan 3, 2027. Pick up the gift at the Winter Station and throw it on the ground to open it.",
+"<strong>O que pode vir:</strong> moedas, trajes de icônicos, consumíveis e a chance de pacotes da Cantina Shop.": "<strong>What can drop:</strong> currencies, Iconic costumes, consumables and a chance at Cantina Shop bundles.",
+"<strong>Trajes de inverno:</strong> 11 trajes novos para os icônicos.": "<strong>Winter costumes:</strong> 11 new costumes for the Iconics.",
+"<strong>B2-EMO:</strong> chega junto com o evento de inverno.": "<strong>B2-EMO:</strong> arrives together with the winter event.",
+"O desenvolvedor adiantou o evento em um dia por causa de uma manutenção.": "The developer moved the event one day earlier because of maintenance.",
+"Calendário do Advento": "Advent Calendar",
+"Toque num número para marcar ou desmarcar um presente.": "Tap a number to mark or unmark a gift.",
+"Horário da comunidade: de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado: confira no jogo.": "Community timing: Thursday 7 PM to Friday 7 PM Pacific time (Friday 03:00 to Saturday 03:00 UTC). Estimated value: check in the game.",
+"Novidades da ilha v1.42.0": "What's new in island v1.42.0",
+"<strong>Renascimentos até o nível 50:</strong> 10 níveis novos, com pedidos de fusões, cores de Kyber e protocolos. Chegar ao 50 pela primeira vez dá uma pintura de base exclusiva.": "<strong>Rebirths up to level 50:</strong> 10 new levels, with requests for fusions, Kyber colors and protocol droids. Reaching 50 for the first time gives an exclusive base paint.",
+"<strong>Nova Shop:</strong> rolagem automática de Kyber e de característica. Escolha a característica e a rolagem segue até acertar ou acabar o saldo.": "<strong>Nova Shop:</strong> Kyber and Trait Auto Roll. Choose the trait and it keeps rolling until it hits or you run out of balance.",
+"<strong>Fusões:</strong> droids de fusão podem sair de qualquer fusão de resultado aleatório.": "<strong>Fusions:</strong> fusion droids can come from any random-result fusion.",
+"<strong>Passes de evento:</strong> o bônus de 2x de progresso vale também para o progresso já feito.": "<strong>Event passes:</strong> the 2x progress bonus also applies to progress already made.",
+"<strong>Fonte:</strong> notas da versão no Discord oficial, lidas numa cópia da comunidade. Confira no jogo.": "<strong>Source:</strong> patch notes on the official Discord, read from a community copy. Check in the game.",
+"Nova Shop": "Nova Shop",
+"Marque as melhorias que você comprou na Nova Shop. Elas vão liberar no Inventário as vagas que dependem delas, como os tanques de fusão extras, as estações de chips e as vagas de projeto.": "Mark the upgrades you bought in the Nova Shop. They will unlock the Inventory slots that depend on them, such as the extra fusion tanks, the chip stations and the blueprint slots.",
+"Minha Base": "My Base",
+"Imagens e referências visuais da base, área por área, ligadas às vagas do Inventário e ao botão \"Onde está\".": "Images and visual references of the base, area by area, linked to the Inventory slots and the \"Where is it\" button.",
+"Kyber Base (não ativado)": "Base Kyber (not activated)",
+"Inventário, Eventos e mais": "Inventory, Events and more",
+" concluídos": " completed",
+" Níveis 41 a 50: copiados da tela do jogo na v1.42.0.": " Levels 41 to 50: copied from the game screen in v1.42.0.",
+" Cristais Nova": " Nova Crystals",
+"Falta ativar o Kyber na bancada do Huyang: precisa ser ": "Activate the Kyber at Huyang's workbench: it needs to be ",
+" ou superior": " or higher",
+"Falta trocar a cor para ": "Change the color to ",
+" ou superior (Cristais Kyber)": " or higher (Kyber Crystals)",
+"Você sai do caminho ": "You leave path ",
+" e começa o caminho ": " and start path ",
+". No jogo, o Super Renascimento apaga droids, créditos e a base.": ". In the game, a Super Rebirth wipes droids, credits and the base.",
+"Em que nível você fez?": "At which level did you do it?",
+"No nível ": "At level ",
+", o último marcado aqui": ", the last one marked here",
+"Em outro nível:": "At another level:",
+"Nível em que você fez o Super Renascimento": "Level where you did the Super Rebirth",
+"Se for um nível acima do último marcado, os renascimentos que faltam marcar até ele entram como concluídos e somam no seu total.": "If it's above the last level marked, the rebirths not marked up to it are counted as completed and added to your total.",
+"Antes de confirmar": "Before you confirm",
+"Projetos para o amigo ainda não marcados como entregues: ": "Blueprints for a friend not marked as given yet: ",
+"Todos os projetos para o amigo estão marcados como entregues.": "All blueprints for a friend are marked as given.",
+"O inventário será limpo, porque o jogo zera a base.": "The inventory will be cleared, because the game wipes the base.",
+"O contador de Super Renascimentos sobe 1.": "The Super Rebirth counter goes up by 1.",
+"Confirmar Super Renascimento": "Confirm Super Rebirth",
+"Super Renascimento: caminho ": "Super Rebirth: path ",
+"Super Renascimento feito. Agora você está no caminho ": "Super Rebirth done. You're now on path ",
+"d ": "d ",
+"Sexta do Scourge acontecendo agora: termina em ": "Scourge Friday is on now: it ends in ",
+"Próxima sexta do Scourge em ": "Next Scourge Friday in ",
+" até ": " to ",
+"Presente ": "Gift ",
+" do Calendário do Advento marcado.": " of the Advent Calendar marked.",
+"Começa em ": "Starts in ",
+"Termina em ": "Ends in ",
+"Evento encerrado.": "Event over.",
+": pego": ": collected",
+": ainda não pego": ": not collected yet",
+"Presente de hoje já marcado": "Today's gift already marked",
+"Nenhum droid com esse nome.": "No droid with that name.",
+" renascimentos marcados": " rebirths marked",
+"Calendário do Advento: ": "Advent Calendar: ",
+"Acontecendo agora": "On now",
+"Bônus de renda: ": "Income bonus: ",
+" · faltam ": " · ",
+" para ": " more to ",
+" vagas livres no saguão": " free lobby slots",
+"Para vender (VND): ": "To sell (VND): ",
+"Projetos para o amigo (AMG): ": "Blueprints for a friend (AMG): ",
+"Informe os dois números, como aparecem no jogo.": "Enter both numbers, as they appear in the game.",
+"Pré v0.6 Beta": "Pre v0.6 Beta"
 },
 "es": {
 "Versão da ilha no Fortnite para a qual os dados desta página estão atualizados": "Versión de la isla de Fortnite con la que están actualizados los datos de esta página",
@@ -2617,7 +2851,95 @@ const I18N = {
 "Isso apaga deste caminho as fusões montadas, os renascimentos concluídos, os droids vendidos e os projetos marcados como entregues ao amigo, e a meta volta para o nível 40. O inventário, os outros caminhos, o Droidex e o Scourgedex não mudam. Logo depois, um aviso deixa desfazer.": "Esto borra de este camino las fusiones montadas, los renacimientos completados, los droids vendidos y los planos marcados como entregados al amigo, y la meta vuelve al nivel 40. El inventario, los otros caminos, el Droidex y el Scourgedex no cambian. Justo después, un aviso permite deshacer.",
 "Pré v0.5 Beta": "Pre v0.5 Beta",
 "Projetos guardados não contam para os renascimentos até serem montados. As 9 vagas de projeto são desbloqueadas na Nova Shop.": "Los planos guardados no cuentan para los renacimientos hasta que se montan. Los 9 espacios de plano se desbloquean en la Nova Shop.",
-"Abrir o Inventário": "Abrir el Inventario"
+"Abrir o Inventário": "Abrir el Inventario",
+"Buscar droid em todas as abas": "Buscar droid en todas las pestañas",
+"Seu progresso no jogo": "Tu progreso en el juego",
+"renascimentos no total": "renacimientos en total",
+"Super Renascimentos": "Super Renacimientos",
+"Atualizar": "Actualizar",
+"Informe os dois contadores do jogo. Depois, a página soma sozinha: cada renascimento marcado como concluído e cada Super Renascimento feito pelo botão.": "Indica los dos contadores del juego. Después, la página suma sola: cada renacimiento marcado como completado y cada Super Renacimiento hecho con el botón.",
+"Renascimentos no total": "Renacimientos en total",
+"Salvar": "Guardar",
+"Evento de inverno": "Evento de invierno",
+"Peguei o presente de hoje": "Recogí el regalo de hoy",
+"Abrir Eventos": "Abrir Eventos",
+"Sexta do Scourge": "Viernes del Scourge",
+"Abrir Impecáveis": "Abrir Impecables",
+"Abrir Inventário": "Abrir Inventario",
+"Fazer Super Renascimento": "Hacer Super Renacimiento",
+"Liberado: renascimento 12 concluído e um Lendário Arco-íris no inventário.": "Desbloqueado: renacimiento 12 completado y un Legendario Arcoíris en el inventario.",
+"<strong>Sexta do Scourge:</strong> pelo horário da comunidade, vai de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado: confira no jogo.": "<strong>Viernes del Scourge:</strong> según el horario de la comunidad, va del jueves 19 h al viernes 19 h, hora del Pacífico (viernes 03:00 a sábado 03:00 UTC). Valor estimado: revísalo en el juego.",
+"Eventos": "Eventos",
+"Eventos em andamento na ilha e a sexta do Scourge. Datas e horários aparecem no horário do seu aparelho.": "Eventos en curso en la isla y el viernes del Scourge. Las fechas y horas aparecen en la hora de tu dispositivo.",
+"Evento de inverno e evento B2-EMO": "Evento de invierno y evento B2-EMO",
+"<strong>Calendário do Advento:</strong> 20 presentes, um por dia de login, até domingo, 03/01/2027. Retire o presente na Winter Station e jogue-o no chão para abrir.": "<strong>Calendario de Adviento:</strong> 20 regalos, uno por día de conexión, hasta el domingo 03/01/2027. Recoge el regalo en la Winter Station y tíralo al suelo para abrirlo.",
+"<strong>O que pode vir:</strong> moedas, trajes de icônicos, consumíveis e a chance de pacotes da Cantina Shop.": "<strong>Qué puede salir:</strong> monedas, trajes de icónicos, consumibles y la posibilidad de paquetes de la Cantina Shop.",
+"<strong>Trajes de inverno:</strong> 11 trajes novos para os icônicos.": "<strong>Trajes de invierno:</strong> 11 trajes nuevos para los icónicos.",
+"<strong>B2-EMO:</strong> chega junto com o evento de inverno.": "<strong>B2-EMO:</strong> llega junto con el evento de invierno.",
+"O desenvolvedor adiantou o evento em um dia por causa de uma manutenção.": "El desarrollador adelantó el evento un día por un mantenimiento.",
+"Calendário do Advento": "Calendario de Adviento",
+"Toque num número para marcar ou desmarcar um presente.": "Toca un número para marcar o desmarcar un regalo.",
+"Horário da comunidade: de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado: confira no jogo.": "Horario de la comunidad: del jueves 19 h al viernes 19 h, hora del Pacífico (viernes 03:00 a sábado 03:00 UTC). Valor estimado: revísalo en el juego.",
+"Novidades da ilha v1.42.0": "Novedades de la isla v1.42.0",
+"<strong>Renascimentos até o nível 50:</strong> 10 níveis novos, com pedidos de fusões, cores de Kyber e protocolos. Chegar ao 50 pela primeira vez dá uma pintura de base exclusiva.": "<strong>Renacimientos hasta el nivel 50:</strong> 10 niveles nuevos, con pedidos de fusiones, colores de Kyber y protocolos. Llegar al 50 por primera vez da una pintura de base exclusiva.",
+"<strong>Nova Shop:</strong> rolagem automática de Kyber e de característica. Escolha a característica e a rolagem segue até acertar ou acabar o saldo.": "<strong>Nova Shop:</strong> tirada automática de Kyber y de rasgo. Elige el rasgo y sigue tirando hasta acertar o quedarte sin saldo.",
+"<strong>Fusões:</strong> droids de fusão podem sair de qualquer fusão de resultado aleatório.": "<strong>Fusiones:</strong> los droids de fusión pueden salir de cualquier fusión de resultado aleatorio.",
+"<strong>Passes de evento:</strong> o bônus de 2x de progresso vale também para o progresso já feito.": "<strong>Pases de evento:</strong> el bono de 2x de progreso vale también para el progreso ya hecho.",
+"<strong>Fonte:</strong> notas da versão no Discord oficial, lidas numa cópia da comunidade. Confira no jogo.": "<strong>Fuente:</strong> notas de la versión en el Discord oficial, leídas en una copia de la comunidad. Revísalo en el juego.",
+"Nova Shop": "Nova Shop",
+"Marque as melhorias que você comprou na Nova Shop. Elas vão liberar no Inventário as vagas que dependem delas, como os tanques de fusão extras, as estações de chips e as vagas de projeto.": "Marca las mejoras que compraste en la Nova Shop. Desbloquearán en el Inventario los espacios que dependen de ellas, como los tanques de fusión extra, las estaciones de chips y los espacios de plano.",
+"Minha Base": "Mi Base",
+"Imagens e referências visuais da base, área por área, ligadas às vagas do Inventário e ao botão \"Onde está\".": "Imágenes y referencias visuales de la base, área por área, ligadas a los espacios del Inventario y al botón \"Dónde está\".",
+"Kyber Base (não ativado)": "Kyber Base (no activado)",
+"Inventário, Eventos e mais": "Inventario, Eventos y más",
+" concluídos": " completados",
+" Níveis 41 a 50: copiados da tela do jogo na v1.42.0.": " Niveles 41 a 50: copiados de la pantalla del juego en la v1.42.0.",
+" Cristais Nova": " Cristales Nova",
+"Falta ativar o Kyber na bancada do Huyang: precisa ser ": "Falta activar el Kyber en el banco de Huyang: debe ser ",
+" ou superior": " o superior",
+"Falta trocar a cor para ": "Falta cambiar el color a ",
+" ou superior (Cristais Kyber)": " o superior (Cristales Kyber)",
+"Você sai do caminho ": "Sales del camino ",
+" e começa o caminho ": " y empiezas el camino ",
+". No jogo, o Super Renascimento apaga droids, créditos e a base.": ". En el juego, el Super Renacimiento borra droids, créditos y la base.",
+"Em que nível você fez?": "¿En qué nivel lo hiciste?",
+"No nível ": "En el nivel ",
+", o último marcado aqui": ", el último marcado aquí",
+"Em outro nível:": "En otro nivel:",
+"Nível em que você fez o Super Renascimento": "Nivel en el que hiciste el Super Renacimiento",
+"Se for um nível acima do último marcado, os renascimentos que faltam marcar até ele entram como concluídos e somam no seu total.": "Si es un nivel por encima del último marcado, los renacimientos sin marcar hasta él cuentan como completados y suman en tu total.",
+"Antes de confirmar": "Antes de confirmar",
+"Projetos para o amigo ainda não marcados como entregues: ": "Planos para el amigo aún no marcados como entregados: ",
+"Todos os projetos para o amigo estão marcados como entregues.": "Todos los planos para el amigo están marcados como entregados.",
+"O inventário será limpo, porque o jogo zera a base.": "El inventario se vaciará, porque el juego borra la base.",
+"O contador de Super Renascimentos sobe 1.": "El contador de Super Renacimientos sube 1.",
+"Confirmar Super Renascimento": "Confirmar Super Renacimiento",
+"Super Renascimento: caminho ": "Super Renacimiento: camino ",
+"Super Renascimento feito. Agora você está no caminho ": "Super Renacimiento hecho. Ahora estás en el camino ",
+"d ": "d ",
+"Sexta do Scourge acontecendo agora: termina em ": "Viernes del Scourge en curso: termina en ",
+"Próxima sexta do Scourge em ": "Próximo viernes del Scourge en ",
+" até ": " hasta ",
+"Presente ": "Regalo ",
+" do Calendário do Advento marcado.": " del Calendario de Adviento marcado.",
+"Começa em ": "Empieza en ",
+"Termina em ": "Termina en ",
+"Evento encerrado.": "Evento terminado.",
+": pego": ": recogido",
+": ainda não pego": ": aún no recogido",
+"Presente de hoje já marcado": "Regalo de hoy ya marcado",
+"Nenhum droid com esse nome.": "Ningún droid con ese nombre.",
+" renascimentos marcados": " renacimientos marcados",
+"Calendário do Advento: ": "Calendario de Adviento: ",
+"Acontecendo agora": "En curso",
+"Bônus de renda: ": "Bono de ingresos: ",
+" · faltam ": " · faltan ",
+" para ": " para ",
+" vagas livres no saguão": " espacios libres en el vestíbulo",
+"Para vender (VND): ": "Para vender (VND): ",
+"Projetos para o amigo (AMG): ": "Planos para el amigo (AMG): ",
+"Informe os dois números, como aparecem no jogo.": "Indica los dos números, como aparecen en el juego.",
+"Pré v0.6 Beta": "Pre v0.6 Beta"
 }
 };
 const LANGS = { pt: "pt-BR", en: "en-US", es: "es" };
@@ -2647,6 +2969,14 @@ document.documentElement.lang = LANGS[LANG];
 /* ================= Dados ================= */
 const TIERS = [T("Padrão"), T("Ouro"), T("Diamante"), T("Arco-íris"), "Beskar", T("Galáctico"), T("Estelar"), "Kyber", T("Flagelo")];
 const KYBER = 7, FLAGELO = 8;
+// Kyber Base é o Kyber ainda não ativado; um pedido "Kyber" vale Verde ou superior.
+const TIER_OPTS = [0, 1, 2, 3, 4, 5, 6, 7, 7.1, 7.2, 7.3, 7.4, 8];
+const KY_NAMES = { 7: T("Kyber Base (não ativado)"), 7.1: T("Kyber Verde"), 7.2: T("Kyber Azul"), 7.3: T("Kyber Roxo"), 7.4: T("Kyber Amarelo") };
+const tierName = t => KY_NAMES[t] || TIERS[t];
+const isRank = v => TIER_OPTS.includes(v);
+const tierClass = t => t >= 7 && t < 8 ? "tk" + Math.round((t - 7) * 10) : "t" + t;
+const varOfTier = t => t === FLAGELO ? 12 : t >= 7 ? 7 + Math.round((t - 7) * 10) : t;   // variante de Renascimentos -> variante do Droidex
+const MAXN = 50;
 const RARITY_NAMES = [T("Comum"), T("Raro"), T("Épico"), T("Lendário"), T("Mítico")];
 const RCOLOR = ["--r-comum", "--r-raro", "--r-epico", "--r-lendario", "--r-mitico"];
 // Droids de projeto por raridade e tipo.
@@ -2706,6 +3036,7 @@ const FUSION_LIST = [
 const RARITY = {};
 BASE.forEach((g, r) => Object.values(g).forEach(list => list.forEach(d => { RARITY[d] = r; })));
 PROTOCOL.forEach(([d, r]) => { RARITY[d] = r; });
+FUSION_LIST.forEach(([d, r]) => { RARITY[d] = r; });   // desde a v1.41.0, fusões também sobem com chips
 // Preço aproximado: preço base × multiplicador da raridade escolhida (Base … Kyber), tirado de Gonk, EG-58, KT, PLNK e KX.
 const BASE_COST = [3e3, 1.6e5, 4.2e6, 3.1e7, 2.5e8];
 const MYTHIC_BASE = { "Snow Mouse": 1.8e8, "RIC": 2.04e8, "RIC-1200": 2.28e8, "LEP": 2.52e8, "Loadlifter": 3e8, "DRFT-R": 2.28e8, "MO-TRAK": 3e8, "TRI-TEK": 2.52e8, "CYCLENS": 1.8e8, "KX": 3e8, "IG": 2.28e8 };
@@ -2737,14 +3068,14 @@ const chipText = n => n === 0 ? T("nenhum chip") : fmtInt(n) + (n === 1 ? " chip
 function droidValue(d, t) {
   const r = RARITY[d] ?? 2;
   const base = r === 4 && MYTHIC_BASE[d] ? MYTHIC_BASE[d] : BASE_COST[r];
-  return base * TIER_MULT[r][Math.min(t, KYBER)];
+  return base * TIER_MULT[r][Math.min(Math.floor(t), KYBER)];
 }
 function fmtCredits(v) {
-  const units = [[1e15, "Qa"], [1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
+  const units = [[1e18, "Qt"], [1e15, "Qa"], [1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
   for (const [u, s] of units) if (v >= u) { const x = v / u; return (x >= 100 ? Math.round(x) : Math.round(x * 10) / 10).toString().replace(".", LANG === "en" ? "." : ",") + s; }
   return String(Math.round(v));
 }
-const CREDITS = ["10K", "150K", "975K", "2,95M", "5,35M", "9,85M", "14,5M", "36M", "89M", "220M", "550M", "1,36B", "3,40B", "8,45B", "21B", "52B", "130B", "325B", "810B", "2T", "3T", "4,5T", "6T", "9T", "13,5T", "21T", "32T", "45T", "68T", "100T", "150T", "230T", "345T", "520T", "778T", "1,2Qa", "2,5Qa", "4,5Qa", "8Qa", "15Qa"];
+const CREDITS = ["10K", "150K", "975K", "2,95M", "5,35M", "9,85M", "14,5M", "36M", "89M", "220M", "550M", "1,36B", "3,40B", "8,45B", "21B", "52B", "130B", "325B", "810B", "2T", "3T", "4,5T", "6T", "9T", "13,5T", "21T", "32T", "45T", "68T", "100T", "150T", "230T", "345T", "520T", "778T", "1,2Qa", "2,5Qa", "4,5Qa", "8Qa", "15Qa", "25Qa", "42Qa", "70Qa", "115Qa", "190Qa", "310Qa", "500Qa", "800Qa", "1,30Qt", "2,10Qt"];
 // Cada linha é um renascimento: "droid:raridade" × 3, onde a raridade é o índice de TIERS.
 const CYCLES = {
   1: `CB:0,PIT:0,DRK-1 Probe:0
@@ -2786,7 +3117,17 @@ BDX Explorer:7,2BB:7,A-LT:7
 B1 Heavy:7,Groundmech:7,BB:7
 R2:7,R6:7,BB9:7
 R7:7,Proto-Roller:7,IG:7
-Snow Mouse:7,DRFT-R:7,CYCLENS:7`,
+Snow Mouse:7,DRFT-R:7,CYCLENS:7
+Sen-Tri:5,SKM-MR:6,TDA:7.1
+HV-EE:6,PLNK:7.1,LNG-Shot:7.1
+ARM-Core:6,Gunrunner:7.1,ECG:7.2
+FUS-3:7.1,EGL:7.2,LEP:7.2
+SRV-O:6,B2 Heavy:7.2,Haul-R:7.3
+RO-TOR:7.1,PZ:7.2,MPH:7.3
+BI-BIT:7.2,TRI-TEK:7.3,Strike-Orb:7.3
+STRD-3:7.2,Util-Tec:7.3,Sen-Tri:7.4
+OPT-AR:7.3,B2 Super:7.3,Trak-R:7.4
+N-UL:7.3,RIC-1200:7.4,J09-4MN:7.4`,
   2: `ID10:0,Mouse:0,Gonk:0
 Roll-R:0,Senate Hovercam:0,NAV-EX:0
 R4:0,Vect-Arm:0,BDX Explorer:1
@@ -2826,7 +3167,17 @@ B1 Security:7,R4:7,R9:7
 LO:7,Trak-R:7,Orb-Walker:7
 B2 Super:7,B2 Heavy:7,B2-RP:7
 Mecha-Droid:7,Cyclo-Grav:7,KX:7
-RIC:7,Loadlifter:7,LEP:7`,
+RIC:7,Loadlifter:7,LEP:7
+X-ONK:5,LNG-Shot:6,LOM:7.1
+QIK-BIT:6,J09-4MN:7.1,EGL:7.1
+OPT-AR:6,BB:7.1,LNG-Shot:7.2
+BI-BIT:7.1,Sen-Tri:7.2,KT:7.2
+LOW-MO:6,PLNK:7.2,CYCLENS:7.3
+KL-NK:7.1,Haul-R:7.2,ECG:7.3
+N-UL:7.2,MO-TRAK:7.3,RIC-1200:7.3
+AX-L:7.2,Groundmech:7.3,IG:7.4
+STRD-3:7.3,Opti-Pod:7.3,B1 Heavy:7.4
+RO-TOR:7.3,Util-Tec:7.4,MPH:7.4`,
   3: `Mouse:0,PIT:0,Gonk:0
 R3:0,2BB:0,Senate Hovercam:0
 R8:0,R5:0,R4:0
@@ -2866,7 +3217,17 @@ ARG:7,Senate Hovercam:7,B-U4D:7
 Strike-Orb:7,AMP Walker:7,Util-Tec:7
 Haul-R:7,LNG-Shot:7,OPTI-STRK:7
 Mono-WLKR:7,BB9:7,RIC-1200:7
-MO-TRAK:7,TRI-TEK:7,IG:7`,
+MO-TRAK:7,TRI-TEK:7,IG:7
+AXI-POD:5,Sen-Tri:6,TDA:7.1
+STRD-3:6,R6:7.1,LO:7.1
+SCRP-R:6,B1 Heavy:7.1,J09-4MN:7.2
+SRV-O:7.1,MPH:7.2,Opti-Pod:7.2
+FUS-3:6,EGL:7.2,Gunrunner:7.3
+ORB-XL:7.1,KT:7.2,R2:7.3
+RIV-3T:7.2,Snow Mouse:7.3,CYCLENS:7.3
+MO-TRO:7.2,PLNK:7.3,PZ:7.4
+LOW-MO:7.3,Orb-Walker:7.3,ECG:7.4
+HV-EE:7.3,KX:7.4,BB:7.4`,
   4: `ID10:0,PIT:0,DRK-1 Probe:0
 R3:0,2BB:0,Senate Hovercam:0
 R5:1,R8:1,R4:0
@@ -2906,7 +3267,17 @@ NAV-EX:7,BAL-Core:7,Vect-Arm:7
 Sen-Tri:7,Opti-Pod:7,Gunrunner:7
 B1 Heavy:7,Groundmech:7,R7:7
 Proto-Roller:7,B2-RP:7,Snow Mouse:7
-DRFT-R:7,CYCLENS:7,KX:7`,
+DRFT-R:7,CYCLENS:7,KX:7
+LUG-G:5,PZ:6,LNG-Shot:7.1
+ORB-XL:6,Orb-Walker:7.1,Util-Tec:7.1
+TOR-Q:6,RIC:7.1,PLNK:7.2
+SCRP-R:7.1,ECG:7.2,LO:7.2
+AXI-POD:6,BB:7.2,J09-4MN:7.3
+MO-TRO:7.1,R6:7.2,AMP Walker:7.3
+X-ONK:7.2,EGL:7.3,MPH:7.3
+BI-BIT:7.2,R2:7.3,KT:7.4
+SRV-O:7.3,TDA:7.3,Haul-R:7.4
+SKM-MR:7.3,Loadlifter:7.4,Strike-Orb:7.4`,
   5: `ID10:0,Mouse:0,Gonk:0
 Imperial Probe:1,2BB:0,Roll-R:0
 R4:0,Vect-Arm:0,BDX Explorer:1
@@ -2946,7 +3317,17 @@ Mouse:7,Roll-R:7,HOV-R:7
 BB:7,R2:7,R6:7
 LO:7,Trak-R:7,Mecha-Droid:7
 Cyclo-Grav:7,OPTI-STRK:7,RIC:7
-Loadlifter:7,LEP:7,RIC-1200:7`,
+Loadlifter:7,LEP:7,RIC-1200:7
+RO-TOR:5,Opti-Pod:6,ECG:7.1
+N-UL:6,KT:7.1,MPH:7.1
+LOW-MO:6,Orb-Walker:7.1,KX:7.2
+LUG-G:7.1,PZ:7.2,B1 Heavy:7.2
+SCRP-R:6,Sen-Tri:7.2,Gunrunner:7.3
+QIK-BIT:7.1,LOM:7.2,Opti-Pod:7.3
+ARM-Core:7.2,DRFT-R:7.3,J09-4MN:7.3
+AXI-POD:7.2,Mono-WLKR:7.3,AMP Walker:7.4
+ORB-XL:7.3,LNG-Shot:7.3,PLNK:7.4
+TOR-Q:7.3,EGL:7.4,Snow Mouse:7.4`,
   6: `Gonk:0,Mouse:0,ID10:0
 PIT:0,EG-58:0,2BB:0
 R3:0,R4:0,Roll-R:0
@@ -2986,8 +3367,21 @@ Gonk:7,EG-58:7,Roll-R:7
 EGL:7,R2:7,B2 Super:7
 KT:7,MPH:7,Snow Mouse:7
 J09-4MN:7,Cyclo-Grav:7,TRI-TEK:7
-PLNK:7,ECG:7,DRFT-R:7`,
+PLNK:7,ECG:7,DRFT-R:7
+MO-TRO:5,BB:6,B1 Heavy:7.1
+AX-L:6,Haul-R:7.1,TDA:7.1
+RIV-3T:6,Sen-Tri:7.1,Opti-Pod:7.2
+OPT-AR:7.1,RIC-1200:7.2,Util-Tec:7.2
+SKM-MR:6,R6:7.2,KX:7.3
+TOR-Q:7.1,RIC:7.2,Orb-Walker:7.3
+HV-EE:7.2,LNG-Shot:7.3,Loadlifter:7.3
+ARM-Core:7.2,LEP:7.3,LO:7.4
+QIK-BIT:7.3,Gunrunner:7.3,B2 Heavy:7.4
+FUS-3:7.3,LOM:7.4,OPTI-STRK:7.4`,
 };
+// Cristais Nova do renascimento normal em cada nível (do jogo; null = não informado).
+const CRYSTALS = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+  5, 10, 15, 20, 25, 40, 50, 60, 70, 80, 120, 140, 160, 180, 200, 300, 300, 300, 300, 300, 300, 350, 350, 350, 350, 350, 400, 400, 400, 400, 500];
 const CYCLE_NOTES = {
   1: [T("Duas fontes com a mesma lista: Tycoon Tools e Droidex."), false],
   2: [T("Duas fontes com a mesma lista: Tycoon Tools e Droidex. Até o nível 27, outros guias confirmam."), false],
@@ -2996,7 +3390,7 @@ const CYCLE_NOTES = {
   5: [T("Duas fontes com a mesma lista: Tycoon Tools e Droidex."), false],
   6: [T("Duas fontes com a mesma lista: Tycoon Tools e o Droidex da comunidade (revisado para a v1.41.0)."), false],
 };
-const parseCycle = text => text.split("\n").map((line, i) => [CREDITS[i], line.split(",").map(p => { const k = p.lastIndexOf(":"); return [p.slice(0, k), Number(p.slice(k + 1))]; })]);
+const parseCycle = text => text.split("\n").map((line, i) => [CREDITS[i], line.split(",").map(p => { const k = p.lastIndexOf(":"), t = Number(p.slice(k + 1)); return [p.slice(0, k), t === KYBER ? 7.1 : t]; })]);
 
 /* ---------- Catálogo ---------- */
 // kind: base | fusion | protocol | iconic
@@ -3032,7 +3426,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const norm = s => s.toLowerCase().replace(/0/g, "o");
-const tierTag = t => el("span", "t t" + t, TIERS[t]);
+const tierTag = t => el("span", "t " + tierClass(t), tierName(t));
 // Botão "Mostrar / Recolher" das seções recolhíveis.
 const foldBtn = () => { const b = el("span", "fold-btn"); b.setAttribute("aria-hidden", "true"); b.append(el("span", "when-closed", T("Mostrar")), el("span", "when-open", T("Recolher"))); return b; };
 function readLS(k) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
@@ -3095,7 +3489,7 @@ function bigPick(sel, tiers) {
     for (const o of sel.options) {
       const b = el("button", "pick-opt" + (o.value === sel.value ? " on" : "")); b.type = "button";
       const v = Number(o.value);
-      if (tiers && v >= 0) b.append(el("span", "t t" + v));
+      if (tiers && v >= 0) b.append(el("span", "t " + tierClass(v)));
       b.append(document.createTextNode(o.text));
       b.addEventListener("click", () => { $("sheet").close(); if (sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event("change")); } });
       body.append(b);
@@ -3110,7 +3504,7 @@ function refreshPicks() {
     if (!p.sel.isConnected) { bigPicks.splice(i, 1); continue; }
     const o = p.sel.selectedOptions[0], v = Number(p.sel.value);
     p.btn.textContent = "";
-    if (p.tiers && v >= 0) p.btn.append(el("span", "t t" + v));
+    if (p.tiers && v >= 0) p.btn.append(el("span", "t " + tierClass(v)));
     p.btn.append(document.createTextNode(o ? o.text : ""));
   }
 }
@@ -3140,7 +3534,9 @@ function makeStore(docId, lsKey, cleanFn, onChange) {
   return { docId, lsKey, cleanFn, onChange, state: cleanFn(readLS(lsKey)), ref: null, unsub: null, loaded: null, pending: [], timer: null, writing: false, dirty: false, closed: false, slow: null };
 }
 function change(s, fn) {
+  const d0 = s.cycle && s.state.done ? Object.keys(s.state.done).length : 0;
   fn(s.state);
+  if (s.cycle && s === cur) { const d1 = Object.keys(s.state.done || {}).length; if (d1 !== d0) progAdd(d1 - d0); }
   if (s.loaded === false) s.pending.push(fn);
   writeLS(s.lsKey, s.state);
   s.onChange(s);
@@ -3208,12 +3604,12 @@ const obj = v => (v && typeof v === "object" && !Array.isArray(v)) ? Object.assi
 /* ---------- Preferências ---------- */
 const PREF_KEY = "renascimentos-prefs-v1";
 // Barra: Início, Droidex, Renascimentos e Controle Flagelo; as outras abas ficam em "Mais".
-const MAIN_TABS = ["home", "inv", "ren", "fla"], MORE_TABS = ["stk", "fus", "imp", "alm", "calc"];
+const MAIN_TABS = ["home", "inv", "ren", "fla"], MORE_TABS = ["stk", "fus", "imp", "evt", "alm", "shop", "base", "calc"];
 const TABS = MAIN_TABS.concat(MORE_TABS);
-const TAB_HASH = { home: "inicio", inv: "droidex", ren: "renascimentos", fla: "flagelo", stk: "inventario", fus: "fusoes", imp: "impecaveis", alm: "almanaque", calc: "calculadora" };
-const TAB_NAME = { home: T("Início"), inv: "Droidex", ren: T("Renascimentos"), fla: T("Controle Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), alm: T("Almanaque"), calc: T("Calculadora da base") };
-const TAB_SHORT = { home: T("Início"), inv: "Droidex", ren: T("Renascer"), fla: T("Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), alm: T("Almanaque"), calc: T("Calculadora") };
-const SOON = new Set(["alm", "calc"]);
+const TAB_HASH = { home: "inicio", inv: "droidex", ren: "renascimentos", fla: "flagelo", stk: "inventario", fus: "fusoes", imp: "impecaveis", evt: "eventos", alm: "almanaque", shop: "nova-shop", base: "minha-base", calc: "calculadora" };
+const TAB_NAME = { home: T("Início"), inv: "Droidex", ren: T("Renascimentos"), fla: T("Controle Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora da base") };
+const TAB_SHORT = { home: T("Início"), inv: "Droidex", ren: T("Renascer"), fla: T("Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora") };
+const SOON = new Set(["alm", "shop", "base", "calc"]);
 const prefs = { cycle: 2, hideDone: false, tab: "", planOpen: true, sellOpen: true, fusRenOpen: false, mineOpen: false, cpOpen: true, invClosed: [], flaClosed: [], flaCompact: false, touched: false };
 const INV_KEYS = ["r0", "r1", "r2", "r3", "r4", "ic"], FLA_KEYS = ["p1", "p2", "p3", "p4", "p5"];
 function readPrefs(p, into) {
@@ -3268,6 +3664,7 @@ function showTab(t) {
   if (location.hash !== "#" + TAB_HASH[t]) { try { history.replaceState(null, "", "#" + TAB_HASH[t]); } catch (e) { /* sem histórico */ } }
   if (t !== "home" && prefs.tab !== t) { prefs.tab = t; prefs.touched = true; savePrefs(); }
   if (t === "home") updateHome();
+  if (t === "evt") updateEvt();
 }
 function goTab(t) { showTab(t); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", () => { const t = hashTab(); if (t && t !== curTab) goTab(t); });
@@ -3302,9 +3699,9 @@ function openMore() {
 function updateTabCounts() {
   $("tc-home").textContent = T("Resumo");
   $("tc-inv").textContent = dexTotals().game + "/920";
-  $("tc-ren").textContent = T("Caminho ") + cur.cycle + " · " + counts[cur.cycle] + "/40";
+  $("tc-ren").textContent = T("Caminho ") + cur.cycle + " · " + counts[cur.cycle] + "/" + MAXN;
   $("tc-fla").textContent = SCOURGE_LIST.filter(d => sx(d.name) === 2).length + T("/101 Flagelos");
-  $("tc-more").textContent = T("Inventário, Fusões e mais");
+  $("tc-more").textContent = T("Inventário, Eventos e mais");
   updateHome();
 }
 
@@ -3340,6 +3737,7 @@ function updateHome() {
   sl.append(el("li", "", T("Prontos para entregar: ") + f.owned));
   sl.append(el("li", "", T("Fusões em Flagelo prontas para fundir: ") + f.ready));
   $("hc-sdex").classList.toggle("full", !nm);
+  updateHomeV6();
 }
 $("hc-path-go").addEventListener("click", () => goTab("ren"));
 $("hc-sdex-go").addEventListener("click", () => goTab("fla"));
@@ -3386,7 +3784,6 @@ const VARS = [["Padrão", "#8a96a0"], ["Ouro", "#d3a520"], ["Diamante", "#39b6d8
   ["Kyber Azul", "#22b8ff"], ["Kyber Roxo", "#9a2cff"], ["Kyber Amarelo", "#ffd42a"], ["Flagelo", "#9b1b3d"]].map(([n, c], i) => ({ i, name: T(n), c }));
 // O total do jogo (920) conta Padrão a Estelar, Kyber Base e Flagelo; as cores do Kyber são extras.
 const GAME_VARS = [0, 1, 2, 3, 4, 5, 6, 7, 12], KY_COLORS = [8, 9, 10, 11];
-const VAR_OF_TIER = [0, 1, 2, 3, 4, 5, 6, 7, 12];   // variante de Renascimentos -> variante do Droidex
 const ICONIC_SET = new Set(ICONIC.map(i => i[0]));
 const DEX_NAMES = new Set(CATALOG.map(d => d.name));
 const ALL_VARS = VARS.map(v => v.i);
@@ -3740,10 +4137,11 @@ const stk = makeStore("estoque", "inventario-base-v1", o => {
   for (const [k, v] of Object.entries(obj(o && o.s))) {
     if (!SLOT_SEC.has(k) || !Array.isArray(v)) continue;
     const n = rnKey(String(v[0])), t = Number(v[1]);
-    if (!DEX_NAMES.has(n) || !Number.isInteger(t) || t < 0 || t > FLAGELO) continue;
-    s[k] = [n, ICONIC_SET.has(n) ? 0 : t];
+    const t2 = !(o && o.kv) && t === KYBER ? 7.1 : t;
+    if (!DEX_NAMES.has(n) || !isRank(t2)) continue;
+    s[k] = [n, ICONIC_SET.has(n) ? 0 : t2];
   }
-  return { s, mig: o && o.mig ? 1 : 0 };
+  return { s, mig: o && o.mig ? 1 : 0, kv: 2 };
 }, () => { tryMigrate(); if (cards.length) update(); else updateStk(); updateTabCounts(); });
 function copiesOf(name, S) {
   S = S || stk.state.s;
@@ -3772,7 +4170,7 @@ function freeFor(n, loc, used, S) {
   return list.find(free) || null;
 }
 const firstFree = (used, S) => { S = S || stk.state.s; return SECTIONS[3].slots.find(s => !S[s] && !(used && used.has(s))) || null; };
-const dexFromStk = (n, t, slot) => { if (SLOT_SEC.get(slot).k !== "PJ") dexAddBits([[n, VAR_OF_TIER[t]]]); };
+const dexFromStk = (n, t, slot) => { if (SLOT_SEC.get(slot).k !== "PJ") dexAddBits([[n, varOfTier(t)]]); };
 
 // Renascimentos -> Inventário: a variante muda a melhor cópia; um droid novo entra numa vaga livre do setor dele.
 function invSetTier(n, t) {
@@ -3782,10 +4180,10 @@ function invSetTier(n, t) {
     undoable(stk, n + T(": tirado do inventário (") + c.map(x => x.slot).join(", ") + ")", st => { for (const x of c) delete st.s[x.slot]; });
     return;
   }
-  if (b) { markChange(stk, n + ": " + TIERS[t] + " · " + b.slot, st => { st.s[b.slot] = [n, t]; }); dexFromStk(n, t, b.slot); return; }
+  if (b) { markChange(stk, n + ": " + tierName(t) + " · " + b.slot, st => { st.s[b.slot] = [n, t]; }); dexFromStk(n, t, b.slot); return; }
   const slot = freeFor(n, 3) || firstFree();
   if (!slot) { toast(T("Inventário cheio: libere uma vaga na aba Inventário.")); update(); return; }
-  markChange(stk, n + ": " + TIERS[t] + " · " + slot, st => { st.s[slot] = [n, t]; });
+  markChange(stk, n + ": " + tierName(t) + " · " + slot, st => { st.s[slot] = [n, t]; });
   dexFromStk(n, t, slot);
 }
 function invSetLoc(n, loc) {
@@ -3838,19 +4236,19 @@ function tryMigrate() {
       if (!DEX_NAMES.has(n) || typeof t !== "number" || t < 0 || copiesOf(n, st.s).length) continue;
       const slot = freeFor(n, loc[n] || 3, used, st.s) || freeFor(n, 4, used, st.s) || firstFree(used, st.s);
       if (!slot) break;
-      used.add(slot); st.s[slot] = [n, ICONIC_SET.has(n) ? 0 : Math.min(t, FLAGELO)];
+      used.add(slot); st.s[slot] = [n, ICONIC_SET.has(n) ? 0 : (t === KYBER ? 7.1 : isRank(t) ? t : 0)];
     }
     st.mig = 1;
   });
   // O que está montado no inventário também entra no Droidex (só acrescenta).
-  dexAddBits(Object.entries(stk.state.s).filter(([s]) => !s.startsWith("PJ")).map(([, v]) => [v[0], VAR_OF_TIER[v[1]]]));
+  dexAddBits(Object.entries(stk.state.s).filter(([s]) => !s.startsWith("PJ")).map(([, v]) => [v[0], varOfTier(v[1])]));
 }
 
 /* ---------- Vagas: escolher, trocar, mover e vender ---------- */
-const tierChoices = n => ICONIC_SET.has(n) ? [0] : TIERS.map((_, i) => i);
+const tierChoices = n => ICONIC_SET.has(n) ? [0] : TIER_OPTS;
 function putSlot(slot, n, t) {
   $("sheet").close();
-  markChange(stk, n + " · " + TIERS[t] + T(" em ") + slot, st => { st.s[slot] = [n, t]; });
+  markChange(stk, n + " · " + tierName(t) + T(" em ") + slot, st => { st.s[slot] = [n, t]; });
   dexFromStk(n, t, slot);
 }
 function pickTier(slot, n) {
@@ -3859,7 +4257,7 @@ function pickTier(slot, n) {
     body.append(el("p", "hidden-note", T("Qual variante?")));
     for (const i of tierChoices(n)) {
       const b = el("button", "pick-opt"); b.type = "button";
-      b.append(el("span", "t t" + i), document.createTextNode(TIERS[i]));
+      b.append(el("span", "t " + tierClass(i)), document.createTextNode(tierName(i)));
       b.addEventListener("click", () => putSlot(slot, n, i));
       body.append(b);
     }
@@ -3899,7 +4297,7 @@ function openSlot(slot) {
     for (const i of tierChoices(n)) {
       const b = el("button", "btn mini" + (i === t ? " primary" : "")); b.type = "button";
       b.append(tierTag(i));
-      b.addEventListener("click", () => { $("sheet").close(); if (i !== t) { markChange(stk, n + ": " + TIERS[i] + " · " + slot, st => { st.s[slot] = [n, i]; }); dexFromStk(n, i, slot); } });
+      b.addEventListener("click", () => { $("sheet").close(); if (i !== t) { markChange(stk, n + ": " + tierName(i) + " · " + slot, st => { st.s[slot] = [n, i]; }); dexFromStk(n, i, slot); } });
       vr.append(b);
     }
     body.append(el("h3", "opt-h", T("Mover para outra vaga")));
@@ -3987,7 +4385,7 @@ function updateStk() {
       r.tier.append(tierTag(v[1]));
       for (const [a, b] of slotTags(v[0], v[1], r.sec.k)) { const x = el("span", "tg tg-" + a.replace("★", "").replace(/\d+/, "").toLowerCase(), a); x.title = b; r.tags.append(x); }
     }
-    r.b.setAttribute("aria-label", s + ": " + (v ? v[0] + " · " + TIERS[v[1]] : T("vazia")));
+    r.b.setAttribute("aria-label", s + ": " + (v ? v[0] + " · " + tierName(v[1]) : T("vazia")));
     const qOk = !f.q || norm(s).includes(f.q) || (v && norm(v[0]).includes(f.q));
     r.b.hidden = !qOk || (f.hide && !v);
   }
@@ -4549,13 +4947,13 @@ function renderFlaShots() {
 /* ================= Renascimentos ================= */
 // loc[droid]: 1 = projeto guardado; 3 = montado, em uso; 4 = montado, no saguão; 5 = montado, em bancada ou tanque.
 // fus[fusão]: raridade (índice de TIERS) da fusão montada neste ciclo.
-const blank = () => ({ have: {}, done: {}, sold: {}, held: {}, loc: {}, fus: {}, target: 40 });
+const blank = () => ({ have: {}, done: {}, sold: {}, held: {}, loc: {}, fus: {}, target: 50 });
 function clean(o) {
   const t = Number(o && o.target);
   const loc = {}, fus = {};
   for (const [k, v] of Object.entries(rnObj(obj(o && o.loc)))) if (isLoc(v)) loc[k] = v;
-  for (const [k, v] of Object.entries(rnObj(obj(o && o.fus)))) if (Number.isInteger(v) && v >= 0 && v <= FLAGELO && FUSIONS.some(f => f.name === k)) fus[k] = v;
-  return { have: rnObj(obj(o && o.have)), done: obj(o && o.done), sold: rnObj(obj(o && o.sold)), held: rnObj(obj(o && o.held)), loc, fus, target: t >= 12 && t <= 40 ? t : 40 };
+  for (const [k, v] of Object.entries(rnObj(obj(o && o.fus)))) if (isRank(v) && FUSIONS.some(f => f.name === k)) fus[k] = v;
+  return { have: rnObj(obj(o && o.have)), done: obj(o && o.done), sold: rnObj(obj(o && o.sold)), held: rnObj(obj(o && o.held)), loc, fus, target: t >= 12 && t <= 50 ? t : 50 };
 }
 // O "Você tem" e o local vêm do inventário (v0.5): vale a melhor cópia montada; sem nenhuma montada, o projeto.
 const locOf = droid => { const b = bestCopy(droid); return b ? SEC_LOC[b.sec] : 0; };
@@ -4595,8 +4993,8 @@ function renderTabs() {
   for (const c of Object.keys(CYCLES)) {
     const b = el("button", "cycle-tab"); b.type = "button";
     b.setAttribute("aria-pressed", String(Number(c) === cur.cycle));
-    b.append(el("b", "", T("Caminho ") + c), el("span", "", counts[c] + "/40"));
-    b.setAttribute("aria-label", T("Abrir caminho ") + c + ", " + counts[c] + T(" de 40 concluídos"));
+    b.append(el("b", "", T("Caminho ") + c), el("span", "", counts[c] + "/" + MAXN));
+    b.setAttribute("aria-label", T("Abrir caminho ") + c + ", " + counts[c] + T(" de ") + MAXN + T(" concluídos"));
     b.addEventListener("click", () => selectCycle(Number(c)));
     box.append(b);
   }
@@ -4605,7 +5003,7 @@ function renderTabs() {
 function renderCycleInfo() {
   $("title").textContent = T("Renascimentos: Caminho ") + cur.cycle;
   const [note, alert] = CYCLE_NOTES[cur.cycle];
-  const n = $("cycle-note"); n.textContent = note; n.classList.toggle("alert", alert);
+  const n = $("cycle-note"); n.textContent = note + T(" Níveis 41 a 50: copiados da tela do jogo na v1.42.0."); n.classList.toggle("alert", alert);
   $("reset").textContent = T("Resetar caminho ") + cur.cycle;
   $("target").value = String(state.target);
   $("hide-done").checked = prefs.hideDone;
@@ -4637,7 +5035,7 @@ function renderFusRen() {
     const sel = el("select"); sel.id = "fr-" + slug(f.name);
     sel.setAttribute("aria-label", T("Variante da fusão ") + f.name + T(" montada neste caminho"));
     sel.append(new Option(T("Não montei neste caminho"), "-1"));
-    TIERS.forEach((t, idx) => sel.append(new Option(t, String(idx))));
+    TIER_OPTS.forEach(v => sel.append(new Option(tierName(v), String(v))));
     sel.addEventListener("change", () => { const v = Number(sel.value); setMark("fus", f.name, v < 0 ? null : v); });
     bigPick(sel, true);
     const cov = el("div", "fr-cov");
@@ -4675,9 +5073,9 @@ function updateFusRen() {
     : T("Nenhuma fusão marcada neste caminho");
 }
 function markLabel(kind, key, val) {
-  if (kind === "have") return key + ": " + (val === null ? T("não tenho") : TIERS[val]);
+  if (kind === "have") return key + ": " + (val === null ? T("não tenho") : tierName(val));
   if (kind === "loc") return key + ": " + (val === null ? T("local não informado") : FLA_LABEL[val]);
-  if (kind === "fus") return key + ": " + (val === null ? T("não montada") : TIERS[val]);
+  if (kind === "fus") return key + ": " + (val === null ? T("não montada") : tierName(val));
   if (kind === "sold") return key + (val ? T(" vendido") : T(" não vendido"));
   if (kind === "held") return key + (val ? T(" com o amigo") : T(" não está com o amigo"));
   return key;
@@ -4692,7 +5090,7 @@ function setDone(n, on) {
   const lvl = (n - 1) + " → " + n;
   undoable(cur, on ? T("Renascimento ") + lvl + T(" concluído.") : T("Renascimento ") + lvl + T(" desmarcado."), st => {
     if (on) { for (let i = 1; i <= n; i++) st.done[String(i)] = true; }
-    else { for (let i = n; i <= 40; i++) delete st.done[String(i)]; }
+    else { for (let i = n; i <= MAXN; i++) delete st.done[String(i)]; }
   });
   if (on && navigator.vibrate) { try { navigator.vibrate(30); } catch (e) { /* sem vibração */ } }
 }
@@ -4700,7 +5098,7 @@ function haveSelect(droid, id) {
   const sel = el("select"); sel.id = id;
   sel.setAttribute("aria-label", T("Variante que você tem de ") + droid);
   sel.append(new Option(T("Não tenho"), "-1"));
-  TIERS.forEach((t, idx) => sel.append(new Option(t, String(idx))));
+  TIER_OPTS.forEach(v => sel.append(new Option(tierName(v), String(v))));
   sel.addEventListener("change", () => { const v = Number(sel.value); setMark("have", droid, v < 0 ? null : v); });
   bigPick(sel, true);
   return sel;
@@ -4722,6 +5120,7 @@ function render() {
     const node = el("article", "card"); node.id = "r" + n;
     const head = el("div", "card-head");
     head.append(el("h2", "", T("Nível ") + (n - 1) + " → " + n), el("span", "credits", cr(credits) + T(" créditos")));
+    if (CRYSTALS[n - 1]) head.append(el("span", "crys", "+" + CRYSTALS[n - 1] + T(" Cristais Nova")));
     const pill = el("span", "pill"); head.append(pill);
     const chipSum = el("span", "chip-sum"); head.append(chipSum);
     const lab = el("label", "check"); lab.htmlFor = "done-" + n;
@@ -4774,7 +5173,7 @@ function render() {
       } else {
         box6.append(el("span", "after keep", T("Manter")));
         const up = a.next.t > need;
-        box6.append(el("span", "after-sub", T("Volta no nível ") + (a.next.n - 1) + (up ? T(", em ") + TIERS[a.next.t] : T(", no mesmo nível ou menor"))));
+        box6.append(el("span", "after-sub", T("Volta no nível ") + (a.next.n - 1) + (up ? T(", em ") + tierName(a.next.t) : T(", no mesmo nível ou menor"))));
       }
       c6.append(box6);
       tr.append(c1, c2, c3, c4, c5, c6); tbody.append(tr);
@@ -4814,7 +5213,7 @@ function updateMine() {
     const h = haveOf(r.d), ok = h >= r.max && locOf(r.d) !== 1;
     if (ok) ready++;
     r.st.className = "status" + (ok ? " good" : "");
-    r.st.textContent = ok ? T("Pronto para todos os pedidos") : h < 0 ? T("Falta conseguir") : h >= r.max ? T("Variante certa, mas é projeto: monte para contar") : T("Falta subir para ") + TIERS[r.max];
+    r.st.textContent = ok ? T("Pronto para todos os pedidos") : h < 0 ? T("Falta conseguir") : h >= r.max ? T("Variante certa, mas é projeto: monte para contar") : T("Falta subir para ") + tierName(r.max);
   }
   $("mine-sum").textContent = mineRows.length + T(" droids pedidos · ") + ready + T(" prontos na variante máxima");
 }
@@ -4838,7 +5237,7 @@ function chipPlan(limit) {
   return out;
 }
 function updateChipPlan() {
-  const all = chipPlan(40), five = all.slice(0, 5);
+  const all = chipPlan(MAXN), five = all.slice(0, 5);
   const tot5 = five.reduce((a, p) => a + p.sum, 0), tot = all.reduce((a, p) => a + p.sum, 0);
   $("cp-sum").textContent = all.length ? T("Próximos ") + five.length + ": " + chipText(tot5) + T(" · até a meta: ") + chipText(tot) : T("Nada a melhorar até a meta");
   const ol = $("cp-list"); ol.textContent = "";
@@ -4848,7 +5247,7 @@ function updateChipPlan() {
     const li = el("li", "cp-item" + (p.sum ? "" : " zero")), head = el("div", "cp-head");
     head.append(el("b", "", "R" + p.n + " · " + T("Nível ") + (p.n - 1) + " → " + p.n), el("span", "", chipText(p.sum)), el("small", "", T("acumulado: ") + fmtInt(acc)));
     li.append(head);
-    li.append(el("small", "cp-det", p.items.length ? p.items.map(([x, t, c]) => x + " → " + TIERS[t] + ": " + fmtInt(c)).join(" · ") : T("Nenhum chip: os droids já estão na variante pedida, ou falta só conseguir em Padrão.")));
+    li.append(el("small", "cp-det", p.items.length ? p.items.map(([x, t, c]) => x + " → " + tierName(t) + ": " + fmtInt(c)).join(" · ") : T("Nenhum chip: os droids já estão na variante pedida, ou falta só conseguir em Padrão.")));
     ol.append(li);
   }
 }
@@ -4911,7 +5310,7 @@ function buildBack(list) {
   undoable(stk, plan.length === 1 ? plan[0].d + T(" construído.") : plan.length + T(" projetos construídos."), st => {
     for (const p of plan) { if (p.from) delete st.s[p.from]; st.s[p.slot] = [p.d, p.t]; }
   });
-  dexAddBits(plan.map(p => [p.d, VAR_OF_TIER[p.t]]));
+  dexAddBits(plan.map(p => [p.d, varOfTier(p.t)]));
 }
 $("fb-all").addEventListener("click", () => buildBack(fbRows));
 
@@ -4946,7 +5345,7 @@ function renderFriend() {
     const c2 = el("td"); c2.dataset.label = T("Projeto a guardar"); c2.append(tierTag(f.maxTier));
     const c3 = el("td", "cover"); c3.dataset.label = T("Cobre no próximo caminho");
     c3.append(document.createTextNode(f.reqs.length === 1 ? T("1 pedido") : f.reqs.length + T(" pedidos")));
-    c3.append(el("small", "", f.reqs.map(r => T("Nv ") + (r.n - 1) + " " + TIERS[r.t]).join(" · ")));
+    c3.append(el("small", "", f.reqs.map(r => T("Nv ") + (r.n - 1) + " " + tierName(r.t)).join(" · ")));
     const c4 = el("td"); c4.dataset.label = T("Valor estimado"); c4.append(el("span", "value", fmtCredits(f.value)));
     const c5 = el("td"); c5.dataset.label = T("Com o amigo");
     const lab = el("label", "held");
@@ -4972,6 +5371,12 @@ function jumpTo(n) {
   c.node.scrollIntoView({ block: "start" });
 }
 
+// O que falta quando o droid ainda não está na variante pedida (cores de Kyber: a pedida ou superior).
+function needText(h, need) {
+  if (need > KYBER && h === KYBER) return T("Falta ativar o Kyber na bancada do Huyang: precisa ser ") + tierName(need) + T(" ou superior");
+  if (need > KYBER && h > KYBER && h < 8) return T("Falta trocar a cor para ") + tierName(need) + T(" ou superior (Cristais Kyber)");
+  return T("Falta subir para ") + tierName(need) + (need > KYBER ? T(" ou superior") : "");
+}
 function nextRebirth() { for (let n = 1; n <= state.target; n++) if (!state.done[n]) return n; return null; }
 function sellable() {
   const seen = new Set(), out = [];
@@ -4999,10 +5404,10 @@ function update() {
       r.status.classList.toggle("good", (isDone || ok) && !soldOut);
       r.status.textContent = soldOut ? T("Marcado como vendido: precisa de outra cópia")
         : isDone ? T("Concluído")
-        : cov ? T("Coberto pela fusão ") + cov.f + " (" + TIERS[cov.t] + T("): não precisa do ") + r.droid + T(" neste renascimento")
+        : cov ? T("Coberto pela fusão ") + cov.f + " (" + tierName(cov.t) + T("): não precisa do ") + r.droid + T(" neste renascimento")
         : tierOk && where === 1 ? T("Variante certa, mas é projeto: monte para contar")
-        : ok ? (h === FLAGELO ? T("Pronto: Flagelo vale para qualquer variante") : r.need === KYBER ? T("Pronto, se estiver ativado") : T("Pronto"))
-        : h < 0 ? T("Falta conseguir") : T("Falta subir para ") + TIERS[r.need];
+        : ok ? (h === FLAGELO ? T("Pronto: Flagelo vale para qualquer variante") : T("Pronto"))
+        : h < 0 ? T("Falta conseguir") : needText(h, r.need);
       const chips = isDone || soldOut || cov ? 0 : chipsNeeded(r.droid, h, r.need);
       chipTotal += chips;
       r.chipsEl.hidden = !chips;
@@ -5012,7 +5417,7 @@ function update() {
       if (r.fus.length) {
         r.alt.textContent = "";
         r.alt.append(document.createTextNode(T("Ou uma fusão: ")));
-        r.fus.forEach((f, i) => { if (i) r.alt.append(document.createTextNode(", ")); const t = state.fus[f]; r.alt.append(t != null ? el("b", "", f + " (" + TIERS[t] + ")") : document.createTextNode(f)); });
+        r.fus.forEach((f, i) => { if (i) r.alt.append(document.createTextNode(", ")); const t = state.fus[f]; r.alt.append(t != null ? el("b", "", f + " (" + tierName(t) + ")") : document.createTextNode(f)); });
       }
       const hit = !view.q || r.name.includes(view.q) || r.fus.some(f => norm(f).includes(view.q));
       r.tr.hidden = !hit; if (hit) matched = true;
@@ -5055,7 +5460,7 @@ function update() {
   $("focus-nav").hidden = view.mode !== "next";
   $("fx-label").textContent = T("Nível ") + (shown - 1) + " → " + shown + (shown === next ? T(" · próximo") : "");
   $("fx-prev").disabled = shown <= 1; $("fx-next").disabled = shown >= state.target;
-  updateMine(); updateFriendBack(); refreshPicks(); updateBackupInfo(); updateChipPlan();
+  updateMine(); updateFriendBack(); refreshPicks(); updateBackupInfo(); updateChipPlan(); updateSr();
 
   const sell = sellable(), pending = sell.filter(d => !state.sold[d]);
   $("s-sell").textContent = pending.length;
@@ -5110,13 +5515,21 @@ $("list").addEventListener("touchend", e => {
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) focusStep(dx < 0 ? 1 : -1);
 }, { passive: true });
 $("hide-done").addEventListener("change", e => { prefs.hideDone = e.target.checked; prefs.touched = true; savePrefs(); update(); });
-for (let n = 12; n <= 40; n++) $("target").append(new Option(T("Nível ") + n, String(n)));
+for (let n = 12; n <= MAXN; n++) $("target").append(new Option(T("Nível ") + n, String(n)));
 $("target").addEventListener("change", e => { const v = Number(e.target.value); change(cur, st => { st.target = v; }); });
 $("reset").addEventListener("click", () => ask({
   title: T("Resetar o caminho ") + cur.cycle + "?",
   text: T("Isso apaga deste caminho as fusões montadas, os renascimentos concluídos, os droids vendidos e os projetos marcados como entregues ao amigo, e a meta volta para o nível 40. O inventário, os outros caminhos, o Droidex e o Scourgedex não mudam. Logo depois, um aviso deixa desfazer."),
   yes: T("Resetar caminho ") + cur.cycle, danger: true,
-}, () => undoable(cur, T("Caminho ") + cur.cycle + T(" resetado."), st => { Object.assign(st, blank()); })));
+}, () => {
+  const before = JSON.stringify(cur.state), c0 = cur;
+  progMute = true; change(cur, st => { Object.assign(st, blank()); }); progMute = false;
+  toast(T("Caminho ") + cur.cycle + T(" resetado."), () => {
+    if (cur !== c0) return;
+    progMute = true; change(cur, st => { const b = JSON.parse(before); for (const k of Object.keys(st)) delete st[k]; Object.assign(st, b); }); progMute = false;
+    toast(T("Desfeito."));
+  });
+}));
 function selectCycle(c) {
   if (c === cur.cycle) return;
   prefs.cycle = c; prefs.touched = true; savePrefs();
@@ -5131,6 +5544,248 @@ function openCycle(c) {
   renderTabs(); renderCycleInfo(); render();
   if (conn.db) attach(cur); else say(localNote);
 }
+
+/* ================= v0.6: progresso, Super Renascimento, sexta do Scourge, eventos e busca ================= */
+// reb = total de renascimentos e sup = total de Super Renascimentos, como nos dois contadores do jogo (null = ainda não informado).
+const prog = makeStore("progresso", "progresso-v1", o => {
+  const n = v => (Number.isInteger(v) && v >= 0 && v < 1e6) ? v : null;
+  return { reb: n(o && o.reb), sup: n(o && o.sup) };
+}, () => updateHome());
+const doneCount = st => Object.keys(st.done || {}).length;
+let progMute = false;   // resetar um caminho não mexe no total do jogo
+function progAdd(d) {
+  if (!d || progMute || prog.state.reb == null) return;
+  change(prog, st => { st.reb = Math.max(0, (st.reb || 0) + d); });
+}
+
+/* ---------- Super Renascimento ---------- */
+const lastDone = () => { let m = 0; for (const k of Object.keys(state.done)) m = Math.max(m, Number(k)); return m; };
+// Libera com o renascimento 12 concluído e um Lendário na variante Arco-íris (ou maior) no inventário.
+const hasLegRainbow = () => Object.values(stk.state.s).some(([n, t]) => RARITY[n] === 3 && t >= 3);
+const srReady = () => !!state.done[12] && hasLegRainbow();
+function updateSr() { $("sr-bar").hidden = !srReady(); }
+function openSr() {
+  const L = lastDone(), next = cur.cycle % 6 + 1;
+  const pend = friendRows.filter(f => !state.held[f.droid]).map(f => f.droid);
+  openSheet(T("Fazer Super Renascimento"), body => {
+    body.append(el("p", "", T("Você sai do caminho ") + cur.cycle + T(" e começa o caminho ") + next + T(". No jogo, o Super Renascimento apaga droids, créditos e a base.")));
+    body.append(el("h3", "opt-h", T("Em que nível você fez?")));
+    const yes = el("label", "toggle"), ry = el("input"); ry.type = "radio"; ry.name = "sr-lv"; ry.checked = true;
+    yes.append(ry, document.createTextNode(T("No nível ") + L + T(", o último marcado aqui")));
+    const no = el("label", "toggle"), rn = el("input"); rn.type = "radio"; rn.name = "sr-lv";
+    no.append(rn, document.createTextNode(T("Em outro nível:")));
+    const sel = el("select"); sel.setAttribute("aria-label", T("Nível em que você fez o Super Renascimento"));
+    for (let n = 12; n <= MAXN; n++) sel.append(new Option(T("Nível ") + n, String(n)));
+    sel.value = String(Math.max(12, L)); sel.disabled = true;
+    ry.addEventListener("change", () => { sel.disabled = true; });
+    rn.addEventListener("change", () => { sel.disabled = false; });
+    no.append(sel);
+    body.append(yes, no, el("p", "hidden-note", T("Se for um nível acima do último marcado, os renascimentos que faltam marcar até ele entram como concluídos e somam no seu total.")));
+    body.append(el("h3", "opt-h", T("Antes de confirmar")));
+    const ul = el("ul", "hc-list");
+    ul.append(el("li", "", pend.length ? T("Projetos para o amigo ainda não marcados como entregues: ") + pend.length + " (" + pend.join(", ") + ")" : T("Todos os projetos para o amigo estão marcados como entregues.")));
+    ul.append(el("li", "", T("O inventário será limpo, porque o jogo zera a base.")));
+    ul.append(el("li", "", T("O contador de Super Renascimentos sobe 1.")));
+    body.append(ul);
+    const row = el("div", "opt-row"); body.append(row);
+    const ok = el("button", "btn danger", T("Confirmar Super Renascimento")); ok.type = "button";
+    const cancel = el("button", "btn", T("Cancelar")); cancel.type = "button";
+    cancel.addEventListener("click", () => $("sheet").close());
+    ok.addEventListener("click", () => {
+      const lv = ry.checked ? L : Number(sel.value), from = cur.cycle;
+      $("sheet").close();
+      if (lv > L) change(cur, st => { for (let i = 1; i <= lv; i++) st.done[String(i)] = true; });
+      change(prog, st => { st.sup = (st.sup || 0) + 1; });
+      change(stk, st => { st.s = {}; });
+      noteLast(T("Super Renascimento: caminho ") + from + " → " + next);
+      selectCycle(next);
+      toast(T("Super Renascimento feito. Agora você está no caminho ") + next + ".");
+    });
+    row.append(ok, cancel);
+  });
+}
+$("sr-btn").addEventListener("click", openSr);
+
+/* ---------- Sexta do Scourge ---------- */
+// Horário da comunidade: de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado.
+function scourgeWin(t) {
+  t = t || Date.now();
+  const d = new Date(t);
+  let s = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 3) - ((d.getUTCDay() + 2) % 7) * 864e5;
+  if (s > t) s -= 7 * 864e5;
+  const active = t < s + 864e5;
+  const start = active ? s : s + 7 * 864e5;
+  return { active, start, end: start + 864e5 };
+}
+function fmtLeft(ms) {
+  const m = Math.max(0, Math.round(ms / 6e4)), dd = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+  return (dd ? dd + T("d ") : "") + (dd || h ? h + "h " : "") + mi + "min";
+}
+const fmtWhen = ms => new Date(ms).toLocaleString(LANGS[LANG], { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+function sextaText() {
+  const w = scourgeWin(), now = Date.now();
+  return w.active ? T("Sexta do Scourge acontecendo agora: termina em ") + fmtLeft(w.end - now) + " (" + fmtWhen(w.end) + ")."
+    : T("Próxima sexta do Scourge em ") + fmtLeft(w.start - now) + " (" + fmtWhen(w.start) + T(" até ") + fmtWhen(w.end) + ").";
+}
+function updateSexta() {
+  const w = scourgeWin();
+  $("fla-sexta").textContent = sextaText();
+  $("fla-sexta").classList.toggle("on", w.active);
+  if (curTab === "home") updateHome();
+  if (curTab === "evt") updateEvt();
+}
+setInterval(updateSexta, 60000);
+
+/* ---------- Eventos ---------- */
+// Evento de inverno e B2-EMO da ilha v1.42.0 (horários do Discord oficial, em UTC).
+const WINTER = { start: Date.UTC(2026, 11, 4, 21), end: Date.UTC(2027, 0, 3, 21), gifts: 20 };
+const evt = makeStore("eventos", "eventos-v1", o => {
+  const adv = {};
+  for (const [k, v] of Object.entries(obj(o && o.adv))) { const n = Number(k); if (Number.isInteger(n) && n >= 1 && n <= WINTER.gifts && v) adv[k] = true; }
+  return { adv, last: o && typeof o.last === "string" ? o.last.slice(0, 10) : "" };
+}, () => { updateEvt(); updateHome(); });
+const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const advCount = () => Object.keys(evt.state.adv).length;
+function claimToday() {
+  if (evt.state.last === todayKey() || advCount() >= WINTER.gifts) return;
+  let n = 1; while (evt.state.adv[n]) n++;
+  undoable(evt, T("Presente ") + n + T(" do Calendário do Advento marcado."), st => { st.adv[n] = true; st.last = todayKey(); });
+}
+function winterText() {
+  const now = Date.now();
+  if (now < WINTER.start) return T("Começa em ") + fmtLeft(WINTER.start - now) + " (" + fmtWhen(WINTER.start) + ").";
+  if (now < WINTER.end) return T("Termina em ") + fmtLeft(WINTER.end - now) + " (" + fmtWhen(WINTER.end) + ").";
+  return T("Evento encerrado.");
+}
+const advBtns = [];
+function buildEvt() {
+  const box = $("adv-grid");
+  for (let n = 1; n <= WINTER.gifts; n++) {
+    const b = el("button", "adv", String(n)); b.type = "button";
+    b.setAttribute("aria-label", T("Presente ") + n);
+    b.addEventListener("click", () => {
+      const on = !evt.state.adv[n];
+      markChange(evt, T("Presente ") + n + (on ? T(": pego") : T(": ainda não pego")), st => { if (on) st.adv[n] = true; else delete st.adv[n]; });
+    });
+    box.append(b); advBtns.push(b);
+  }
+  $("adv-today").addEventListener("click", claimToday);
+}
+function updateEvt() {
+  $("evt-when").textContent = winterText();
+  $("evt-dates").textContent = fmtWhen(WINTER.start) + T(" até ") + fmtWhen(WINTER.end);
+  advBtns.forEach((b, i) => { const on = !!evt.state.adv[i + 1]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  $("adv-count").textContent = advCount() + "/" + WINTER.gifts;
+  const done = evt.state.last === todayKey();
+  $("adv-today").disabled = done || advCount() >= WINTER.gifts || Date.now() > WINTER.end;
+  $("adv-today").textContent = done ? T("Presente de hoje já marcado") : T("Peguei o presente de hoje");
+  $("evt-sexta").textContent = sextaText();
+}
+
+/* ---------- Busca única ---------- */
+function searchPlaces(c) {
+  const out = [["inv", "Droidex"]];
+  const reqs = []; for (let i = 0; i < state.target; i++) for (const [d] of REBIRTHS[i][1]) if (d === c.name) reqs.push(i + 1);
+  for (const n of reqs.slice(0, 4)) out.push(["ren", "R" + n, n]);
+  if (c.kind !== "iconic") out.push(["fla", T("Flagelo")], ["imp", T("Impecáveis")]);
+  for (const x of copiesOf(c.name).slice(0, 3)) out.push(["stk", x.slot]);
+  if (c.kind === "fusion" || fusionsUsing(c.name).length) out.push(["fus", T("Fusões")]);
+  return out;
+}
+function flash(node) { if (!node) return; node.scrollIntoView({ block: "center" }); node.classList.remove("flash"); void node.offsetWidth; node.classList.add("flash"); }
+function setQ(id, v) { const i = $(id); i.value = v; i.dispatchEvent(new Event("input")); }
+function goDroid(tab, name, n) {
+  closeSearch(); $("gq").value = "";
+  showTab(tab);
+  if (tab === "inv") { setQ("inv-q", name); flash(invRows.get(name).row); }
+  else if (tab === "fla") { setSeg("fla-status", "all"); flaFilter.status = "all"; setQ("fla-q", name); flash(flaRows.get(name).row); }
+  else if (tab === "imp") { setQ("imp-q", name); const c = impCards.find(x => x.it.name === name); flash(c && c.b); }
+  else if (tab === "stk") { setQ("stk-q", n || name); const r = stkRows.get(n); flash(r && r.b); }
+  else if (tab === "fus") { setQ("fus-q", name); const c = fusCards.find(x => !x.card.hidden); flash(c && c.card); }
+  else if (tab === "ren") jumpTo(n);
+}
+function closeSearch() { $("gres").hidden = true; }
+function runSearch() {
+  const q = norm($("gq").value.trim()), box = $("gres");
+  box.textContent = "";
+  if (!q) { box.hidden = true; return; }
+  const hits = CATALOG.filter(c => norm(c.name).includes(q)).slice(0, 8);
+  if (!hits.length) box.append(el("p", "hidden-note", T("Nenhum droid com esse nome.")));
+  for (const c of hits) {
+    const row = el("div", "g-row");
+    row.append(el("b", "", c.name), el("small", "", (c.kind === "iconic" ? T("Icônico") : RARITY_NAMES[c.rar]) + " · " + typeName(c.type)));
+    const links = el("div", "g-links");
+    for (const [tab, label, n] of searchPlaces(c)) {
+      const b = el("button", "btn mini", label); b.type = "button";
+      b.addEventListener("click", () => goDroid(tab, c.name, n));
+      links.append(b);
+    }
+    row.append(links); box.append(row);
+  }
+  box.hidden = false;
+}
+$("gq").addEventListener("input", runSearch);
+$("gq").addEventListener("keydown", e => { if (e.key === "Escape") { $("gq").value = ""; closeSearch(); } });
+document.addEventListener("click", e => { if (!e.target.closest(".gsearch")) closeSearch(); });
+
+/* ---------- Cards novos do Início ---------- */
+function updateHomeV6() {
+  // Progresso do jogador
+  const p = prog.state, need = p.reb == null || p.sup == null;
+  $("hc-prog-form").hidden = !need && !progEditing;
+  $("hc-prog-view").hidden = need || progEditing;
+  if (!need) {
+    $("hc-prog-reb").textContent = fmtInt(p.reb);
+    $("hc-prog-sup").textContent = fmtInt(p.sup);
+    $("hc-prog-path").textContent = T("Caminho ") + cur.cycle + " · " + doneCount(state) + "/" + state.target + T(" renascimentos marcados");
+  }
+  // Evento de inverno
+  $("hc-evt-when").textContent = winterText();
+  $("hc-evt-adv").textContent = T("Calendário do Advento: ") + advCount() + "/" + WINTER.gifts;
+  const done = evt.state.last === todayKey();
+  $("hc-evt-today").disabled = done || advCount() >= WINTER.gifts || Date.now() > WINTER.end;
+  $("hc-evt-today").textContent = done ? T("Presente de hoje já marcado") : T("Peguei o presente de hoje");
+  $("hc-evt").hidden = Date.now() > WINTER.end + 3 * 864e5;
+  // Sexta do Scourge
+  const w = scourgeWin();
+  $("hc-sexta-n").textContent = w.active ? T("Acontecendo agora") : fmtLeft(w.start - Date.now());
+  $("hc-sexta-text").textContent = sextaText();
+  $("hc-sexta").classList.toggle("full", w.active);
+  // Impecáveis
+  const ni = dexTotals().imp, nextTen = Math.min(101, (Math.floor(ni / 10) + 1) * 10);
+  $("hc-imp-n").textContent = ni + "/101";
+  $("hc-imp-text").textContent = T("Bônus de renda: ") + impBonus(ni) + (ni < 101 ? T(" · faltam ") + (nextTen - ni) + T(" para ") + impBonus(nextTen) : "");
+  // Inventário
+  const S = stk.state.s, c = tagCtx || (tagCtx = buildTagCtx());
+  const sg = Object.keys(S).filter(s => s.startsWith("SG")).length;
+  const vnd = new Set(Object.values(S).map(v => v[0]).filter(n => c.sell.has(n))).size;
+  const amg = Object.entries(S).filter(([s, v]) => s.startsWith("PJ") && c.amg.has(v[0])).length;
+  $("hc-stk-n").textContent = (21 - sg) + T(" vagas livres no saguão");
+  const ul = $("hc-stk-list"); ul.textContent = "";
+  ul.append(el("li", "", T("Para vender (VND): ") + vnd), el("li", "", T("Projetos para o amigo (AMG): ") + amg));
+}
+let progEditing = false;
+function openProgForm() {
+  progEditing = true;
+  $("hc-prog-in-reb").value = prog.state.reb != null ? prog.state.reb : "";
+  $("hc-prog-in-sup").value = prog.state.sup != null ? prog.state.sup : "";
+  updateHome();
+  $("hc-prog-in-reb").focus();
+}
+$("hc-prog-edit").addEventListener("click", openProgForm);
+$("hc-prog-save").addEventListener("click", () => {
+  const r = Number($("hc-prog-in-reb").value), s = Number($("hc-prog-in-sup").value);
+  if (!Number.isInteger(r) || r < 0 || !Number.isInteger(s) || s < 0 || $("hc-prog-in-reb").value === "" || $("hc-prog-in-sup").value === "") { $("hc-prog-msg").textContent = T("Informe os dois números, como aparecem no jogo."); return; }
+  $("hc-prog-msg").textContent = "";
+  progEditing = false;
+  change(prog, st => { st.reb = r; st.sup = s; });
+  updateHome();
+});
+$("hc-evt-today").addEventListener("click", claimToday);
+$("hc-evt-go").addEventListener("click", () => goTab("evt"));
+$("hc-sexta-go").addEventListener("click", () => goTab("fla"));
+$("hc-imp-go").addEventListener("click", () => goTab("imp"));
+$("hc-stk-go").addEventListener("click", () => goTab("stk"));
 
 /* ================= Conexão com a conta ================= */
 async function connect() {
@@ -5158,7 +5813,7 @@ async function connectAccount() {
     }
   } catch (e) { /* segue com o que está no navegador */ }
   conn.db = db; conn.uid = uid;
-  attach(inv); attach(sc); attach(dex); attach(stk);
+  attach(inv); attach(sc); attach(dex); attach(stk); attach(prog); attach(evt);
   if (prefs.cycle !== cur.cycle) openCycle(prefs.cycle);
   else { renderTabs(); renderCycleInfo(); update(); attach(cur); }
   loadPrevHeld(); updateBackupInfo();
@@ -5175,7 +5830,7 @@ async function snapshot() {
     }
     ciclos[c] = st;
   }
-  return { app: "central-droid-tycoon", v: 2, data: new Date().toISOString().slice(0, 10), inventario: inv.state, droidex: dex.state, estoque: stk.state, scourgedex: sc.state, ciclos, prefs: prefsBody(), lang: LANG };
+  return { app: "central-droid-tycoon", v: 2, data: new Date().toISOString().slice(0, 10), inventario: inv.state, droidex: dex.state, estoque: stk.state, progresso: prog.state, eventos: evt.state, scourgedex: sc.state, ciclos, prefs: prefsBody(), lang: LANG };
 }
 const encodeBk = o => "DT1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function decodeBk(text) {
@@ -5212,12 +5867,12 @@ $("bk-restore").addEventListener("click", () => {
   let o;
   try { o = decodeBk($("bk-text").value); } catch (e) { bkSay(T("Código inválido. Cole o código inteiro, começando por DT1:, ou abra o arquivo de backup."), true); return; }
   ask({ title: T("Restaurar este backup?"), text: T("Isso substitui tudo o que está salvo aqui (Droidex, fusões, os 6 caminhos, Scourgedex e preferências) pelo backup de ") + (o.data || T("data desconhecida")) + T(". Não dá para desfazer."), yes: T("Restaurar"), danger: true }, async () => {
-    const docs = [["inventario", "inventario-v2", inv.cleanFn(o.inventario)], ["droidex", "droidex-v1", dex.cleanFn(o.droidex)], ["estoque", "inventario-base-v1", stk.cleanFn(o.estoque)], ["scourgedex", "scourgedex-v1", sc.cleanFn(o.scourgedex)]];
+    const docs = [["inventario", "inventario-v2", inv.cleanFn(o.inventario)], ["droidex", "droidex-v1", dex.cleanFn(o.droidex)], ["estoque", "inventario-base-v1", stk.cleanFn(o.estoque)], ["progresso", "progresso-v1", prog.cleanFn(o.progresso)], ["eventos", "eventos-v1", evt.cleanFn(o.eventos)], ["scourgedex", "scourgedex-v1", sc.cleanFn(o.scourgedex)]];
     for (const c of Object.keys(CYCLES)) docs.push(["ciclo" + c, lsKey(c), clean(o.ciclos && o.ciclos[c])]);
     const p = o.prefs || {};
     const pr = { cycle: CYCLES[p.cycle] ? p.cycle : 2, hideDone: !!p.hideDone, tab: TABS.includes(p.tab) ? p.tab : "", planOpen: p.planOpen !== false, sellOpen: true, fusRenOpen: false, mineOpen: false, invClosed: [], flaClosed: [], flaCompact: false };
     readPrefs(p, pr);
-    for (const s of [inv, sc, cur, dex, stk]) { clearTimeout(s.timer); s.ref = null; if (s.unsub) s.unsub(); }
+    for (const s of [inv, sc, cur, dex, stk, prog, evt]) { clearTimeout(s.timer); s.ref = null; if (s.unsub) s.unsub(); }
     for (const [, k, v] of docs) writeLS(k, v);
     writeLS(PREF_KEY, pr);
     if (LANGS[o.lang]) { try { localStorage.setItem("cdt-lang", o.lang); } catch (e) { /* sem armazenamento */ } }
@@ -5260,15 +5915,15 @@ $("copy-code").addEventListener("click", () => {
 
 /* ================= Versões ================= */
 // Versão da ilha (jogo) para a qual os dados estão atualizados, e versão desta ferramenta.
-const GAME_VERSION = "v1.41.0", GAME_DATE = "26/11/2026";
-const SITE_VERSION = IN_CLAUDE ? T("Pré v0.5 Beta") : "v0.5 Beta";
+const GAME_VERSION = "v1.42.0", GAME_DATE = "04/12/2026";
+const SITE_VERSION = IN_CLAUDE ? T("Pré v0.6 Beta") : "v0.6 Beta";
 
 /* ---------- Seletor de idioma ---------- */
 async function setLang(v) {
   if (v === LANG) return;
   try { localStorage.setItem("cdt-lang", v); } catch (e) { /* sem armazenamento */ }
   // Grava na conta o que ainda estiver pendente antes de recarregar no novo idioma.
-  for (const s of [inv, sc, cur, dex, stk]) if (s.ref && s.loaded && s.dirty) { clearTimeout(s.timer); try { await flush(s); } catch (e) { /* segue */ } }
+  for (const s of [inv, sc, cur, dex, stk, prog, evt]) if (s.ref && s.loaded && s.dirty) { clearTimeout(s.timer); try { await flush(s); } catch (e) { /* segue */ } }
   location.reload();
 }
 document.querySelectorAll(".lang button").forEach(b => {
@@ -5331,20 +5986,27 @@ $("btn-opts").addEventListener("click", () => openSheet(T("Opções"), body => {
   row().append(bk);
 }));
 // Instalar como app (só no site publicado, com HTTPS).
-if (!IN_CLAUDE && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => { /* segue sem cache */ });
+if (!IN_CLAUDE && "serviceWorker" in navigator && location.protocol === "https:") {
+  // Quando uma versão nova do site assume, recarrega uma vez para mostrar a versão nova.
+  const hadSw = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSw && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => { /* segue sem cache */ });
+}
 
 /* ================= Início ================= */
-$("game-ver").textContent = GAME_VERSION; $("game-ver-date").textContent = { pt: "de " + GAME_DATE, en: "from Nov 26, 2026", es: "del 26/11/2026" }[LANG];
+$("game-ver").textContent = GAME_VERSION; $("game-ver-date").textContent = { pt: "de " + GAME_DATE, en: "from Dec 4, 2026", es: "del 04/12/2026" }[LANG];
 $("site-ver").textContent = T("Versão do site: ") + SITE_VERSION;
 if (!IN_CLAUDE) $("privacy").textContent = T("Suas marcações ficam só neste navegador. Ninguém mais vê.");
 else $("bk-download").hidden = true;   // o visualizador do Claude não deixa baixar arquivos; o código de backup funciona
 applyMode();
 if (APP) { view.mode = "next"; setSeg("f-view", "next"); }
-buildInv(); buildFus(); buildFla(); buildStk(); buildImp();
+buildInv(); buildFus(); buildFla(); buildStk(); buildImp(); buildEvt();
 $("fla-compact").checked = prefs.flaCompact; $("fla-list").classList.toggle("compact", prefs.flaCompact);
 applyFolds();
 renderTabs(); renderCycleInfo(); render();
 updateInv(); updateFus(); updateFla(); updateImp(); updateStk(); updateBackupInfo();
+updateEvt(); updateSexta();
 showTab(hashTab() || "home"); markLast(); updateTabCounts();
 tryMigrate();
 connect();

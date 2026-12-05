@@ -2,20 +2,22 @@
 
 Ferramenta de fã para a ilha **Star Wars: Droid Tycoon** do Fortnite (código da ilha `7865-8305-9184`, criada por FOAD). Disponível em português (PT), inglês (EN) e espanhol (ES). Feita por Master Djinn.
 
-- **Versão do site:** v0.5 Beta
-- **Dados atualizados para a ilha:** v1.41.0, de 26/11/2026
+- **Versão do site:** v0.6 Beta
+- **Dados atualizados para a ilha:** v1.42.0, de 04/12/2026
 
 Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**:
 
-- **Início:** três cards: continuar de onde parou, próximo passo do caminho e Scourgedex da semana.
+- **Início:** seu progresso no jogo (total de renascimentos e de Super Renascimentos), continuar de onde parou, próximo passo do caminho, Scourgedex da semana, evento de inverno, sexta do Scourge, impecáveis e inventário.
+- **Busca única:** um campo no topo procura o droid em todas as abas e leva direto a ele.
 - **Droidex:** marque as variantes que você já fez de cada um dos 112 droids, como no Droidex do jogo (Padrão a Estelar, as cinco cores de Kyber e Flagelo). A estrela ao lado do nome marca o droid como impecável. Também dá para ler prints do Droidex do jogo.
-- **Renascimentos:** os 40 renascimentos de cada um dos 6 caminhos, com a variante pedida, os chips que faltam, o plano de chips, onde o droid volta a ser pedido, as fusões que valem por ele e o que já pode ser vendido.
+- **Renascimentos:** os 50 renascimentos de cada um dos 6 caminhos, com a variante pedida (inclusive a cor do Kyber), os Cristais Nova de cada nível, os chips que faltam, o plano de chips, o botão de Super Renascimento, onde o droid volta a ser pedido, as fusões que valem por ele e o que já pode ser vendido.
 - **Controle Flagelo:** os 101 espaços do Scourgedex em 5 páginas, com Falta, Tenho e Entregue, as cópias Flagelo e Kyber que cada droid precisa, o plano de cada fusão em Flagelo, os marcos, o contador de prestígios e a leitura de prints.
 - **Em Mais:**
   - **Inventário:** a base vaga por vaga (setores, saguão, fusões e projetos), com etiquetas curtas e venda por vaga.
   - **Fusões:** as 28 receitas, com ingredientes separados, fusões fabricadas e favoritas.
   - **Impecáveis:** os 101 droids e o bônus de renda.
-  - **Almanaque** e **Calculadora da base:** em breve.
+  - **Eventos:** o evento de inverno, o Calendário do Advento e a sexta do Scourge.
+  - **Almanaque**, **Nova Shop**, **Minha Base** e **Calculadora da base:** em breve.
 
 A aba aberta fica no endereço da página (por exemplo, `#impecaveis`), então dá para mandar o link direto.
 
@@ -35,6 +37,15 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Novidades
 
+- **v0.6 Beta:**
+  - Dados da ilha v1.42.0: renascimentos até o nível 50, com pedidos de fusões, protocolos e cores de Kyber. Um pedido de Kyber vale a cor pedida ou uma superior (Verde, Azul, Roxo, Amarelo).
+  - **Início** com o progresso no jogo: total de renascimentos e de Super Renascimentos, que somam sozinhos, com botão **Atualizar**. Cards novos: evento de inverno, sexta do Scourge, impecáveis e inventário.
+  - Botão **Fazer Super Renascimento**: aparece com o renascimento 12 concluído e um Lendário Arco-íris no inventário. Uma janela só confirma, pergunta em que nível foi, avisa dos projetos para o amigo e limpa o inventário.
+  - **Sexta do Scourge** com contagem regressiva (horário da comunidade, valor estimado).
+  - Aba **Eventos** com o evento de inverno, o evento B2-EMO e o Calendário do Advento.
+  - **Busca única** em todas as abas.
+  - Nova Shop e Minha Base no "Mais", com o selo "Em breve".
+  - O site agora busca primeiro a versão mais nova: as próximas atualizações aparecem já na primeira visita.
 - **v0.5 Beta:**
   - Barra nova com **Início**, **Droidex**, **Renascimentos**, **Controle Flagelo** e **Mais**, nos dois modos. A página abre no Início, e a aba usada por último ganha uma pequena marca.
   - **Inventário** de volta, vaga por vaga, com siglas (OP01, BT01, AS01, SG01, TQ01, PJ01, CH01, OPbf, OPpc…) e etiquetas (R23, SDEX, FUZ, VND, AMG, PRX). Ele conversa com Renascimentos nos dois sentidos e preenche o Droidex. Vender marca só o droid daquela vaga. Há um botão **Limpar inventário**.
@@ -64,7 +75,7 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Fontes dos dados
 
-Requisitos de renascimento: Tycoon Tools, Droidex (nackz.dev e droidex.dubtrackr.win) e Dilly. Droids, raridades e receitas: DroidIndex. Scourgedex: guia do DroidIndex. Bônus de impecáveis: conferido num print do jogo. Os preços usados para ordenar os projetos do amigo e o último passo dos chips (Estelar → Kyber) são valores estimados. Os dados vêm da comunidade e podem mudar com atualizações do jogo.
+Requisitos de renascimento: Tycoon Tools, Droidex (nackz.dev e droidex.dubtrackr.win) e Dilly. Droids, raridades e receitas: DroidIndex. Scourgedex: guia do DroidIndex. Bônus de impecáveis: conferido num print do jogo. Renascimentos 41 a 50 e Cristais Nova por nível: copiados da tela do jogo. Novidades da v1.42.0 e evento de inverno: notas da versão no Discord oficial. Horário da sexta do Scourge: guia da comunidade (valor estimado). Os preços usados para ordenar os projetos do amigo e o último passo dos chips (Estelar → Kyber) são valores estimados. Os dados vêm da comunidade e podem mudar com atualizações do jogo.
 
 ## Aviso
 
