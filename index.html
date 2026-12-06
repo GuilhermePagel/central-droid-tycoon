@@ -5489,13 +5489,13 @@ function renderFlaShots() {
 /* ================= Renascimentos ================= */
 // loc[droid]: 1 = projeto guardado; 3 = montado, em uso; 4 = montado, no saguão; 5 = montado, em bancada ou tanque.
 // fus[fusão]: raridade (índice de TIERS) da fusão montada neste ciclo.
-const blank = () => ({ have: {}, done: {}, sold: {}, held: {}, loc: {}, fus: {}, target: 50 });
+const blank = () => ({ have: {}, done: {}, sold: {}, held: {}, loc: {}, fus: {}, target: 50, tv: 2 });
 function clean(o) {
-  const t = Number(o && o.target);
+  const t0 = Number(o && o.target), t = !(o && o.tv) && t0 === 40 ? 50 : t0;
   const loc = {}, fus = {};
   for (const [k, v] of Object.entries(rnObj(obj(o && o.loc)))) if (isLoc(v)) loc[k] = v;
   for (const [k, v] of Object.entries(rnObj(obj(o && o.fus)))) if (isRank(v) && FUSIONS.some(f => f.name === k)) fus[k] = v;
-  return { have: rnObj(obj(o && o.have)), done: obj(o && o.done), sold: rnObj(obj(o && o.sold)), held: rnObj(obj(o && o.held)), loc, fus, target: t >= 12 && t <= 50 ? t : 50 };
+  return { have: rnObj(obj(o && o.have)), done: obj(o && o.done), sold: rnObj(obj(o && o.sold)), held: rnObj(obj(o && o.held)), loc, fus, target: t >= 12 && t <= 50 ? t : 50, tv: 2 };
 }
 // O "Você tem" e o local vêm do inventário (v0.5): vale a melhor cópia montada; sem nenhuma montada, o projeto.
 const locOf = droid => { const b = bestCopy(droid); return b ? SEC_LOC[b.sec] : 0; };
