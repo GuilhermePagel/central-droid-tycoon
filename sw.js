@@ -1,6 +1,6 @@
 // Central Droid Tycoon: funciona sem internet depois da primeira visita.
 // Desde a v0.6, busca primeiro a versão mais nova e só usa a cópia guardada sem conexão.
-const CACHE = "cdt-v0.6.0";
+const CACHE = "cdt-v0.7.0";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

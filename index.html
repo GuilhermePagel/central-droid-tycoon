@@ -311,6 +311,10 @@ details.fold-tier > summary .fold-btn, details.fold-tier > summary .only { font:
 .card.ready { border-top-color: var(--ok); }
 .card.done { border-top-color: var(--ok); opacity: .78; }
 .card-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.card-head h2 { cursor: pointer; }
+.card.collapsed > table { display: none; }
+.card.collapsed .card-head { border-bottom: 0; }
+.card-fold { margin-left: 4px; }
 .card-head h2 { font-size: 20px; }
 .credits { font: 600 14px var(--mono); color: var(--muted); }
 .pill { font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
@@ -727,6 +731,63 @@ button.imp-star:hover { color: var(--gold); }
 .adv:hover { border-color: var(--accent); }
 .adv.on { background: var(--gold); border: 1px solid var(--gold); color: var(--on-gold); }
 @media (max-width: 560px) { .adv-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ================= v0.7 ================= */
+/* Apoie o criador */
+.support { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13.5px; color: var(--muted); }
+.support b { color: var(--accent); font-family: var(--mono); letter-spacing: .02em; }
+.support .icon-btn { flex: none; width: 36px; height: 36px; }
+.support .icon-btn svg { width: 18px; height: 18px; }
+.foot-support { flex-basis: 100%; }
+.home-support { justify-content: center; text-align: center; padding: 8px 0; }
+.mode-support { grid-column: 1 / -1; color: inherit; opacity: .9; }
+.mode-support b { color: var(--gold); }
+
+/* Renascimentos: símbolo de fusão */
+.fz-ico { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 6px; vertical-align: -3px; color: var(--r-epico); }
+.fz-ico svg { width: 18px; height: 18px; }
+
+/* Inventário: vagas bloqueadas */
+.slot-card.locked { opacity: .55; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(127,127,127,.08) 8px 16px); border-left-color: var(--line); }
+.slot-card.locked:not(.empty) { opacity: 1; border-color: var(--warn); border-left-color: var(--warn); }
+.slot-card.locked .sl-name { font-size: 12px; }
+.tg-lock { color: var(--warn); border-color: var(--warn); }
+
+/* Nova Shop */
+.ns-top { display: grid; gap: 8px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--smoke); border-radius: 14px; }
+.ns-cry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-weight: 700; }
+.ns-cry input { width: 160px; min-height: 44px; padding: 6px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; font: 400 22px var(--brand); color: var(--smoke); }
+.ns-need { font-size: 14px; color: var(--muted); }
+.ns-top .bar i { background: var(--smoke); }
+.ns-legend { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.ns-legend .lg { width: 12px; height: 12px; border-radius: 3px; border: 2px solid var(--smoke); display: inline-block; }
+.ns-legend .lg.tgt { background: var(--smoke); }
+.ns-sec { display: grid; gap: 10px; }
+.ns-sec h2 { font-size: 19px; color: var(--smoke); }
+.ns-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; align-items: start; }
+.ns-card { display: grid; gap: 8px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.ns-card.done { border-color: var(--ok); }
+.ns-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.ns-name { font: 700 15.5px/1.25 var(--display); }
+.ns-cnt { font: 600 13px var(--mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ns-unlock { margin: 0; font-size: 12.5px; color: var(--smoke); }
+.ns-unlock.warn { color: var(--warn); }
+.ns-pages { display: flex; flex-wrap: wrap; gap: 4px; }
+.ns-lvs { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 5px; }
+.ns-lv { display: grid; gap: 0; justify-items: center; min-height: 48px; padding: 4px 2px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ns-lv:hover { border-color: var(--accent); }
+.ns-n { font: 700 14px var(--mono); }
+.ns-c { font-size: 11.5px; color: var(--muted); }
+.ns-lv.own { border: 2px solid var(--smoke); }
+.ns-lv.own .ns-n { color: var(--smoke); }
+.ns-lv.tgt { background: var(--smoke); border-color: var(--smoke); color: var(--on-gold); }
+.ns-lv.tgt .ns-c { color: var(--on-gold); }
+.ns-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; }
+.ns-extra .btn.step.mini { min-width: 36px; min-height: 36px; padding: 0 10px; font-size: 18px; }
+.ns-prog { color: var(--muted); font-size: 12px; }
+.ns-price { font: 600 13.5px var(--mono); color: var(--muted); }
+.ns-one { justify-self: start; }
+.ns-one.tgt { background: var(--smoke); border-color: var(--smoke); color: var(--on-gold); }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } .flash { animation: none; } }
 </style>
 </head>
@@ -765,10 +826,11 @@ button.imp-star:hover { color: var(--gold); }
     </div>
     <ul class="mode-facts">
       <li><b>Base e créditos</b>Compre projetos (blueprints) na esteira e no Sandcrawler, monte os droids na oficina e deixe que gerem créditos por segundo.</li>
-      <li><b>Variantes</b>Cada droid evolui com chips: Padrão, Ouro, Diamante, Arco-íris, Beskar, Galáctico, Estelar e Kyber. Flagelo vale para qualquer pedido.</li>
+      <li><b>Variantes</b>Cada droid evolui com chips: Padrão, Ouro, Diamante, Arco-íris, Beskar, Galáctico, Estelar e Kyber. Flagelo vale para pedidos até Kyber Verde.</li>
       <li><b>Renascimento</b>Cada nível pede créditos e três droids ativos na base. Gasta os créditos, mantém os droids e dá bônus permanentes.</li>
       <li><b>Super Renascimento e Flagelo</b>O Super Renascimento libera no nível 12 e leva ao próximo dos 6 caminhos. Às sextas, entregue Flagelos no Scourgedex para prestigiar.</li>
     </ul>
+    <p class="support mode-support"><span>Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.</span><button type="button" class="icon-btn copy-creator" aria-label="Copiar o código themasterdjinn" title="Copiar o código themasterdjinn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></p>
     <p class="mode-fine">Ferramenta de fã, sem ligação com a Epic Games, a Lucasfilm ou a FOAD. Os dados vêm de guias da comunidade e podem mudar com atualizações do jogo.</p>
   </section>
 
@@ -857,6 +919,7 @@ button.imp-star:hover { color: var(--gold); }
         <button type="button" class="btn" id="hc-stk-go">Abrir Inventário</button>
       </article>
     </div>
+    <p class="support home-support"><span>Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.</span><button type="button" class="icon-btn copy-creator" aria-label="Copiar o código themasterdjinn" title="Copiar o código themasterdjinn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></p>
   </div>
 
   <!-- ================= Droidex ================= -->
@@ -867,7 +930,7 @@ button.imp-star:hover { color: var(--gold); }
         <p class="lede">Marque as variantes de cada droid que você já fez, como no Droidex do jogo: bolinha cheia é feita, vazia é ainda não feita. A estrela ao lado do nome marca o droid como impecável, que no jogo vale para todas as variantes. Um droid informado no Inventário, em Renascimentos ou no Controle Flagelo aparece aqui sozinho.</p>
       </div>
       <div class="stats">
-        <div class="stat ok"><b id="dex-total">0/920</b><span>no Droidex do jogo (Padrão a Estelar, Kyber Base e Flagelo)</span><div class="bar"><i id="dex-bar"></i></div></div>
+        <div class="stat ok"><b id="dex-total">0/922</b><span>no Droidex do jogo (Padrão a Estelar, Kyber Base e Flagelo)</span><div class="bar"><i id="dex-bar"></i></div></div>
         <div class="stat"><b id="dex-kyber">0/404</b><span>cores de Kyber (Verde, Azul, Roxo e Amarelo)</span></div>
         <div class="stat sc"><b id="dex-imp">0/101</b><span>droids impecáveis</span></div>
       </div>
@@ -907,7 +970,7 @@ button.imp-star:hover { color: var(--gold); }
     <div class="stack" id="inv-list"></div>
     <p class="empty" id="inv-empty" hidden><img class="mascot" data-mascot="risada" alt="">Nenhum droid com esses filtros. Limpe a busca ou escolha outra variante.</p>
     <div class="foot">
-      <span class="save">Contagem: 112 droids no Padrão (69 de projeto, 28 de fusão, 4 de protocolo e 11 icônicos) e 101 em cada outra variante. Os icônicos só existem no Padrão.</span>
+      <span class="save">Contagem: 114 droids no Padrão (69 de projeto, 28 de fusão, 4 de protocolo e 13 icônicos) e 101 em cada outra variante. Os icônicos só existem no Padrão.</span>
       <button type="button" class="btn reset" id="inv-reset">Limpar o Droidex</button>
     </div>
   </div>
@@ -934,18 +997,6 @@ button.imp-star:hover { color: var(--gold); }
       <p class="cele" id="ren-cele" hidden><img class="mascot" data-mascot="joinha" alt=""><span>Caminho concluído! Você chegou à meta deste caminho.</span></p>
     </header>
 
-    <div class="tools">
-      <input type="search" id="q" placeholder="Buscar droid, como R7" aria-label="Buscar droid nos renascimentos">
-      <div class="seg" id="f-view" role="group" aria-label="Quais renascimentos mostrar">
-        <button type="button" data-v="all" aria-pressed="true">Todos</button>
-        <button type="button" data-v="next" aria-pressed="false">Um por vez</button>
-      </div>
-      <label class="toggle" for="hide-done"><input type="checkbox" id="hide-done">Ocultar concluídos</label>
-      <label class="target" for="target">Meta: chegar ao
-        <select id="target"></select>
-      </label>
-      <button type="button" class="btn reset" id="reset">Resetar caminho</button>
-    </div>
 
     <details class="fold friendback sheetish" id="friend-back" hidden open>
       <summary><span class="fold-sum"><h2 id="fb-title">Projetos que o amigo guardou</h2><span id="fb-sum"></span></span><span class="fold-btn" aria-hidden="true"><span class="when-closed">Mostrar</span><span class="when-open">Recolher</span></span></summary>
@@ -989,11 +1040,28 @@ button.imp-star:hover { color: var(--gold); }
         <span class="fold-btn" aria-hidden="true"><span class="when-closed">Mostrar</span><span class="when-open">Recolher</span></span>
       </summary>
       <div class="fold-body"><button type="button" class="sheet-x" aria-label="Fechar">×</button>
-        <p>Uma fusão conta para os pedidos dos seus ingredientes. Informe a variante de cada fusão montada neste caminho: quando ela é igual ou superior à pedida, você não precisa do droid de projeto naquele renascimento (uma fusão Ouro cobre pedidos Padrão e Ouro, não Diamante). Flagelo vale para qualquer pedido. Esta lista é só deste caminho e não muda a aba Fusões.</p>
+        <p>Uma fusão conta para os pedidos dos seus ingredientes. Informe a variante de cada fusão montada neste caminho: quando ela é igual ou superior à pedida, você não precisa do droid de projeto naquele renascimento (uma fusão Ouro cobre pedidos Padrão e Ouro, não Diamante). Flagelo vale para pedidos até Kyber Verde. Esta lista é só deste caminho e não muda a aba Fusões.</p>
         <div class="fusren-list" id="fusren-list"></div>
       </div>
     </details>
 
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar droid, como R7" aria-label="Buscar droid nos renascimentos">
+      <div class="seg" id="f-view" role="group" aria-label="Quais renascimentos mostrar">
+        <button type="button" data-v="all" aria-pressed="true">Todos</button>
+        <button type="button" data-v="next" aria-pressed="false">Um por vez</button>
+      </div>
+      <label class="toggle" for="hide-done"><input type="checkbox" id="hide-done">Ocultar concluídos</label>
+      <label class="target" for="target">Meta: chegar ao
+        <select id="target"></select>
+      </label>
+      <div class="seg" id="ren-fold" role="group" aria-label="Exibição dos renascimentos">
+        <button type="button" data-v="none" aria-pressed="false">Recolher tudo</button>
+        <button type="button" data-v="all" aria-pressed="true">Mostrar tudo</button>
+        <button type="button" data-v="cur" aria-pressed="false">Só a atual</button>
+      </div>
+      <button type="button" class="btn reset" id="reset">Resetar caminho</button>
+    </div>
     <p class="hidden-note" id="hidden-note" hidden></p>
     <nav class="focus-nav" id="focus-nav" hidden><button type="button" class="btn" id="fx-prev">‹ Anterior</button><b id="fx-label"></b><button type="button" class="btn" id="fx-next">Seguinte ›</button></nav>
     <div class="list" id="list"></div>
@@ -1010,7 +1078,7 @@ button.imp-star:hover { color: var(--gold); }
       </table>
       <div class="friend-foot">
         <p><strong>Como a ordem é feita:</strong> pelo preço aproximado do droid na variante mais alta que o próximo caminho pede, que junta a raridade do droid (Mítico custa mais que Comum) e o nível de evolução. Quem é pedido mais vezes ganha um bônus, porque um projeto só cobre todos esses pedidos.</p>
-        <p><strong>Se tiver um projeto Flagelo</strong> de algum destes droids, guarde esse: Flagelo vale para qualquer pedido. Um projeto Kyber precisa ser ativado depois de montado, o que custa Cristais Kyber.</p>
+        <p><strong>Se tiver um projeto Flagelo</strong> de algum destes droids, guarde esse: Flagelo vale para pedidos até Kyber Verde. Um projeto Kyber precisa ser ativado depois de montado, o que custa Cristais Kyber.</p>
         <p><strong>Antes de confiar nisso:</strong> não encontrei guia sobre passar projetos para um amigo. A lista assume que o projeto volta para você na variante em que foi guardado. Os valores são estimados a partir de guias da comunidade e servem só para ordenar a lista.</p>
       </div>
     </section>
@@ -1025,10 +1093,10 @@ button.imp-star:hover { color: var(--gold); }
         <li><strong>Antes de vender:</strong> vender um droid impecável não tem prejuízo: o impecável continua registrado no Droidex. Se tiver uma cópia de nível maior, a de nível menor também pode sair.</li>
         <li><strong>Kyber:</strong> só conta para o renascimento depois de ativado.</li>
         <li><strong>Onde está:</strong> droid montado conta para o renascimento onde quer que esteja: em uso, no saguão, nas bancadas de produção, na bancada ou no tanque de fusão. Só projeto guardado não conta, porque precisa ser montado antes. Sem essa informação, a página considera que o droid está montado.</li>
-        <li><strong>Fusões valem pelos ingredientes:</strong> desde a versão 1.38.0, um droid de fusão conta para o pedido de cada um dos seus ingredientes. Um LOW-MO, por exemplo, serve onde o renascimento pede A-LT ou Loadlifter. Marque na lista Fusões montadas neste caminho a variante de cada fusão: quando ela é igual ou superior à pedida, o pedido conta como pronto e você não precisa do droid de projeto naquele renascimento. Uma fusão Flagelo vale para qualquer pedido. Kyber inativo não conta.</li>
+        <li><strong>Fusões valem pelos ingredientes:</strong> desde a versão 1.38.0, um droid de fusão conta para o pedido de cada um dos seus ingredientes. Um LOW-MO, por exemplo, serve onde o renascimento pede A-LT ou Loadlifter. Marque na lista Fusões montadas neste caminho a variante de cada fusão: quando ela é igual ou superior à pedida, o pedido conta como pronto e você não precisa do droid de projeto naquele renascimento. Uma fusão Flagelo vale para pedidos até Kyber Verde. Kyber inativo não conta.</li>
         <li><strong>Kyber ativado:</strong> um Kyber só conta depois de ativado na bancada do Huyang, onde também se sorteia a cor (Verde, Azul, Roxo ou, desde a versão 1.41.0, Amarelo). A ativação e as trocas de cor custam Cristais Kyber, que vêm de missões ou da venda de droids Kyber (se isso estiver liberado na loja de Cristais Nova).</li>
         <li><strong>Chips:</strong> existe um tipo só de chip. O que muda é o preço de cada passo, que depende da raridade do droid. Quem você ainda não tem conta a partir de Padrão. Por passo (Padrão → Ouro até Estelar → Kyber), droid Comum: 10, 25, 40, 80, 120, 180, 240; Raro: 30, 60, 100, 250, 400, 750, 1.000; Épico: 120, 180, 240, 2.000, 5.000, 8.000, 12.000; Lendário: 400, 1.200, 2.500, 6.000, 16.000, 24.000, 30.000; Mítico: 4.000, 8.000, 14.000, 30.000, 60.000, 90.000, 110.000. O último passo (Estelar → Kyber) é valor estimado.</li>
-        <li><strong>Flagelo:</strong> desde a versão 1.36.0, um droid Flagelo vale para qualquer variante pedida, inclusive Kyber. Nenhum renascimento pede Flagelo, e não dá para evoluir um droid até ele com chips.</li>
+        <li><strong>Flagelo:</strong> um droid Flagelo vale para os pedidos até Kyber Verde. Para Kyber Azul, Roxo ou Amarelo, só serve um Kyber da cor pedida ou superior. Kyber Amarelo vale para todos os pedidos. Nenhum renascimento pede Flagelo, e não dá para evoluir um droid até ele com chips.</li>
         <li><strong>Progresso:</strong> cada caminho guarda o seu. Resetar um caminho não mexe nos outros nem no Droidex.</li>
       </ul>
       <div class="sources">
@@ -1087,11 +1155,11 @@ button.imp-star:hover { color: var(--gold); }
     <section class="plan" aria-labelledby="plan-title">
       <div class="plan-head">
         <h2 id="plan-title">Fusões em Flagelo: plano mais barato</h2>
-        <p>Uma fusão sai Flagelo com <strong>um ingrediente Flagelo e os outros dois em Kyber</strong>, em qualquer ordem. Assim, você não precisa conseguir os três ingredientes em Flagelo, e a escolha de qual vai em Flagelo muda muito o custo em chips.</p>
+        <p>Uma fusão sai Flagelo com <strong>um ingrediente Flagelo e os outros dois em Kyber</strong>, em qualquer ordem, ou com <strong>o Flagelo em primeiro e os outros em Estelar</strong> (ou misturando Estelar e Kyber). Com Estelar, o Flagelo precisa ser o primeiro droid da esquerda na máquina de fusão. Confira na tela de fusão se o resultado será Flagelo.</p>
         <ol>
-          <li><strong>Marque os Kyber que você já tem.</strong> Eles deixam de custar chips, e o plano passa a sugerir em Flagelo o ingrediente restante mais fácil de achar. Com um Loadlifter Kyber pronto, por exemplo, o LOW-MO pede só um A-LT Flagelo e um A-LT Kyber.</li>
-          <li><strong>Sem Kyber nenhum, o Flagelo vai no ingrediente mais caro de levar a Kyber.</strong> No LOW-MO, um Loadlifter Flagelo deixa os dois A-LT para subir: 5.180 chips, contra mais de 318 mil no caminho contrário.</li>
-          <li><strong>Você escolhe.</strong> Em cada fusão dá para trocar o ingrediente que vai em Flagelo. A página mostra quantos chips a escolha custa.</li>
+          <li><strong>O plano conta Estelar.</strong> Os outros dois ingredientes só precisam chegar a Estelar, o que custa bem menos chips que Kyber. Lembre de colocar o Flagelo primeiro.</li>
+          <li><strong>Marque os que você já tem.</strong> Um Estelar ou Kyber já marcado deixa de custar chips, e o plano passa a sugerir em Flagelo o ingrediente restante mais fácil de achar.</li>
+          <li><strong>Sem nenhum pronto, o Flagelo vai no ingrediente mais caro de subir.</strong> A página mostra quantos chips cada escolha custa.</li>
           <li><strong>Entregar consome o droid.</strong> O Flagelo que vai na fusão precisa ser outra cópia, além da que você entrega no espaço dele no Scourgedex.</li>
           <li><strong>Fusão rende em dobro:</strong> a fusão Flagelo preenche o espaço dela no Scourgedex gastando um Flagelo só, em vez de três.</li>
         </ol>
@@ -1100,8 +1168,8 @@ button.imp-star:hover { color: var(--gold); }
       <p class="hidden-note">O plano de cada fusão fica no cartão dela, na lista abaixo: toque em "Plano em Flagelo".</p>
       <div class="plan-foot">
         <p><strong>Onde está:</strong> projeto guardado precisa ser montado antes de fundir. Droid montado pode estar em uso, no saguão, nas bancadas de produção ou na bancada ou tanque de fusão.</p>
-        <p><strong>Chips:</strong> contados de Padrão até Kyber para cada Kyber que você ainda não tem. Se você já tem o droid em variante maior, o custo real é menor. Um Kyber ainda precisa ser ativado.</p>
-        <p><strong>Divergência:</strong> um guia aceita Estelar no lugar de Kyber nos dois outros slots. Se funcionar no jogo, o custo cai.</p>
+        <p><strong>Chips:</strong> contados de Padrão até Estelar para cada ingrediente que você ainda não tem. Se você já tem o droid em variante maior, o custo real é menor.</p>
+        <p><strong>Estelar ou Kyber:</strong> com Estelar (ou misturando Estelar e Kyber), o Flagelo precisa ser o primeiro da esquerda na máquina. Com dois Kyber, a ordem não importa.</p>
         <p><strong>KL-NK:</strong> usa dois PZ, que é protocolo. Protocolo não vira Flagelo com chips, só sai Flagelo da caixa do Scourge. Confira se PZ chega a Kyber com chips.</p>
       </div>
     </section>
@@ -1147,7 +1215,7 @@ button.imp-star:hover { color: var(--gold); }
         <li><strong>Sexta do Scourge:</strong> pelo horário da comunidade, vai de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado: confira no jogo.</li>
         <li><strong>Fonte única:</strong> a regra de sexta, os marcos e a regra da fusão vêm de um guia de fã. Confira no jogo.</li>
         <li><strong>Prestígios:</strong> use + e − para acertar o contador quando você já tinha prestigiado antes de usar esta página.</li>
-        <li><strong>Cópias:</strong> cada droid precisa de um Flagelo para a entrega e de mais um para cada fusão em que ele vai em Flagelo. Nas fusões em Flagelo, os outros ingredientes vão em Kyber (qualquer cor, mesmo ainda não ativado), e essas cópias não entram na conta de Flagelo. Dá para ajustar a quantidade com − e +.</li>
+        <li><strong>Cópias:</strong> cada droid precisa de um Flagelo para a entrega e de mais um para cada fusão em que ele vai em Flagelo. Nas fusões em Flagelo, os outros ingredientes vão em Estelar ou Kyber (qualquer cor, mesmo ainda não ativado), e essas cópias não entram na conta de Flagelo. Dá para ajustar a quantidade com − e +.</li>
       </ul>
       <div class="sources">
         <a href="https://droidindex.com/guides/scourgedex">DroidIndex: guia do Scourgedex</a>
@@ -1214,12 +1282,12 @@ button.imp-star:hover { color: var(--gold); }
       </div>
       <div class="stats">
         <div class="stat ok"><b id="stk-base">0</b><span>droids montados na base</span></div>
-        <div class="stat"><b id="stk-pj">0/9</b><span>projetos guardados</span></div>
-        <div class="stat"><b id="stk-sg">0/21</b><span>vagas do saguão ocupadas</span></div>
+        <div class="stat"><b id="stk-pj">0/0</b><span>projetos guardados</span></div>
+        <div class="stat"><b id="stk-sg">0/9</b><span>vagas do saguão ocupadas (das liberadas)</span></div>
         <div class="stat warn"><b id="stk-vnd">0</b><span>droids que já pode vender (VND)</span></div>
       </div>
     </header>
-    <p class="hidden-note">Por enquanto, todas as vagas aparecem disponíveis. Algumas dependem de melhorias da Nova Shop, como avisado em cada setor.</p>
+    <p class="hidden-note">As vagas que dependem da Nova Shop ficam bloqueadas até você marcar a compra na aba Nova Shop. Toque numa vaga bloqueada para ir até a melhoria.</p>
     <div class="tools">
       <input type="search" id="stk-q" placeholder="Buscar droid ou vaga" aria-label="Buscar droid ou vaga no inventário">
       <label class="toggle" for="stk-hide"><input type="checkbox" id="stk-hide">Esconder vagas vazias</label>
@@ -1334,11 +1402,29 @@ button.imp-star:hover { color: var(--gold); }
 
   <!-- ================= Nova Shop e Minha Base (em breve) ================= -->
   <div class="pane" id="pane-shop" role="tabpanel" aria-label="Nova Shop">
-    <header class="top"><div class="top-text">
-      <h1>Nova Shop <span class="soon">Em breve</span></h1>
-      <p class="lede">Marque as melhorias que você comprou na Nova Shop. Elas vão liberar no Inventário as vagas que dependem delas, como os tanques de fusão extras, as estações de chips e as vagas de projeto.</p>
-    </div></header>
-    <p class="empty"><img class="mascot" data-mascot="joinha" alt="">Esta aba ainda está sendo preparada.</p>
+    <header class="top">
+      <div class="top-text">
+        <h1>Nova Shop</h1>
+        <p class="lede">As melhorias da Loja de Nova. Toque num nível para marcar até onde você comprou; tocar de novo no nível marcado desfaz ele e os de cima. Em "Marcar meta", escolha até onde quer chegar e veja quantos Cristais Nova faltam. Super Renascimento e prestígio não mudam o que você comprou.</p>
+      </div>
+    </header>
+    <section class="ns-top">
+      <label class="ns-cry">Seus Cristais Nova <input type="number" id="ns-cry" min="0" inputmode="numeric"></label>
+      <p class="ns-need" id="ns-need"></p>
+      <div class="bar"><i id="ns-bar"></i></div>
+      <p class="hidden-note" id="ns-daily"></p>
+    </section>
+    <div class="tools">
+      <div class="seg" id="ns-mode" role="group" aria-label="Modo da Nova Shop">
+        <button type="button" data-v="own" aria-pressed="true">Marcar comprado</button>
+        <button type="button" data-v="tgt" aria-pressed="false">Marcar meta</button>
+        <button type="button" data-v="mine" aria-pressed="false">Minhas metas</button>
+      </div>
+      <span class="ns-legend"><i class="lg own"></i>Comprado <i class="lg tgt"></i>Meta</span>
+    </div>
+    <p class="hidden-note">Preços em Cristais Nova: valor estimado, confira no jogo. Itens com mais de 10 níveis ficam em páginas de 10.</p>
+    <p class="empty" id="ns-mine-empty" hidden>Nenhuma meta marcada. Use "Marcar meta" e toque no nível que você quer alcançar.</p>
+    <div class="stack" id="ns-list"></div>
   </div>
   <div class="pane" id="pane-base" role="tabpanel" aria-label="Minha Base">
     <header class="top"><div class="top-text">
@@ -1388,8 +1474,9 @@ button.imp-star:hover { color: var(--gold); }
   </section>
 
   <footer class="site-foot">
+    <p class="support foot-support"><span>Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.</span><button type="button" class="icon-btn copy-creator" aria-label="Copiar o código themasterdjinn" title="Copiar o código themasterdjinn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></p>
     <span id="privacy">Suas marcações são privadas: só a sua conta vê.</span>
-    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.6 Beta</span></span>
+    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.7 Beta</span></span>
   </footer>
 </div>
 
@@ -2174,7 +2261,104 @@ const I18N = {
 "Para vender (VND): ": "To sell (VND): ",
 "Projetos para o amigo (AMG): ": "Blueprints for a friend (AMG): ",
 "Informe os dois números, como aparecem no jogo.": "Enter both numbers, as they appear in the game.",
-"Pré v0.6 Beta": "Pre v0.6 Beta"
+"Pré v0.6 Beta": "Pre v0.6 Beta",
+"<b>Variantes</b>Cada droid evolui com chips: Padrão, Ouro, Diamante, Arco-íris, Beskar, Galáctico, Estelar e Kyber. Flagelo vale para pedidos até Kyber Verde.": "<b>Variants</b>Each droid levels up with chips: Default, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar and Kyber. Scourge counts for requests up to Green Kyber.",
+"Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.": "These tools are made, reviewed, updated and maintained for free. To support the creator, use code <b>themasterdjinn</b> in the Fortnite Item Shop.",
+"Copiar o código themasterdjinn": "Copy the code themasterdjinn",
+"Contagem: 114 droids no Padrão (69 de projeto, 28 de fusão, 4 de protocolo e 13 icônicos) e 101 em cada outra variante. Os icônicos só existem no Padrão.": "Count: 114 droids in Default (69 blueprint, 28 fusion, 4 protocol and 13 Iconic) and 101 in each other variant. Iconics only exist in Default.",
+"Uma fusão conta para os pedidos dos seus ingredientes. Informe a variante de cada fusão montada neste caminho: quando ela é igual ou superior à pedida, você não precisa do droid de projeto naquele renascimento (uma fusão Ouro cobre pedidos Padrão e Ouro, não Diamante). Flagelo vale para pedidos até Kyber Verde. Esta lista é só deste caminho e não muda a aba Fusões.": "A fusion counts for its ingredients' requests. Enter the variant of each fusion built on this path: when it's equal to or higher than the one requested, you don't need the blueprint droid for that rebirth (a Gold fusion covers Default and Gold requests, not Diamond). Scourge counts for requests up to Green Kyber. This list is only for this path and doesn't change the Fusions tab.",
+"<strong>Se tiver um projeto Flagelo</strong> de algum destes droids, guarde esse: Flagelo vale para pedidos até Kyber Verde. Um projeto Kyber precisa ser ativado depois de montado, o que custa Cristais Kyber.": "<strong>If you have a Scourge blueprint</strong> of any of these droids, store that one: Scourge counts for requests up to Green Kyber. A Kyber blueprint has to be activated after it's built, which costs Kyber Crystals.",
+"<strong>Fusões valem pelos ingredientes:</strong> desde a versão 1.38.0, um droid de fusão conta para o pedido de cada um dos seus ingredientes. Um LOW-MO, por exemplo, serve onde o renascimento pede A-LT ou Loadlifter. Marque na lista Fusões montadas neste caminho a variante de cada fusão: quando ela é igual ou superior à pedida, o pedido conta como pronto e você não precisa do droid de projeto naquele renascimento. Uma fusão Flagelo vale para pedidos até Kyber Verde. Kyber inativo não conta.": "<strong>Fusions count for their ingredients:</strong> since version 1.38.0, a fusion droid counts for the request of each of its ingredients. A LOW-MO, for example, works where the rebirth asks for A-LT or Loadlifter. Mark each fusion's variant in the Fusions built on this path list: when it's equal to or higher than the one requested, the request counts as ready and you don't need the blueprint droid for that rebirth. A Scourge fusion counts for requests up to Green Kyber. An inactive Kyber doesn't count.",
+"<strong>Flagelo:</strong> um droid Flagelo vale para os pedidos até Kyber Verde. Para Kyber Azul, Roxo ou Amarelo, só serve um Kyber da cor pedida ou superior. Kyber Amarelo vale para todos os pedidos. Nenhum renascimento pede Flagelo, e não dá para evoluir um droid até ele com chips.": "<strong>Scourge:</strong> a Scourge droid counts for requests up to Green Kyber. For Blue, Purple or Yellow Kyber, only a Kyber of the requested color or higher works. Yellow Kyber counts for every request. No rebirth asks for Scourge, and you can't upgrade a droid to it with chips.",
+"Uma fusão sai Flagelo com <strong>um ingrediente Flagelo e os outros dois em Kyber</strong>, em qualquer ordem, ou com <strong>o Flagelo em primeiro e os outros em Estelar</strong> (ou misturando Estelar e Kyber). Com Estelar, o Flagelo precisa ser o primeiro droid da esquerda na máquina de fusão. Confira na tela de fusão se o resultado será Flagelo.": "A fusion comes out Scourge with <strong>one Scourge ingredient and the other two as Kyber</strong>, in any order, or with <strong>the Scourge first and the others as Stellar</strong> (or mixing Stellar and Kyber). With Stellar, the Scourge must be the first droid on the left in the fusion machine. Check on the fusion screen that the result will be Scourge.",
+"<strong>O plano conta Estelar.</strong> Os outros dois ingredientes só precisam chegar a Estelar, o que custa bem menos chips que Kyber. Lembre de colocar o Flagelo primeiro.": "<strong>The plan counts Stellar.</strong> The other two ingredients only need to reach Stellar, which costs far fewer chips than Kyber. Remember to put the Scourge first.",
+"<strong>Marque os que você já tem.</strong> Um Estelar ou Kyber já marcado deixa de custar chips, e o plano passa a sugerir em Flagelo o ingrediente restante mais fácil de achar.": "<strong>Mark the ones you already have.</strong> A Stellar or Kyber already marked no longer costs chips, and the plan then suggests the easiest remaining ingredient for Scourge.",
+"<strong>Sem nenhum pronto, o Flagelo vai no ingrediente mais caro de subir.</strong> A página mostra quantos chips cada escolha custa.": "<strong>With none ready, the Scourge goes on the ingredient that's most expensive to upgrade.</strong> The page shows how many chips each choice costs.",
+"<strong>Chips:</strong> contados de Padrão até Estelar para cada ingrediente que você ainda não tem. Se você já tem o droid em variante maior, o custo real é menor.": "<strong>Chips:</strong> counted from Default to Stellar for each ingredient you don't have yet. If you already have the droid at a higher variant, the real cost is lower.",
+"<strong>Estelar ou Kyber:</strong> com Estelar (ou misturando Estelar e Kyber), o Flagelo precisa ser o primeiro da esquerda na máquina. Com dois Kyber, a ordem não importa.": "<strong>Stellar or Kyber:</strong> with Stellar (or mixing Stellar and Kyber), the Scourge must be first on the left in the machine. With two Kyber, the order doesn't matter.",
+"<strong>Cópias:</strong> cada droid precisa de um Flagelo para a entrega e de mais um para cada fusão em que ele vai em Flagelo. Nas fusões em Flagelo, os outros ingredientes vão em Estelar ou Kyber (qualquer cor, mesmo ainda não ativado), e essas cópias não entram na conta de Flagelo. Dá para ajustar a quantidade com − e +.": "<strong>Copies:</strong> each droid needs one Scourge for the delivery and one more for each fusion where it goes in as Scourge. In Scourge fusions the other ingredients go in as Stellar or Kyber (any color, even not activated yet), and those copies don't count toward Scourge. You can adjust the amount with − and +.",
+"vagas do saguão ocupadas (das liberadas)": "lobby slots in use (of those unlocked)",
+"As vagas que dependem da Nova Shop ficam bloqueadas até você marcar a compra na aba Nova Shop. Toque numa vaga bloqueada para ir até a melhoria.": "Slots that depend on the Nova Shop stay locked until you mark the purchase in the Nova Shop tab. Tap a locked slot to go to the upgrade.",
+"As melhorias da Loja de Nova. Toque num nível para marcar até onde você comprou; tocar de novo no nível marcado desfaz ele e os de cima. Em \"Marcar meta\", escolha até onde quer chegar e veja quantos Cristais Nova faltam. Super Renascimento e prestígio não mudam o que você comprou.": "The Nova Shop upgrades. Tap a level to mark how far you've bought; tapping the marked level again undoes it and the ones above. In \"Set target\", choose how far you want to go and see how many Nova Crystals are left. Super Rebirths and prestige don't change what you bought.",
+"Seus Cristais Nova": "Your Nova Crystals",
+"Modo da Nova Shop": "Nova Shop mode",
+"Marcar comprado": "Mark owned",
+"Marcar meta": "Set target",
+"Minhas metas": "My targets",
+"<i class=\"lg own\"></i>Comprado <i class=\"lg tgt\"></i>Meta": "<i class=\"lg own\"></i>Owned <i class=\"lg tgt\"></i>Target",
+"Preços em Cristais Nova: valor estimado, confira no jogo. Itens com mais de 10 níveis ficam em páginas de 10.": "Prices in Nova Crystals: estimated value, check in the game. Items with more than 10 levels are split into pages of 10.",
+"Nenhuma meta marcada. Use \"Marcar meta\" e toque no nível que você quer alcançar.": "No target set. Use \"Set target\" and tap the level you want to reach.",
+"Dobra o valor da sucata": "Doubles scrap value",
+"Efeito a confirmar": "Effect to be confirmed",
+"Em destaque": "Featured",
+"Aprimoramentos centrais": "Core upgrades",
+"Libera a vaga MS2 no Inventário.": "Unlocks slot MS2 in the Inventory.",
+"Oficina": "Workshop",
+"Cada nível libera 1 vaga no saguão: SG10 a SG21. As 9 primeiras já vêm liberadas.": "Each level unlocks 1 lobby slot: SG10 to SG21. The first 9 come unlocked.",
+"Cada nível libera 1 vaga de projeto: PJ01 a PJ09.": "Each level unlocks 1 blueprint slot: PJ01 to PJ09.",
+"Nível 1 libera o TQ02 e nível 2 o TQ03. O TQ01 já vem liberado.": "Level 1 unlocks TQ02 and level 2 TQ03. TQ01 comes unlocked.",
+"Nível 1 libera a CH01 e nível 2 a CH02.": "Level 1 unlocks CH01 and level 2 CH02.",
+"Cosmético": "Cosmetic",
+"Impulsos do lobby": "Lobby boosts",
+"Consumíveis: registre quantos você tem. Use na Loja da Cantina.": "Consumables: record how many you have. Use them in the Cantina Shop.",
+"Droides icônicos": "Iconic droids",
+"Marcar um icônico como comprado também o marca no Droidex.": "Marking an Iconic as owned also marks it in the Droidex.",
+"Recompensa do Calendário do Advento.": "Advent Calendar reward.",
+"Libere na Nova Shop: ": "Unlock in the Nova Shop: ",
+", nível ": ", level ",
+"Esse nível já está comprado.": "That level is already owned.",
+": meta removida": ": target removed",
+": meta no nível ": ": target at level ",
+"nível ": "level ",
+"não comprado": "not owned",
+"a confirmar": "TBC",
+"Preço do próximo nível a confirmar.": "Next level's price to be confirmed.",
+"Tirar um nível de ": "Remove a level from ",
+"Somar um nível a ": "Add a level to ",
+"Menos um: ": "One less: ",
+"Mais um: ": "One more: ",
+" cristais": " crystals",
+"Preço a confirmar": "Price to be confirmed",
+"Acima do 50: use + e −. Próximo nível: ": "Above 50: use + and −. Next level: ",
+"Use + e − para somar ou tirar um nível.": "Use + and − to add or remove a level.",
+"Custo por nível: ": "Cost per level: ",
+", depois": ", then",
+" a cada nível. Próximos: ": " each level. Next: ",
+"Você tem: ": "You have: ",
+"Comprado": "Owned",
+"Metas: ": "Targets: ",
+" (com itens a confirmar)": " (with items to be confirmed)",
+"você já tem o suficiente": "you already have enough",
+"faltam ": "missing ",
+"Nenhuma meta marcada.": "No target set.",
+"Ganhos diários: Cristais Diários ": "Daily gains: Daily Crystals ",
+"comprado": "owned",
+" · Dobro de Tarefas Diárias ": " · Double Daily Quests ",
+"9 vagas iniciais e mais 12 com o Espaço de Saguão da Nova Shop: 21 no total, em três seções (5, 11 e 5).": "9 starting slots plus 12 with the Nova Shop's Lounge Slot: 21 in total, in three sections (5, 11 and 5).",
+"Projetos guardados não contam para os renascimentos até serem montados. As 9 vagas de projeto são desbloqueadas na Nova Shop (Armazenamento de Projetos).": "Stored blueprints don't count for rebirths until they're built. The 9 blueprint slots are unlocked in the Nova Shop (Blueprint Storage).",
+"Mascote": "Companion",
+"O jogador começa com uma vaga de mascote. A segunda é comprada na Nova Shop (Espaço de Mascote).": "You start with one companion slot. The second is bought in the Nova Shop (Companion Slot).",
+"Esta vaga está bloqueada. ": "This slot is locked. ",
+". Mova o droid para uma vaga liberada.": ". Move the droid to an unlocked slot.",
+"BLOQ": "LOCK",
+"Vaga bloqueada: mova este droid": "Locked slot: move this droid",
+"Em Estelar ou Kyber (com Estelar, o Flagelo vai primeiro na máquina)": "As Stellar or Kyber (with Stellar, the Scourge goes first in the machine)",
+" Estelar ou Kyber da fusão ": " Stellar or Kyber for the fusion ",
+"Estelar/Kyber: não tenho": "Stellar/Kyber: don't have",
+"Estelar ou Kyber para fusões: ": "Stellar or Kyber for fusions: ",
+" de Padrão a Estelar": " from Default to Stellar",
+" Estelar ou Kyber": " Stellar or Kyber",
+" até os Estelar que faltam": " to the missing Stellars",
+"Flagelo vale só até Kyber Verde: precisa de ": "Scourge only counts up to Green Kyber: you need ",
+"Droid de fusão": "Fusion droid",
+"Pronto: Flagelo vale até Kyber Verde": "Ready: Scourge counts up to Green Kyber",
+"Código themasterdjinn copiado. Use na Loja de Itens do Fortnite.": "Code themasterdjinn copied. Use it in the Fortnite Item Shop.",
+"Não deu para copiar. O código é themasterdjinn.": "Couldn't copy. The code is themasterdjinn.",
+"Pré v0.7 Beta": "Pre v0.7 Beta",
+"Exibição dos renascimentos": "Rebirth display",
+"Recolher tudo": "Collapse all",
+"Mostrar tudo": "Show all",
+"Só a atual": "Current only"
 },
 "es": {
 "Versão da ilha no Fortnite para a qual os dados desta página estão atualizados": "Versión de la isla de Fortnite con la que están actualizados los datos de esta página",
@@ -2939,7 +3123,104 @@ const I18N = {
 "Para vender (VND): ": "Para vender (VND): ",
 "Projetos para o amigo (AMG): ": "Planos para el amigo (AMG): ",
 "Informe os dois números, como aparecem no jogo.": "Indica los dos números, como aparecen en el juego.",
-"Pré v0.6 Beta": "Pre v0.6 Beta"
+"Pré v0.6 Beta": "Pre v0.6 Beta",
+"<b>Variantes</b>Cada droid evolui com chips: Padrão, Ouro, Diamante, Arco-íris, Beskar, Galáctico, Estelar e Kyber. Flagelo vale para pedidos até Kyber Verde.": "<b>Variantes</b>Cada droid sube con chips: Estándar, Oro, Diamante, Arcoíris, Beskar, Galáctico, Estelar y Kyber. Scourge vale para pedidos hasta Kyber Verde.",
+"Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.": "Estas herramientas se hacen, revisan, actualizan y mantienen gratis. Para apoyar al creador, usa el código <b>themasterdjinn</b> en la Tienda de objetos de Fortnite.",
+"Copiar o código themasterdjinn": "Copiar el código themasterdjinn",
+"Contagem: 114 droids no Padrão (69 de projeto, 28 de fusão, 4 de protocolo e 13 icônicos) e 101 em cada outra variante. Os icônicos só existem no Padrão.": "Conteo: 114 droids en Estándar (69 de plano, 28 de fusión, 4 de protocolo y 13 icónicos) y 101 en cada otra variante. Los icónicos solo existen en Estándar.",
+"Uma fusão conta para os pedidos dos seus ingredientes. Informe a variante de cada fusão montada neste caminho: quando ela é igual ou superior à pedida, você não precisa do droid de projeto naquele renascimento (uma fusão Ouro cobre pedidos Padrão e Ouro, não Diamante). Flagelo vale para pedidos até Kyber Verde. Esta lista é só deste caminho e não muda a aba Fusões.": "Una fusión cuenta para los pedidos de sus ingredientes. Indica la variante de cada fusión montada en este camino: cuando es igual o superior a la pedida, no necesitas el droid de plano en ese renacimiento (una fusión Oro cubre pedidos Estándar y Oro, no Diamante). Scourge vale para pedidos hasta Kyber Verde. Esta lista es solo de este camino y no cambia la pestaña Fusiones.",
+"<strong>Se tiver um projeto Flagelo</strong> de algum destes droids, guarde esse: Flagelo vale para pedidos até Kyber Verde. Um projeto Kyber precisa ser ativado depois de montado, o que custa Cristais Kyber.": "<strong>Si tienes un plano Scourge</strong> de alguno de estos droids, guarda ese: Scourge vale para pedidos hasta Kyber Verde. Un plano Kyber debe activarse después de montarlo, lo que cuesta Cristales Kyber.",
+"<strong>Fusões valem pelos ingredientes:</strong> desde a versão 1.38.0, um droid de fusão conta para o pedido de cada um dos seus ingredientes. Um LOW-MO, por exemplo, serve onde o renascimento pede A-LT ou Loadlifter. Marque na lista Fusões montadas neste caminho a variante de cada fusão: quando ela é igual ou superior à pedida, o pedido conta como pronto e você não precisa do droid de projeto naquele renascimento. Uma fusão Flagelo vale para pedidos até Kyber Verde. Kyber inativo não conta.": "<strong>Las fusiones valen por sus ingredientes:</strong> desde la versión 1.38.0, un droid de fusión cuenta para el pedido de cada uno de sus ingredientes. Un LOW-MO, por ejemplo, sirve donde el renacimiento pide A-LT o Loadlifter. Marca en la lista Fusiones montadas en este camino la variante de cada fusión: cuando es igual o superior a la pedida, el pedido cuenta como listo y no necesitas el droid de plano en ese renacimiento. Una fusión Scourge vale para pedidos hasta Kyber Verde. Un Kyber inactivo no cuenta.",
+"<strong>Flagelo:</strong> um droid Flagelo vale para os pedidos até Kyber Verde. Para Kyber Azul, Roxo ou Amarelo, só serve um Kyber da cor pedida ou superior. Kyber Amarelo vale para todos os pedidos. Nenhum renascimento pede Flagelo, e não dá para evoluir um droid até ele com chips.": "<strong>Scourge:</strong> un droid Scourge vale para los pedidos hasta Kyber Verde. Para Kyber Azul, Morado o Amarillo, solo sirve un Kyber del color pedido o superior. Kyber Amarillo vale para todos los pedidos. Ningún renacimiento pide Scourge, y no se puede subir un droid hasta él con chips.",
+"Uma fusão sai Flagelo com <strong>um ingrediente Flagelo e os outros dois em Kyber</strong>, em qualquer ordem, ou com <strong>o Flagelo em primeiro e os outros em Estelar</strong> (ou misturando Estelar e Kyber). Com Estelar, o Flagelo precisa ser o primeiro droid da esquerda na máquina de fusão. Confira na tela de fusão se o resultado será Flagelo.": "Una fusión sale Scourge con <strong>un ingrediente Scourge y los otros dos en Kyber</strong>, en cualquier orden, o con <strong>el Scourge primero y los otros en Estelar</strong> (o mezclando Estelar y Kyber). Con Estelar, el Scourge debe ser el primer droid de la izquierda en la máquina de fusión. Revisa en la pantalla de fusión que el resultado será Scourge.",
+"<strong>O plano conta Estelar.</strong> Os outros dois ingredientes só precisam chegar a Estelar, o que custa bem menos chips que Kyber. Lembre de colocar o Flagelo primeiro.": "<strong>El plan cuenta Estelar.</strong> Los otros dos ingredientes solo necesitan llegar a Estelar, que cuesta muchos menos chips que Kyber. Recuerda poner el Scourge primero.",
+"<strong>Marque os que você já tem.</strong> Um Estelar ou Kyber já marcado deixa de custar chips, e o plano passa a sugerir em Flagelo o ingrediente restante mais fácil de achar.": "<strong>Marca los que ya tienes.</strong> Un Estelar o Kyber ya marcado deja de costar chips, y el plan sugiere en Scourge el ingrediente restante más fácil de conseguir.",
+"<strong>Sem nenhum pronto, o Flagelo vai no ingrediente mais caro de subir.</strong> A página mostra quantos chips cada escolha custa.": "<strong>Sin ninguno listo, el Scourge va en el ingrediente más caro de subir.</strong> La página muestra cuántos chips cuesta cada opción.",
+"<strong>Chips:</strong> contados de Padrão até Estelar para cada ingrediente que você ainda não tem. Se você já tem o droid em variante maior, o custo real é menor.": "<strong>Chips:</strong> contados de Estándar a Estelar para cada ingrediente que aún no tienes. Si ya tienes el droid en una variante mayor, el costo real es menor.",
+"<strong>Estelar ou Kyber:</strong> com Estelar (ou misturando Estelar e Kyber), o Flagelo precisa ser o primeiro da esquerda na máquina. Com dois Kyber, a ordem não importa.": "<strong>Estelar o Kyber:</strong> con Estelar (o mezclando Estelar y Kyber), el Scourge debe ser el primero de la izquierda en la máquina. Con dos Kyber, el orden no importa.",
+"<strong>Cópias:</strong> cada droid precisa de um Flagelo para a entrega e de mais um para cada fusão em que ele vai em Flagelo. Nas fusões em Flagelo, os outros ingredientes vão em Estelar ou Kyber (qualquer cor, mesmo ainda não ativado), e essas cópias não entram na conta de Flagelo. Dá para ajustar a quantidade com − e +.": "<strong>Copias:</strong> cada droid necesita un Scourge para la entrega y uno más por cada fusión en la que va en Scourge. En las fusiones en Scourge, los otros ingredientes van en Estelar o Kyber (cualquier color, incluso sin activar), y esas copias no cuentan como Scourge. Puedes ajustar la cantidad con − y +.",
+"vagas do saguão ocupadas (das liberadas)": "espacios del vestíbulo ocupados (de los desbloqueados)",
+"As vagas que dependem da Nova Shop ficam bloqueadas até você marcar a compra na aba Nova Shop. Toque numa vaga bloqueada para ir até a melhoria.": "Los espacios que dependen de la Nova Shop quedan bloqueados hasta que marques la compra en la pestaña Nova Shop. Toca un espacio bloqueado para ir a la mejora.",
+"As melhorias da Loja de Nova. Toque num nível para marcar até onde você comprou; tocar de novo no nível marcado desfaz ele e os de cima. Em \"Marcar meta\", escolha até onde quer chegar e veja quantos Cristais Nova faltam. Super Renascimento e prestígio não mudam o que você comprou.": "Las mejoras de la Tienda de Nova. Toca un nivel para marcar hasta dónde compraste; tocar de nuevo el nivel marcado lo deshace junto con los de arriba. En \"Marcar meta\", elige hasta dónde quieres llegar y mira cuántos Cristales Nova faltan. El Super Renacimiento y el prestigio no cambian lo que compraste.",
+"Seus Cristais Nova": "Tus Cristales Nova",
+"Modo da Nova Shop": "Modo de la Nova Shop",
+"Marcar comprado": "Marcar comprado",
+"Marcar meta": "Marcar meta",
+"Minhas metas": "Mis metas",
+"<i class=\"lg own\"></i>Comprado <i class=\"lg tgt\"></i>Meta": "<i class=\"lg own\"></i>Comprado <i class=\"lg tgt\"></i>Meta",
+"Preços em Cristais Nova: valor estimado, confira no jogo. Itens com mais de 10 níveis ficam em páginas de 10.": "Precios en Cristales Nova: valor estimado, revísalo en el juego. Los ítems con más de 10 niveles van en páginas de 10.",
+"Nenhuma meta marcada. Use \"Marcar meta\" e toque no nível que você quer alcançar.": "Ninguna meta marcada. Usa \"Marcar meta\" y toca el nivel que quieres alcanzar.",
+"Dobra o valor da sucata": "Duplica el valor de la chatarra",
+"Efeito a confirmar": "Efecto por confirmar",
+"Em destaque": "Destacado",
+"Aprimoramentos centrais": "Mejoras centrales",
+"Libera a vaga MS2 no Inventário.": "Desbloquea el espacio MS2 en el Inventario.",
+"Oficina": "Taller",
+"Cada nível libera 1 vaga no saguão: SG10 a SG21. As 9 primeiras já vêm liberadas.": "Cada nivel desbloquea 1 espacio del vestíbulo: SG10 a SG21. Los 9 primeros ya vienen desbloqueados.",
+"Cada nível libera 1 vaga de projeto: PJ01 a PJ09.": "Cada nivel desbloquea 1 espacio de plano: PJ01 a PJ09.",
+"Nível 1 libera o TQ02 e nível 2 o TQ03. O TQ01 já vem liberado.": "El nivel 1 desbloquea TQ02 y el nivel 2 TQ03. TQ01 ya viene desbloqueado.",
+"Nível 1 libera a CH01 e nível 2 a CH02.": "El nivel 1 desbloquea CH01 y el nivel 2 CH02.",
+"Cosmético": "Cosmético",
+"Impulsos do lobby": "Impulsos del lobby",
+"Consumíveis: registre quantos você tem. Use na Loja da Cantina.": "Consumibles: registra cuántos tienes. Úsalos en la Tienda de la Cantina.",
+"Droides icônicos": "Droides icónicos",
+"Marcar um icônico como comprado também o marca no Droidex.": "Marcar un icónico como comprado también lo marca en el Droidex.",
+"Recompensa do Calendário do Advento.": "Recompensa del Calendario de Adviento.",
+"Libere na Nova Shop: ": "Desbloquea en la Nova Shop: ",
+", nível ": ", nivel ",
+"Esse nível já está comprado.": "Ese nivel ya está comprado.",
+": meta removida": ": meta eliminada",
+": meta no nível ": ": meta en el nivel ",
+"nível ": "nivel ",
+"não comprado": "no comprado",
+"a confirmar": "por confirmar",
+"Preço do próximo nível a confirmar.": "Precio del próximo nivel por confirmar.",
+"Tirar um nível de ": "Quitar un nivel de ",
+"Somar um nível a ": "Sumar un nivel a ",
+"Menos um: ": "Uno menos: ",
+"Mais um: ": "Uno más: ",
+" cristais": " cristales",
+"Preço a confirmar": "Precio por confirmar",
+"Acima do 50: use + e −. Próximo nível: ": "Por encima de 50: usa + y −. Próximo nivel: ",
+"Use + e − para somar ou tirar um nível.": "Usa + y − para sumar o quitar un nivel.",
+"Custo por nível: ": "Costo por nivel: ",
+", depois": ", después",
+" a cada nível. Próximos: ": " por nivel. Próximos: ",
+"Você tem: ": "Tienes: ",
+"Comprado": "Comprado",
+"Metas: ": "Metas: ",
+" (com itens a confirmar)": " (con ítems por confirmar)",
+"você já tem o suficiente": "ya tienes suficiente",
+"faltam ": "faltan ",
+"Nenhuma meta marcada.": "Ninguna meta marcada.",
+"Ganhos diários: Cristais Diários ": "Ganancias diarias: Cristales diarios ",
+"comprado": "comprado",
+" · Dobro de Tarefas Diárias ": " · Doble de tareas diarias ",
+"9 vagas iniciais e mais 12 com o Espaço de Saguão da Nova Shop: 21 no total, em três seções (5, 11 e 5).": "9 espacios iniciales y 12 más con el Espacio de Vestíbulo de la Nova Shop: 21 en total, en tres secciones (5, 11 y 5).",
+"Projetos guardados não contam para os renascimentos até serem montados. As 9 vagas de projeto são desbloqueadas na Nova Shop (Armazenamento de Projetos).": "Los planos guardados no cuentan para los renacimientos hasta que se montan. Los 9 espacios de plano se desbloquean en la Nova Shop (Almacenamiento de planos).",
+"Mascote": "Mascota",
+"O jogador começa com uma vaga de mascote. A segunda é comprada na Nova Shop (Espaço de Mascote).": "Empiezas con un espacio de mascota. El segundo se compra en la Nova Shop (Espacio de mascota).",
+"Esta vaga está bloqueada. ": "Este espacio está bloqueado. ",
+". Mova o droid para uma vaga liberada.": ". Mueve el droid a un espacio desbloqueado.",
+"BLOQ": "BLOQ",
+"Vaga bloqueada: mova este droid": "Espacio bloqueado: mueve este droid",
+"Em Estelar ou Kyber (com Estelar, o Flagelo vai primeiro na máquina)": "En Estelar o Kyber (con Estelar, el Scourge va primero en la máquina)",
+" Estelar ou Kyber da fusão ": " Estelar o Kyber de la fusión ",
+"Estelar/Kyber: não tenho": "Estelar/Kyber: no tengo",
+"Estelar ou Kyber para fusões: ": "Estelar o Kyber para fusiones: ",
+" de Padrão a Estelar": " de Estándar a Estelar",
+" Estelar ou Kyber": " Estelar o Kyber",
+" até os Estelar que faltam": " hasta los Estelar que faltan",
+"Flagelo vale só até Kyber Verde: precisa de ": "Scourge solo vale hasta Kyber Verde: necesitas ",
+"Droid de fusão": "Droid de fusión",
+"Pronto: Flagelo vale até Kyber Verde": "Listo: Scourge vale hasta Kyber Verde",
+"Código themasterdjinn copiado. Use na Loja de Itens do Fortnite.": "Código themasterdjinn copiado. Úsalo en la Tienda de objetos de Fortnite.",
+"Não deu para copiar. O código é themasterdjinn.": "No se pudo copiar. El código es themasterdjinn.",
+"Pré v0.7 Beta": "Pre v0.7 Beta",
+"Exibição dos renascimentos": "Vista de los renacimientos",
+"Recolher tudo": "Contraer todo",
+"Mostrar tudo": "Mostrar todo",
+"Só a atual": "Solo la actual"
 }
 };
 const LANGS = { pt: "pt-BR", en: "en-US", es: "es" };
@@ -3000,6 +3281,8 @@ const ICONIC = [
   ["IG-11 Marshal", "Battle", T("Dá um escudo para Blueprints")],
   ["WG-22", "Battle", T("Dobra a chance de resultado Flawless")],
   ["Scourge Prime", "Protocol", T("Dá um bônus de Hive Mind")],
+  ["B2-EMO", "Worker", T("Dobra o valor da sucata")],
+  ["B1 Mercenary", "Battle", T("Efeito a confirmar")],
 ];
 // [nome, raridade, tipo, ingredientes]
 const FUSION_LIST = [
@@ -3063,6 +3346,7 @@ function chipsNeeded(d, have, need) {   // have -1 = não tem: conta a partir de
   return sum;
 }
 const kyberChips = d => chipsNeeded(d, -1, KYBER);
+const estChips = d => chipsNeeded(d, -1, 6);   // de Padrão a Estelar
 const fmtInt = n => n.toLocaleString(LANGS[LANG]);
 const chipText = n => n === 0 ? T("nenhum chip") : fmtInt(n) + (n === 1 ? " chip" : " chips");
 function droidValue(d, t) {
@@ -3401,13 +3685,13 @@ BASE.forEach((g, r) => {
 });
 for (const [name, r] of PROTOCOL) CATALOG.push({ name, rar: r, type: "Protocol", kind: "protocol" });
 for (const [name, type, fx] of ICONIC) CATALOG.push({ name, rar: null, type, kind: "iconic", fx });
-// Ordem do Scourgedex (espaços 1 a 101) e do Droidex, que põe os 11 icônicos no fim (102 a 112).
+// Ordem do Scourgedex (espaços 1 a 101) e do Droidex, que põe os 13 icônicos no fim (102 a 114).
 const DEX_ORDER = ["Mouse", "PIT", "Gonk", "Ion Probe", "CB", "R3", "R5", "R8", "Quad Sentry", "Imperial Probe", "B1 Battle", "DRK-1 Probe", "ID10", "LFT-3R",
   "BDX Explorer", "ARG", "Senate Hovercam", "B-U4D", "BAL-Core", "Roll-R", "WHL-EX", "EG-58", "2BB", "A-LT", "R4", "R9", "ZRO-TEC", "B1 Security", "NAV-EX", "Vect-Arm", "HOV-R", "BTL-R", "SA-5",
   "Groundmech", "LO", "AMP Walker", "Sen-Tri", "Opti-Pod", "Gunrunner", "N-UL", "EGL", "KT", "STRD-3", "BB", "R2", "R6", "Trak-R", "Orb-Walker", "Util-Tec", "SCRP-R", "MPH", "BI-BIT", "B1 Heavy", "B2 Super", "B2 Heavy", "Strike-Orb", "Haul-R", "LNG-Shot", "ARM-Core", "OPT-AR", "LOM",
   "Proto-Roller", "Mecha-Droid", "Mono-WLKR", "RO-TOR", "FUS-3", "J09-4MN", "PLNK", "BB9", "R7", "QIK-BIT", "HV-EE", "B2-RP", "Cyclo-Grav", "OPTI-STRK", "ORB-XL", "TOR-Q", "PZ",
   "Snow Mouse", "RIC", "Loadlifter", "LEP", "RIC-1200", "RIV-3T", "LUG-G", "LOW-MO", "DRFT-R", "CYCLENS", "MO-TRAK", "TRI-TEK", "AXI-POD", "ECG", "MO-TRO", "SKM-MR", "IG", "KX", "SRV-O", "X-ONK", "AX-L", "TDA", "KL-NK",
-  "DJ-R3X", "D-O", "BB-8", "CB-23", "R2-D2", "Chopper", "Mister Bones", "IG-11 Marshal", "WG-22", "C-3PO", "Scourge Prime"];
+  "DJ-R3X", "D-O", "BB-8", "CB-23", "R2-D2", "Chopper", "Mister Bones", "IG-11 Marshal", "WG-22", "C-3PO", "Scourge Prime", "B2-EMO", "B1 Mercenary"];
 const DEX_POS = new Map(DEX_ORDER.map((n, i) => [n, i + 1]));
 const dexPos = name => DEX_POS.get(name) || 999;
 CATALOG.sort((a, b) => dexPos(a.name) - dexPos(b.name));
@@ -3609,8 +3893,8 @@ const TABS = MAIN_TABS.concat(MORE_TABS);
 const TAB_HASH = { home: "inicio", inv: "droidex", ren: "renascimentos", fla: "flagelo", stk: "inventario", fus: "fusoes", imp: "impecaveis", evt: "eventos", alm: "almanaque", shop: "nova-shop", base: "minha-base", calc: "calculadora" };
 const TAB_NAME = { home: T("Início"), inv: "Droidex", ren: T("Renascimentos"), fla: T("Controle Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora da base") };
 const TAB_SHORT = { home: T("Início"), inv: "Droidex", ren: T("Renascer"), fla: T("Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora") };
-const SOON = new Set(["alm", "shop", "base", "calc"]);
-const prefs = { cycle: 2, hideDone: false, tab: "", planOpen: true, sellOpen: true, fusRenOpen: false, mineOpen: false, cpOpen: true, invClosed: [], flaClosed: [], flaCompact: false, touched: false };
+const SOON = new Set(["alm", "base", "calc"]);
+const prefs = { cycle: 2, hideDone: false, tab: "", renFold: "all", planOpen: true, sellOpen: true, fusRenOpen: false, mineOpen: false, cpOpen: true, invClosed: [], flaClosed: [], flaCompact: false, touched: false };
 const INV_KEYS = ["r0", "r1", "r2", "r3", "r4", "ic"], FLA_KEYS = ["p1", "p2", "p3", "p4", "p5"];
 function readPrefs(p, into) {
   if (typeof p.sellOpen === "boolean") into.sellOpen = p.sellOpen;
@@ -3620,8 +3904,9 @@ function readPrefs(p, into) {
   if (typeof p.flaCompact === "boolean") into.flaCompact = p.flaCompact;
   if (typeof p.mineOpen === "boolean") into.mineOpen = p.mineOpen;
   if (typeof p.cpOpen === "boolean") into.cpOpen = p.cpOpen;
+  if (["all", "none", "cur"].includes(p.renFold)) into.renFold = p.renFold;
 }
-const prefsBody = () => ({ cycle: prefs.cycle, hideDone: prefs.hideDone, tab: prefs.tab, planOpen: prefs.planOpen, sellOpen: prefs.sellOpen, fusRenOpen: prefs.fusRenOpen, mineOpen: prefs.mineOpen, cpOpen: prefs.cpOpen, invClosed: prefs.invClosed, flaClosed: prefs.flaClosed, flaCompact: prefs.flaCompact });
+const prefsBody = () => ({ cycle: prefs.cycle, hideDone: prefs.hideDone, tab: prefs.tab, planOpen: prefs.planOpen, sellOpen: prefs.sellOpen, fusRenOpen: prefs.fusRenOpen, mineOpen: prefs.mineOpen, cpOpen: prefs.cpOpen, renFold: prefs.renFold, invClosed: prefs.invClosed, flaClosed: prefs.flaClosed, flaCompact: prefs.flaCompact });
 (() => { const p = readLS(PREF_KEY); if (!p) return; if (CYCLES[p.cycle]) prefs.cycle = p.cycle; prefs.hideDone = !!p.hideDone; if (TABS.includes(p.tab)) prefs.tab = p.tab; if (typeof p.planOpen === "boolean") prefs.planOpen = p.planOpen; readPrefs(p, prefs); })();
 let LAST_TAB = prefs.tab;   // aba usada por último na sessão anterior: ganha uma marca na barra
 function savePrefs() {
@@ -3665,6 +3950,7 @@ function showTab(t) {
   if (t !== "home" && prefs.tab !== t) { prefs.tab = t; prefs.touched = true; savePrefs(); }
   if (t === "home") updateHome();
   if (t === "evt") updateEvt();
+  if (t === "shop") updateNs();
 }
 function goTab(t) { showTab(t); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", () => { const t = hashTab(); if (t && t !== curTab) goTab(t); });
@@ -3698,7 +3984,7 @@ function openMore() {
 }
 function updateTabCounts() {
   $("tc-home").textContent = T("Resumo");
-  $("tc-inv").textContent = dexTotals().game + "/920";
+  $("tc-inv").textContent = dexTotals().game + "/" + DEX_GAME;
   $("tc-ren").textContent = T("Caminho ") + cur.cycle + " · " + counts[cur.cycle] + "/" + MAXN;
   $("tc-fla").textContent = SCOURGE_LIST.filter(d => sx(d.name) === 2).length + T("/101 Flagelos");
   $("tc-more").textContent = T("Inventário, Eventos e mais");
@@ -3782,8 +4068,9 @@ function foldGroup(key, title, color, prefKey, keys, onToggle, searching) {
 const VARS = [["Padrão", "#8a96a0"], ["Ouro", "#d3a520"], ["Diamante", "#39b6d8"], ["Arco-íris", "conic-gradient(#e5484d, #e5c348, #46b86e, #3f8fe0, #9a55d0, #e5484d)"],
   ["Beskar", "#5e6b75"], ["Galáctico", "#6a4fd0"], ["Estelar", "#e0589c"], ["Kyber Base", "#e9ecf5"], ["Kyber Verde", "#5be04a"],
   ["Kyber Azul", "#22b8ff"], ["Kyber Roxo", "#9a2cff"], ["Kyber Amarelo", "#ffd42a"], ["Flagelo", "#9b1b3d"]].map(([n, c], i) => ({ i, name: T(n), c }));
-// O total do jogo (920) conta Padrão a Estelar, Kyber Base e Flagelo; as cores do Kyber são extras.
+// O total do jogo (922) conta Padrão a Estelar, Kyber Base e Flagelo; as cores do Kyber são extras.
 const GAME_VARS = [0, 1, 2, 3, 4, 5, 6, 7, 12], KY_COLORS = [8, 9, 10, 11];
+const DEX_GAME = CATALOG.length + 101 * 8;   // 922: todos no Padrão e os 101 que não são icônicos em mais 8 variantes
 const ICONIC_SET = new Set(ICONIC.map(i => i[0]));
 const DEX_NAMES = new Set(CATALOG.map(d => d.name));
 const ALL_VARS = VARS.map(v => v.i);
@@ -3916,11 +4203,11 @@ function updateInv() {
   $("inv-closeall").disabled = closed.size === INV_KEYS.length;
   $("inv-empty").hidden = any;
   const t = dexTotals();
-  $("dex-total").textContent = t.game + "/920";
-  $("dex-bar").style.width = (t.game / 920 * 100) + "%";
+  $("dex-total").textContent = t.game + "/" + DEX_GAME;
+  $("dex-bar").style.width = (t.game / DEX_GAME * 100) + "%";
   $("dex-kyber").textContent = t.ky + "/404";
   $("dex-imp").textContent = t.imp + "/101";
-  document.querySelectorAll("#dex-var .vchip").forEach(b => { const v = Number(b.dataset.v); b.lastChild.textContent = t.per[v] + "/" + (v === 0 ? 112 : 101); });
+  document.querySelectorAll("#dex-var .vchip").forEach(b => { const v = Number(b.dataset.v); b.lastChild.textContent = t.per[v] + "/" + (v === 0 ? CATALOG.length : 101); });
 }
 $("inv-q").addEventListener("input", e => { dexFilter.q = norm(e.target.value.trim()); updateInv(); });
 onSeg("inv-status", v => { dexFilter.status = v; updateInv(); });
@@ -4100,6 +4387,256 @@ function renderDexShots() {
   act.append(save, clr); box.append(act);
 }
 
+/* ================= Nova Shop ================= */
+// Melhorias da Loja de Nova. kind: lv (níveis), inf (sem nível máximo), one (compra única), icon (droid icônico), boost (consumível).
+// costs: custo de cada nível em Cristais Nova; f: custo do nível n nos itens sem máximo; null = a confirmar.
+const NSL = (...a) => a;
+const NS_SECTIONS = [
+  { k: "dest", name: T("Em destaque"), items: [
+    { id: "echo-chance", pt: "Chance de Ataque do Eco", en: "Echo Strike Chance", kind: "lv", costs: NSL(250, 500, 900, 1450, 2200) },
+    { id: "echo-amount", pt: "Quantidade de Ataque do Eco", en: "Echo Strike Amount", kind: "inf", f: n => 150 + 200 * (n - 1), step: "150, +200" },
+    { id: "echo-cap", pt: "Capa de Echo Strike", en: "Echo Strike Cap", kind: "lv", costs: NSL(500, 1000, 1500, 2000) },
+    { id: "echo-charge", pt: "Carregamento do Golpe de Eco", en: "Echo Strike Charge", kind: "lv", costs: NSL(200, 1000, 2000, 4000) },
+    { id: "crit-complete", pt: "Crítico Concluído", en: "Crit Complete", kind: "lv", costs: NSL(100, 400, 800, 1200, 2000) },
+    { id: "chip-capacity", pt: "Capacidade de Chip de Aprimoramento", en: "Upgrade Chip Capacity", kind: "lv", costs: NSL(200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000) },
+    { id: "chip-offline", pt: "Chip de Aprimoramento Off-line", en: "Upgrade Chip Offline", kind: "one", costs: NSL(5000) },
+    { id: "dex-notify", pt: "Notificações do Droidex", en: "Droidex Notification", kind: "lv", costs: NSL(20, 20, 20, 20, 20, 20, 20, 20, 20, 20) },
+    { id: "variant-watch", pt: "Monitoramento de Variante", en: "Variant Watch", kind: "one", costs: NSL(100) },
+    { id: "fusion-classes", pt: "Classes de Fusão", en: "Fusion Classes", kind: "one", costs: NSL(500) },
+  ] },
+  { k: "core", name: T("Aprimoramentos centrais"), items: [
+    { id: "max-health", pt: "Vida Máxima", en: "Max Health", kind: "lv", costs: NSL(1, 6, 13, 19, 25, 31, 37, 43) },
+    { id: "credits", pt: "Créditos", en: "Credits", kind: "inf", f: n => 2 + 4 * (n - 1), step: "2, +4" },
+    { id: "crit-chance", pt: "Chance de Crítico", en: "Critical Chance", kind: "inf", f: n => 60 + 30 * (n - 1), step: "60, +30" },
+    { id: "crit-amount", pt: "Quantidade de Crítico", en: "Critical Amount", kind: "inf", f: n => 30 + 60 * (n - 1), step: "30, +60" },
+    { id: "multi-crits", pt: "Multicríticos", en: "Multi Crits", kind: "lv", costs: NSL(400, 800, 1200, 1600) },
+    { id: "damage", pt: "Dano", en: "Damage", kind: "lv", costs: NSL(1, 13, 25, 37, 49, 61, 73, 85) },
+    { id: "flawless-charm", pt: "Amuleto Impecável", en: "Flawless Charm", kind: "one", costs: NSL(500) },
+    { id: "move-speed", pt: "Velocidade de Movimento", en: "Movement Speed", kind: "lv", costs: NSL(1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34) },
+    { id: "double-daily", pt: "Dobro de Tarefas Diárias", en: "Double Daily Quests", kind: "one", costs: NSL(75) },
+    { id: "pickaxe", pt: "Domínio da Picareta", en: "Pickaxe Mastery", kind: "lv", costs: NSL(5, 10, 15, 20, 30, 40, 50, 60, 75, 90, 105, 120, 150) },
+    { id: "jawa", pt: "Barganha dos Jawas", en: "Jawa Bartering", kind: "lv", costs: NSL(5, 15, 30, 45, 60) },
+    { id: "super-crates", pt: "Supercaixotes", en: "Super Crates", kind: "lv", costs: NSL(10, 25, 50) },
+    { id: "companion", pt: "Espaço de Mascote", en: "Companion Slot", kind: "one", costs: NSL(250), unlock: T("Libera a vaga MS2 no Inventário.") },
+    { id: "daily-crystals", pt: "Cristais Diários", en: "Daily Crystals", kind: "one", costs: NSL(30) },
+    { id: "credit-sell", pt: "Bônus de Venda de Crédito", en: "Credit Sell Bonus", kind: "lv", costs: NSL(25, 40, 55) },
+    { id: "chip-sell", pt: "Bônus de Venda de Chip", en: "Chip Sell Bonus", kind: "lv", costs: NSL(60, 100, 140, 180) },
+  ] },
+  { k: "work", name: T("Oficina"), items: [
+    { id: "scrap-value", pt: "Valor da Sucata", en: "Scrap Value", kind: "inf", f: n => 25 + 30 * (n - 1), step: "25, +30" },
+    { id: "craft-speed", pt: "Velocidade de Criação", en: "Crafting Speed", kind: "inf", f: n => 18 + 15 * (n - 1), step: "18, +15", confirm: true },
+    { id: "fusion-speed", pt: "Velocidade de Fusão", en: "Fusion Speed", kind: "inf", f: n => 10 + 25 * (n - 1), step: "10, +25" },
+    { id: "trait-roll", pt: "Rola Característica Automaticamente", en: "Trait Auto Reroller", kind: "one", costs: NSL(5000) },
+    { id: "kyber-roll", pt: "Rola Kyber Automaticamente", en: "Kyber Auto Reroller", kind: "one", costs: NSL(5000) },
+    { id: "lounge", pt: "Espaço de Saguão", en: "Lounge Slot", kind: "lv", costs: NSL(1, 30, 60, 90, 150, 210, 270, 330, 420, 510, 600, 690), unlock: T("Cada nível libera 1 vaga no saguão: SG10 a SG21. As 9 primeiras já vêm liberadas.") },
+    { id: "rebirth-alert", pt: "Alerta de Droide pra Renascimento", en: "Rebirth Droid Alert", kind: "one", costs: NSL(10) },
+    { id: "chip-scrap", pt: "Chip de Aprimoramento (Sucata)", en: "Upgrade Chip Scrap", kind: "lv", costs: NSL(2, 5, 10, 15, 20, 25, 30, 35, 40, 45) },
+    { id: "bp-scrap", pt: "Projeto (Sucata)", en: "Blueprint Scrap", kind: "lv", costs: NSL(1, 12, 24, 36, 400) },
+    { id: "bp-storage", pt: "Armazenamento de Projetos", en: "Blueprint Storage", kind: "lv", costs: NSL(10, 75, 150, 250, 350, 500, 650, 800, 1000), unlock: T("Cada nível libera 1 vaga de projeto: PJ01 a PJ09.") },
+    { id: "collect-all", pt: "Coletar Tudo", en: "Collect All", kind: "lv", costs: NSL(3, 25, 100) },
+    { id: "bp-vendor", pt: "Vendedor de Projetos", en: "Blueprint Vendor", kind: "one", costs: NSL(10) },
+    { id: "huyang", pt: "Holograma de Huyang", en: "Huyang Hologram", kind: "one", costs: NSL(1500) },
+    { id: "kyber-sell", pt: "Venda de Droides de Kyber", en: "Kyber Droid Sell", kind: "one", costs: NSL(1000) },
+    { id: "fusion-tank", pt: "Tanque de Fusão", en: "Fusion Tank", kind: "lv", costs: NSL(300, 300), unlock: T("Nível 1 libera o TQ02 e nível 2 o TQ03. O TQ01 já vem liberado.") },
+    { id: "chip-station", pt: "Estação de Chips de Aprimoramento", en: "Upgrade Chip Station", kind: "lv", costs: NSL(120, 1200), unlock: T("Nível 1 libera a CH01 e nível 2 a CH02.") },
+  ] },
+  { k: "cosm", name: T("Cosmético"), items: [
+    { id: "nova-paint", pt: "Pintura de Base de Cristal Nova", en: "Nova Crystal Base Paint", kind: "lv", costs: NSL(30, 120, 400) },
+  ] },
+  { k: "boost", name: T("Impulsos do lobby"), note: T("Consumíveis: registre quantos você tem. Use na Loja da Cantina."), items: [
+    { id: "boost-luck", pt: "Impulso de Sorte", en: "Luck Boost", kind: "boost", costs: NSL(200) },
+    { id: "boost-craft", pt: "Impulso de Criação", en: "Crafting Boost", kind: "boost", costs: NSL(150) },
+    { id: "boost-galactic", pt: "Sobrecarga Galáctica", en: "Galactic Overcharge", kind: "boost", costs: NSL(150) },
+    { id: "boost-stellar", pt: "Sobrecarga Estelar", en: "Stellar Overcharge", kind: "boost", costs: NSL(300) },
+    { id: "boost-kyber", pt: "Sobrecarga de Kyber", en: "Kyber Overcharge", kind: "boost", costs: NSL(450) },
+    { id: "boost-scourge", pt: "Sobrecarga de Scourge", en: "Scourge Overcharge", kind: "boost", costs: NSL(450) },
+  ] },
+  { k: "icon", name: T("Droides icônicos"), note: T("Marcar um icônico como comprado também o marca no Droidex."), items: [
+    { id: "B1 Mercenary", pt: "B1 Mercenary", en: "B1 Mercenary", kind: "icon", costs: NSL(100), unlock: T("Recompensa do Calendário do Advento.") },
+    { id: "BB-8", pt: "BB-8", en: "BB-8", kind: "icon", costs: NSL(100) },
+    { id: "Mister Bones", pt: "Mister Bones", en: "Mister Bones", kind: "icon", costs: NSL(100) },
+    { id: "IG-11 Marshal", pt: "IG-11 Marshal", en: "IG-11 Marshal", kind: "icon", costs: NSL(100) },
+    { id: "CB-23", pt: "CB-23", en: "CB-23", kind: "icon", costs: NSL(250) },
+    { id: "DJ-R3X", pt: "DJ R-3X", en: "DJ R-3X", kind: "icon", costs: NSL(100) },
+    { id: "R2-D2", pt: "R2-D2", en: "R2-D2", kind: "icon", costs: NSL(200) },
+    { id: "C-3PO", pt: "C-3PO", en: "C-3PO", kind: "icon", costs: NSL(200) },
+    { id: "Chopper", pt: "Chopper", en: "Chopper", kind: "icon", costs: NSL(100) },
+    { id: "D-O", pt: "D-O", en: "D-O", kind: "icon", costs: NSL(100) },
+    { id: "WG-22", pt: "WG-22", en: "WG-22", kind: "icon", costs: NSL(null) },
+    { id: "Scourge Prime", pt: "Scourge Prime", en: "Scourge Prime", kind: "icon", costs: NSL(100) },
+    { id: "B2-EMO", pt: "B2-EMO", en: "B2-EMO", kind: "icon", costs: NSL(null) },
+  ] },
+];
+const NS_ITEMS = new Map(); NS_SECTIONS.forEach(s => s.items.forEach(it => NS_ITEMS.set(it.id, it)));
+const nsName = it => LANG === "en" ? it.en : it.pt;
+const nsMax = it => it.kind === "inf" ? Infinity : it.kind === "boost" ? 0 : it.costs.length;
+const nsCost = (it, n) => it.kind === "inf" ? it.f(n) : it.costs[n - 1];
+// lv[id] = nível comprado (compra única: 1); tg[id] = nível da meta; bo[id] = quantos impulsos o jogador tem; cry = Cristais Nova.
+const ns = makeStore("novashop", "novashop-v1", o => {
+  const lv = {}, tg = {}, bo = {};
+  for (const [k, v] of Object.entries(obj(o && o.lv))) { const it = NS_ITEMS.get(k); if (it && Number.isInteger(v) && v > 0 && v <= Math.min(nsMax(it), 9999)) lv[k] = v; }
+  for (const [k, v] of Object.entries(obj(o && o.tg))) { const it = NS_ITEMS.get(k); if (it && Number.isInteger(v) && v > (lv[k] || 0) && v <= Math.min(nsMax(it), 9999)) tg[k] = v; }
+  for (const [k, v] of Object.entries(obj(o && o.bo))) { const it = NS_ITEMS.get(k); if (it && it.kind === "boost" && Number.isInteger(v) && v >= 0 && v < 1e5) bo[k] = v; }
+  const c = Number(o && o.cry);
+  return { lv, tg, bo, cry: Number.isFinite(c) && c >= 0 ? Math.floor(c) : null };
+}, () => { updateNs(); if (stkRows.size) updateStk(); updateHome(); });
+const nsLv = id => ns.state.lv[id] || 0;
+
+// Vagas do Inventário que dependem da Nova Shop. null = liberada.
+function slotLock(s) {
+  let m;
+  if ((m = /^SG(\d+)$/.exec(s))) { const i = Number(m[1]); return i <= 9 + nsLv("lounge") ? null : { id: "lounge", lv: i - 9 }; }
+  if ((m = /^PJ(\d+)$/.exec(s))) { const i = Number(m[1]); return i <= nsLv("bp-storage") ? null : { id: "bp-storage", lv: i }; }
+  if ((m = /^CH(\d+)$/.exec(s))) { const i = Number(m[1]); return i <= nsLv("chip-station") ? null : { id: "chip-station", lv: i }; }
+  if (s === "TQ02" || s === "TQ03") { const i = s === "TQ02" ? 1 : 2; return i <= nsLv("fusion-tank") ? null : { id: "fusion-tank", lv: i }; }
+  if (s === "MS2") return nsLv("companion") ? null : { id: "companion", lv: 1 };
+  return null;
+}
+const lockText = l => T("Libere na Nova Shop: ") + nsName(NS_ITEMS.get(l.id)) + (nsMax(NS_ITEMS.get(l.id)) > 1 ? T(", nível ") + l.lv : "");
+
+/* ---------- Tela da Nova Shop ---------- */
+const nsCards = new Map();   // id -> { it, node, grid, head, pages, page, extra, cnt }
+let nsMode = "own";          // own (marcar comprado) | tgt (marcar meta) | mine (só metas)
+function nsNeed() {
+  let need = 0, unknown = false;
+  for (const [id, t] of Object.entries(ns.state.tg)) {
+    const it = NS_ITEMS.get(id);
+    for (let n = nsLv(id) + 1; n <= t; n++) { const c = nsCost(it, n); if (c == null) unknown = true; else need += c; }
+  }
+  return { need, unknown };
+}
+function nsTap(it, n) {
+  const id = it.id, lv = nsLv(id), name = nsName(it);
+  if (nsMode === "tgt") {
+    if (n <= lv) { toast(T("Esse nível já está comprado.")); return; }
+    markChange(ns, name + (ns.state.tg[id] === n ? T(": meta removida") : T(": meta no nível ") + n), st => { if (st.tg[id] === n) delete st.tg[id]; else st.tg[id] = n; });
+    return;
+  }
+  const v = n === lv ? n - 1 : n;   // tocar de novo no nível marcado desfaz ele e os de cima
+  markChange(ns, name + ": " + (v ? T("nível ") + v : T("não comprado")), st => {
+    if (v) st.lv[id] = v; else delete st.lv[id];
+    if (st.tg[id] != null && st.tg[id] <= v) delete st.tg[id];
+  });
+  if (it.kind === "icon" && v) dexAddBits([[id, 0]]);
+}
+function nsLevelBtn(it, n) {
+  const b = el("button", "ns-lv"); b.type = "button";
+  const c = nsCost(it, n);
+  b.append(el("span", "ns-n", String(n)), el("span", "ns-c", c == null ? T("a confirmar") : fmtInt(c)));
+  b.addEventListener("click", () => nsTap(it, n));
+  return b;
+}
+function buildNs() {
+  const root = $("ns-list");
+  for (const sec of NS_SECTIONS) {
+    const box = el("section", "ns-sec");
+    box.append(el("h2", "", sec.name));
+    if (sec.note) box.append(el("p", "hidden-note", sec.note));
+    const grid = el("div", "ns-grid");
+    for (const it of sec.items) {
+      const card = el("article", "ns-card nsk-" + it.kind); card.id = "ns-" + slug(it.id);
+      const head = el("div", "ns-head");
+      const title = el("b", "ns-name", nsName(it)), cnt = el("span", "ns-cnt");
+      head.append(title, cnt);
+      card.append(head);
+      if (it.unlock) card.append(el("p", "ns-unlock", it.unlock));
+      if (it.confirm) card.append(el("p", "ns-unlock warn", T("Preço do próximo nível a confirmar.")));
+      const ref = { it, node: card, cnt, page: 0 };
+      if (it.kind === "lv" || it.kind === "inf") {
+        const total = it.kind === "inf" ? 50 : it.costs.length;
+        if (total > 10) {
+          const pg = el("div", "ns-pages"); ref.pageBtns = [];
+          for (let p = 0; p * 10 < total; p++) {
+            const b = el("button", "btn mini", (p * 10 + 1) + "–" + Math.min(total, p * 10 + 10)); b.type = "button";
+            b.addEventListener("click", () => { ref.page = p; ref.manual = true; drawNsCard(ref); });
+            pg.append(b); ref.pageBtns.push(b);
+          }
+          card.append(pg);
+        }
+        ref.grid = el("div", "ns-lvs"); card.append(ref.grid); ref.total = total;
+        if (it.kind === "inf") {
+          const ex = el("div", "ns-extra");
+          const minus = el("button", "btn step mini", "−"), plus = el("button", "btn step mini", "+");
+          minus.type = "button"; plus.type = "button";
+          minus.setAttribute("aria-label", T("Tirar um nível de ") + nsName(it)); plus.setAttribute("aria-label", T("Somar um nível a ") + nsName(it));
+          minus.addEventListener("click", () => { const v = Math.max(0, nsLv(it.id) - 1); markChange(ns, nsName(it) + ": " + T("nível ") + v, st => { if (v) st.lv[it.id] = v; else delete st.lv[it.id]; }); });
+          plus.addEventListener("click", () => { const v = nsLv(it.id) + 1; markChange(ns, nsName(it) + ": " + T("nível ") + v, st => { st.lv[it.id] = v; if (st.tg[it.id] != null && st.tg[it.id] <= v) delete st.tg[it.id]; }); });
+          ref.exTxt = el("span", "ns-ex-t");
+          ex.append(minus, plus, ref.exTxt);
+          ref.prog = el("small", "ns-prog");
+          card.append(ex, ref.prog);
+        }
+      } else if (it.kind === "boost") {
+        const row = el("div", "ns-extra");
+        const minus = el("button", "btn step mini", "−"), plus = el("button", "btn step mini", "+");
+        minus.type = "button"; plus.type = "button";
+        minus.setAttribute("aria-label", T("Menos um: ") + nsName(it)); plus.setAttribute("aria-label", T("Mais um: ") + nsName(it));
+        const setBo = d => { const v = Math.max(0, (ns.state.bo[it.id] || 0) + d); change(ns, st => { if (v) st.bo[it.id] = v; else delete st.bo[it.id]; }); };
+        minus.addEventListener("click", () => setBo(-1)); plus.addEventListener("click", () => setBo(1));
+        ref.exTxt = el("span", "ns-ex-t");
+        row.append(minus, plus, ref.exTxt, el("span", "ns-price", fmtInt(it.costs[0]) + T(" cristais")));
+        card.append(row);
+      } else {
+        const b = el("button", "btn ns-one"); b.type = "button";
+        b.addEventListener("click", () => nsTap(it, 1));
+        ref.one = b;
+        const c = it.costs[0];
+        card.append(el("span", "ns-price", c == null ? T("Preço a confirmar") : fmtInt(c) + T(" cristais")), b);
+      }
+      grid.append(card); nsCards.set(it.id, ref);
+    }
+    box.append(grid); root.append(box);
+  }
+  $("ns-cry").addEventListener("change", e => {
+    const v = e.target.value === "" ? null : Math.max(0, Math.floor(Number(e.target.value)));
+    change(ns, st => { st.cry = Number.isFinite(v) ? v : null; });
+  });
+  onSeg("ns-mode", v => { nsMode = v; updateNs(); });
+}
+function drawNsCard(r) {
+  const it = r.it, lv = nsLv(it.id), tg = ns.state.tg[it.id];
+  if (it.kind === "lv" || it.kind === "inf") {
+    if (!r.manual) r.page = Math.min(Math.floor(Math.max(0, Math.min(lv, r.total - 1)) / 10), Math.ceil(r.total / 10) - 1);
+    if (r.pageBtns) r.pageBtns.forEach((b, i) => b.classList.toggle("primary", i === r.page));
+    r.grid.textContent = "";
+    for (let n = r.page * 10 + 1; n <= Math.min(r.total, r.page * 10 + 10); n++) {
+      const b = nsLevelBtn(it, n);
+      b.classList.toggle("own", n <= lv);
+      b.classList.toggle("tgt", tg != null && n > lv && n <= tg);
+      r.grid.append(b);
+    }
+    r.cnt.textContent = T("Nv ") + lv + (it.kind === "inf" ? "" : " / " + it.costs.length);
+    if (it.kind === "inf") {
+      r.exTxt.textContent = lv >= 50 ? T("Acima do 50: use + e −. Próximo nível: ") + fmtInt(it.f(lv + 1)) + T(" cristais") : T("Use + e − para somar ou tirar um nível.");
+      r.prog.textContent = T("Custo por nível: ") + it.step.replace(",", T(", depois")) + T(" a cada nível. Próximos: ") + [1, 2, 3].map(k => (lv + k) + ": " + fmtInt(it.f(lv + k))).join(" · ");
+    }
+  } else if (it.kind === "boost") {
+    r.exTxt.textContent = T("Você tem: ") + (ns.state.bo[it.id] || 0);
+  } else {
+    const on = lv > 0, isT = tg === 1;
+    r.one.textContent = on ? T("Comprado") : isT ? T("Meta") : nsMode === "tgt" ? T("Marcar meta") : T("Marcar comprado");
+    r.one.classList.toggle("primary", on);
+    r.one.classList.toggle("tgt", isT);
+    r.cnt.textContent = on ? T("Comprado") : "";
+  }
+  r.node.classList.toggle("done", nsMax(it) !== Infinity && it.kind !== "boost" && lv >= nsMax(it));
+  r.node.hidden = nsMode === "mine" && !(tg != null && tg > lv);
+}
+function updateNs() {
+  for (const r of nsCards.values()) drawNsCard(r);
+  document.querySelectorAll("#ns-list .ns-sec").forEach(s => { s.hidden = ![...s.querySelectorAll(".ns-card")].some(c => !c.hidden); });
+  const cry = ns.state.cry, { need, unknown } = nsNeed();
+  if (document.activeElement !== $("ns-cry")) $("ns-cry").value = cry == null ? "" : cry;
+  $("ns-need").textContent = need ? T("Metas: ") + fmtInt(need) + T(" cristais") + (unknown ? T(" (com itens a confirmar)") : "") + (cry != null ? " · " + (cry >= need ? T("você já tem o suficiente") : T("faltam ") + fmtInt(need - cry)) : "") : T("Nenhuma meta marcada.");
+  $("ns-bar").style.width = need ? Math.min(100, (cry || 0) / need * 100) + "%" : "0%";
+  $("ns-daily").textContent = T("Ganhos diários: Cristais Diários ") + (nsLv("daily-crystals") ? T("comprado") : T("não comprado")) + T(" · Dobro de Tarefas Diárias ") + (nsLv("double-daily") ? T("comprado") : T("não comprado")) + ".";
+  $("ns-mine-empty").hidden = !(nsMode === "mine" && !Object.keys(ns.state.tg).length);
+}
+function goNs(id) {
+  goTab("shop");
+  const r = nsCards.get(id); if (r) flash(r.node);
+}
+
 /* ================= Inventário (vagas da base) ================= */
 const nums = (p, n) => Array.from({ length: n }, (_, i) => p + String(i + 1).padStart(2, "0"));
 const SECTIONS = [
@@ -4109,10 +4646,11 @@ const SECTIONS = [
     note: T("BT01 a BT05 ficam no térreo; BT06 a BT11, no 2º andar. Até 2 protocolos: bancada de criação (BTpc) e buff do setor (BTbf).") },
   { k: "AS", name: T("Setor Astromecânico"), type: "Astromech", slots: nums("AS", 9).concat(["ASpc", "ASbf"]),
     note: T("Até 2 protocolos: bancada de criação (ASpc) e buff do setor (ASbf). Sugestão: C-3PO no ASbf.") },
-  { k: "SG", name: T("Saguão"), slots: nums("SG", 21), note: T("21 vagas, em três seções (5, 11 e 5).") },
+  { k: "SG", name: T("Saguão"), slots: nums("SG", 21), note: T("9 vagas iniciais e mais 12 com o Espaço de Saguão da Nova Shop: 21 no total, em três seções (5, 11 e 5).") },
   { k: "TQ", name: T("Fusões"), slots: nums("TQ", 6),
     note: T("TQ01 a TQ03 recebem o resultado da fusão; TQ04 a TQ06, os ingredientes. TQ02 e TQ03 dependem de melhorias da Nova Shop. Troque os droids destas vagas para aproveitar melhor o espaço da base.") },
-  { k: "PJ", name: T("Projeto"), slots: nums("PJ", 9), note: T("Projetos guardados não contam para os renascimentos até serem montados. As 9 vagas de projeto são desbloqueadas na Nova Shop.") },
+  { k: "PJ", name: T("Projeto"), slots: nums("PJ", 9), note: T("Projetos guardados não contam para os renascimentos até serem montados. As 9 vagas de projeto são desbloqueadas na Nova Shop (Armazenamento de Projetos).") },
+  { k: "MS", name: T("Mascote"), slots: ["MS1", "MS2"], note: T("O jogador começa com uma vaga de mascote. A segunda é comprada na Nova Shop (Espaço de Mascote).") },
 ];
 const SLOT_SEC = new Map(); SECTIONS.forEach(sec => sec.slots.forEach(s => SLOT_SEC.set(s, sec)));
 const SLOT_ORDER = SECTIONS.flatMap(sec => sec.slots);
@@ -4127,7 +4665,7 @@ function slotHint(s) {
   if (/^BT/.test(s)) return T("térreo");
   return "";
 }
-const SEC_LOC = { OP: 3, BT: 3, AS: 3, SG: 4, TQ: 5, PJ: 1 };   // local usado em Renascimentos
+const SEC_LOC = { OP: 3, BT: 3, AS: 3, SG: 4, TQ: 5, PJ: 1, MS: 3 };   // local usado em Renascimentos
 const CAT = new Map(CATALOG.map(c => [c.name, c]));
 const TYPE_NAME = { Worker: T("Operário"), Astromech: T("Astromecânico"), Battle: T("Batalha"), Protocol: T("Protocolo") };
 const typeName = t => TYPE_NAME[t] || t;
@@ -4157,7 +4695,7 @@ const secOfType = n => { const c = CAT.get(n); return c && c.type === "Battle" ?
 // Primeira vaga livre para o droid no local de Renascimentos (1 projeto, 3 em uso, 4 saguão, 5 bancada ou tanque).
 function freeFor(n, loc, used, S) {
   S = S || stk.state.s;
-  const free = s => !S[s] && !(used && used.has(s));
+  const free = s => !S[s] && !(used && used.has(s)) && !slotLock(s);
   let list;
   if (loc === 1) list = SECTIONS[5].slots;
   else if (loc === 4) list = SECTIONS[3].slots;
@@ -4169,7 +4707,7 @@ function freeFor(n, loc, used, S) {
   }
   return list.find(free) || null;
 }
-const firstFree = (used, S) => { S = S || stk.state.s; return SECTIONS[3].slots.find(s => !S[s] && !(used && used.has(s))) || null; };
+const firstFree = (used, S) => { S = S || stk.state.s; return SECTIONS[3].slots.find(s => !S[s] && !(used && used.has(s)) && !slotLock(s)) || null; };
 const dexFromStk = (n, t, slot) => { if (SLOT_SEC.get(slot).k !== "PJ") dexAddBits([[n, varOfTier(t)]]); };
 
 // Renascimentos -> Inventário: a variante muda a melhor cópia; um droid novo entra numa vaga livre do setor dele.
@@ -4287,11 +4825,13 @@ function pickDroid(slot) {
   });
 }
 function openSlot(slot) {
-  const sec = SLOT_SEC.get(slot), v = stk.state.s[slot];
+  const sec = SLOT_SEC.get(slot), v = stk.state.s[slot], lk = slotLock(slot);
+  if (!v && lk) { goNs(lk.id); return; }
   if (!v) { pickDroid(slot); return; }
   const [n, t] = v, hint = slotHint(slot);
   openSheet(slot + " · " + n, body => {
     body.append(el("p", "hidden-note", sec.name + (hint ? " · " + hint : "")));
+    if (lk) body.append(el("p", "save bad", T("Esta vaga está bloqueada. ") + lockText(lk) + T(". Mova o droid para uma vaga liberada.")));
     body.append(el("h3", "opt-h", T("Variante")));
     const vr = el("div", "opt-row"); body.append(vr);
     for (const i of tierChoices(n)) {
@@ -4305,7 +4845,7 @@ function openSlot(slot) {
     ms.append(new Option(T("Escolha uma vaga livre"), ""));
     for (const s2 of SECTIONS) {
       const og = document.createElement("optgroup"); og.label = s2.name;
-      for (const x of s2.slots) if (!stk.state.s[x]) og.append(new Option(x + (slotHint(x) ? " · " + slotHint(x) : ""), x));
+      for (const x of s2.slots) if (!stk.state.s[x] && !slotLock(x)) og.append(new Option(x + (slotHint(x) ? " · " + slotHint(x) : ""), x));
       if (og.children.length) ms.append(og);
     }
     ms.addEventListener("change", () => {
@@ -4377,12 +4917,14 @@ function updateStk() {
   const S = stk.state.s, f = stkFilter;
   let any = false;
   for (const [s, r] of stkRows) {
-    const v = S[s];
+    const v = S[s], lk = slotLock(s);
     r.b.classList.toggle("empty", !v);
-    r.name.textContent = v ? v[0] : T("vazia") + (slotHint(s) ? " · " + slotHint(s) : "");
+    r.b.classList.toggle("locked", !!lk);
+    r.name.textContent = v ? v[0] : lk ? lockText(lk) : T("vazia") + (slotHint(s) ? " · " + slotHint(s) : "");
     r.tier.textContent = ""; r.tags.textContent = "";
     if (v) {
       r.tier.append(tierTag(v[1]));
+      if (lk) { const x = el("span", "tg tg-lock", T("BLOQ")); x.title = T("Vaga bloqueada: mova este droid"); r.tags.append(x); }
       for (const [a, b] of slotTags(v[0], v[1], r.sec.k)) { const x = el("span", "tg tg-" + a.replace("★", "").replace(/\d+/, "").toLowerCase(), a); x.title = b; r.tags.append(x); }
     }
     r.b.setAttribute("aria-label", s + ": " + (v ? v[0] + " · " + tierName(v[1]) : T("vazia")));
@@ -4391,15 +4933,15 @@ function updateStk() {
   }
   for (const g of stkSecs) {
     const slots = g.sec.slots;
-    g.count.textContent = slots.filter(s => S[s]).length + "/" + slots.length;
+    g.count.textContent = slots.filter(s => S[s]).length + "/" + slots.filter(s => !slotLock(s)).length;
     const vis = slots.some(s => !stkRows.get(s).b.hidden);
     g.node.hidden = !vis; any = any || vis;
   }
   $("stk-empty").hidden = any;
   const all = Object.entries(S), c = tagCtx || (tagCtx = buildTagCtx());
   $("stk-base").textContent = all.filter(([s]) => !s.startsWith("PJ")).length;
-  $("stk-pj").textContent = all.filter(([s]) => s.startsWith("PJ")).length + "/9";
-  $("stk-sg").textContent = all.filter(([s]) => s.startsWith("SG")).length + "/21";
+  $("stk-pj").textContent = all.filter(([s]) => s.startsWith("PJ")).length + "/" + nsLv("bp-storage");
+  $("stk-sg").textContent = all.filter(([s]) => s.startsWith("SG")).length + "/" + (9 + nsLv("lounge"));
   $("stk-vnd").textContent = new Set(all.map(([, v]) => v[0]).filter(n => c.sell.has(n))).size;
 }
 $("stk-q").addEventListener("input", e => { stkFilter.q = norm(e.target.value.trim()); updateStk(); });
@@ -4598,7 +5140,7 @@ function planFor(f) {   // escolha automática e escolha atual do ingrediente em
   const ksOf = j => st.ks[f.name + ":" + j] || 0;
   const byName = new Map();
   f.items.forEach((fl, i) => {
-    const chips = f.items.reduce((a, x, j) => (j === i || ksOf(j)) ? a : a + kyberChips(x), 0);
+    const chips = f.items.reduce((a, x, j) => (j === i || ksOf(j)) ? a : a + estChips(x), 0);
     const prev = byName.get(fl);
     // Entre cópias do mesmo droid, vai em Flagelo a que não tem Kyber marcado.
     if (!prev || chips < prev.chips) byName.set(fl, { fl, i, chips });
@@ -4625,10 +5167,10 @@ function buildPlanBox(f, row) {
   const pickNote = el("small");
   box2.append(el("span", "pb-h", T("Em Flagelo")), pick, fsSel, pickNote);
   const kbox = el("div", "kslots"), kslots = [];
-  kbox.append(el("span", "pb-h", T("Em Kyber (qualquer cor, mesmo sem ativar)")));
+  kbox.append(el("span", "pb-h", T("Em Estelar ou Kyber (com Estelar, o Flagelo vai primeiro na máquina)")));
   f.items.forEach((x, j) => {
     const box = el("div", "kslot");
-    const sel = locSelect(T("Onde está o ") + x + T(" Kyber da fusão ") + f.name, T("Kyber: não tenho"), "Kyber: ");
+    const sel = locSelect(T("Onde está o ") + x + T(" Estelar ou Kyber da fusão ") + f.name, T("Estelar/Kyber: não tenho"), "Estelar/Kyber: ");
     sel.addEventListener("change", () => { const v = Number(sel.value); change(sc, st => { const k = f.name + ":" + j; if (v) st.ks[k] = v; else delete st.ks[k]; }); });
     const sub = el("small");
     box.append(el("span", "ky", x), sel, sub); kbox.append(box);
@@ -4755,7 +5297,7 @@ function updateFla() {
     const nd0 = needs.get(n) || { fl: [], ky: [] }, base = (v !== 2 ? 1 : 0) + nd0.fl.length, q = st.q[n], total = q != null ? q : base;
     r.nTxt.textContent = T("Flagelo: ") + total + (q != null ? T(" (ajustado)") : nd0.fl.length ? " (" + (v !== 2 ? T("entrega + ") : "") + nd0.fl.join(", ") + ")" : "");
     r.minus.disabled = total <= 0;
-    r.kTxt.textContent = nd0.ky.length ? T("Kyber para fusões: ") + nd0.ky.length + " (" + grpNames(nd0.ky) + ")" : "";
+    r.kTxt.textContent = nd0.ky.length ? T("Estelar ou Kyber para fusões: ") + nd0.ky.length + " (" + grpNames(nd0.ky) + ")" : "";
     r.kTxt.hidden = !nd0.ky.length;
     r.row.classList.toggle("reserved", nd0.fl.length > 0);
     const f = flaFilter, isIng = nd0.fl.length + nd0.ky.length > 0;
@@ -4828,10 +5370,10 @@ function updateFla() {
       const v = p.ksOf(k.j);
       if (k.sel.value !== String(v)) k.sel.value = String(v);
       if (isFl) { k.sub.textContent = T("vai em Flagelo"); continue; }
-      const cost = v ? 0 : kyberChips(k.d);
+      const cost = v ? 0 : estChips(k.d);
       rowChips += cost;
       if (!v) kyMissing.push(k.d); else if (v === 1) kyProjects++;
-      k.sub.textContent = v ? "" : chipText(cost) + T(" de Padrão a Kyber");
+      k.sub.textContent = v ? "" : chipText(cost) + T(" de Padrão a Estelar");
     }
     chipTotal += rowChips;
     r.chips.textContent = T("Chips: ") + (rowChips ? chipText(rowChips) : T("nenhum"));
@@ -4848,13 +5390,13 @@ function updateFla() {
       r.status.className = "need-it";
       const miss = [];
       if (!fsV) miss.push(p.use.fl + T(" Flagelo"));
-      kyMissing.forEach(x => miss.push(x + " Kyber"));
+      kyMissing.forEach(x => miss.push(x + T(" Estelar ou Kyber")));
       r.status.textContent = T("Falta: ") + miss.join(", ");
     }
     r.sumS.textContent = p.use.fl + T(" em Flagelo · ") + r.status.textContent;
   }
   $("plan-sum-sub").textContent = open
-    ? open + T(" fusões a fazer em Flagelo · ") + readyCount + T(" prontas para fundir · ") + chipText(chipTotal) + T(" até os Kyber que faltam")
+    ? open + T(" fusões a fazer em Flagelo · ") + readyCount + T(" prontas para fundir · ") + chipText(chipTotal) + T(" até os Estelar que faltam")
     : T("Todas as fusões já foram entregues em Flagelo.");
   flaStats = { given, owned, ready: readyCount };
   updateHome();
@@ -5008,13 +5550,23 @@ function renderCycleInfo() {
   $("target").value = String(state.target);
   $("hide-done").checked = prefs.hideDone;
 }
-// Fusão montada neste caminho que cobre o pedido: variante igual ou superior (Flagelo vale para qualquer pedido).
+// Fusão montada neste caminho que cobre o pedido: variante igual ou superior (Flagelo vale até Kyber Verde).
 function fusCover(droid, need) {
-  for (const f of fusionsUsing(droid)) { const t = state.fus[f]; if (t != null && t >= need) return { f, t }; }
+  for (const f of fusionsUsing(droid)) { const t = state.fus[f]; if (t != null && meets(t, need)) return { f, t }; }
   return null;
 }
+// Flagelo vale para pedidos até Kyber Verde; acima disso, só Kyber da cor pedida ou superior.
+const meets = (t, need) => t === FLAGELO ? need <= 7.1 : t >= need;
+// Cópia que conta para o pedido: a que atende (montada antes de projeto); sem nenhuma, a melhor que pode subir.
+function copyFor(droid, need) {
+  const c = copiesOf(droid), ok = c.filter(x => meets(x.t, need));
+  const pick = arr => { const m = arr.filter(x => x.sec !== "PJ"), pool = m.length ? m : arr; return pool.reduce((b, x) => !b || x.t > b.t ? x : b, null); };
+  if (ok.length) return pick(ok);
+  const up = c.filter(x => x.t !== FLAGELO);
+  return up.length ? pick(up) : pick(c);
+}
 function reqState(droid, need) {
-  const h = haveOf(droid), where = locOf(droid), tierOk = h >= need;
+  const cp = copyFor(droid, need), h = cp ? cp.t : -1, where = cp ? SEC_LOC[cp.sec] : 0, tierOk = !!cp && meets(cp.t, need);
   const base = tierOk && where !== 1;   // o droid precisa estar montado e ativo na base
   const cov = base ? null : fusCover(droid, need);
   return { h, where, tierOk, base, cov, ok: base || !!cov };
@@ -5127,7 +5679,11 @@ function render() {
     const check = el("input"); check.type = "checkbox"; check.id = "done-" + n;
     check.addEventListener("change", () => setDone(n, check.checked));
     lab.append(check, document.createTextNode(T("Renascimento concluído")));
-    head.append(lab); node.append(head);
+    // Cada nível pode ser recolhido; tocar no título também abre e fecha.
+    const fold = el("button", "btn mini card-fold"); fold.type = "button";
+    fold.addEventListener("click", () => toggleCard(n));
+    head.firstChild.addEventListener("click", () => toggleCard(n));
+    head.append(lab, fold); node.append(head);
 
     const table = el("table"), thead = el("thead"), hr = el("tr");
     ["Droid", T("Pedido aqui"), T("Você tem"), T("Outros renascimentos"), T("Variante máx."), T("Depois deste")].forEach(h => { const th = el("th", "", h); th.scope = "col"; hr.append(th); });
@@ -5136,7 +5692,8 @@ function render() {
     for (const [droid, need] of reqs) {
       const a = adviceFor(droid, n, state.target);
       const tr = el("tr");
-      const c1 = el("td", "first"); const alt = el("span", "alt"); c1.append(el("span", "dname", droid), alt);
+      const c1 = el("td", "first"); const alt = el("span", "alt"); const isFus = CAT.get(droid) && CAT.get(droid).kind === "fusion";
+      c1.append(el("span", "dname", droid)); if (isFus) c1.append(fusIcon()); c1.append(alt);
       const c2 = el("td"); c2.dataset.label = T("Pedido aqui"); c2.append(tierTag(need));
       const c3 = el("td"); c3.dataset.label = T("Você tem");
       const box = el("div");
@@ -5177,10 +5734,10 @@ function render() {
       }
       c6.append(box6);
       tr.append(c1, c2, c3, c4, c5, c6); tbody.append(tr);
-      rows.push({ droid, need, tr, status, chipsEl, alt, fus: fusionsUsing(droid), name: norm(droid) });
+      rows.push({ droid, need, tr, status, chipsEl, alt, fus: fusionsUsing(droid), recipe: isFus ? CAT.get(droid).items : null, name: norm(droid) });
     }
     table.append(tbody); node.append(table); list.append(node);
-    cards.push({ n, node, pill, check, rows, chipSum });
+    cards.push({ n, node, pill, check, rows, chipSum, fold });
   });
   renderFriend();
   renderFusRen();
@@ -5227,7 +5784,7 @@ function chipPlan(limit) {
     let sum = 0; const items = [];
     for (const [d, need] of REBIRTHS[n - 1][1]) {
       if (reqState(d, need).cov) continue;
-      const h = sim.has(d) ? sim.get(d) : haveOf(d), c = chipsNeeded(d, h, need);
+      const h0 = sim.has(d) ? sim.get(d) : reqState(d, need).h, h = h0 === FLAGELO ? -1 : h0, c = meets(h0, need) ? 0 : chipsNeeded(d, h, need);
       if (c) items.push([d, need, c]);
       sum += c;
       if (need > h) sim.set(d, need);
@@ -5362,6 +5919,7 @@ function renderFriend() {
 function jumpTo(n) {
   const c = cards.find(x => x.n === n);
   if (!c) return;
+  if (!cardOpen(n)) { renManual.set(n, true); update(); }
   if (view.mode === "next") { view.focus = n; update(); c.node.scrollIntoView({ block: "start" }); return; }
   if (c.node.hidden || view.q) {
     view.q = ""; $("q").value = ""; view.mode = "all"; setSeg("f-view", "all");
@@ -5373,10 +5931,25 @@ function jumpTo(n) {
 
 // O que falta quando o droid ainda não está na variante pedida (cores de Kyber: a pedida ou superior).
 function needText(h, need) {
+  if (h === FLAGELO) return T("Flagelo vale só até Kyber Verde: precisa de ") + tierName(need) + T(" ou superior");
   if (need > KYBER && h === KYBER) return T("Falta ativar o Kyber na bancada do Huyang: precisa ser ") + tierName(need) + T(" ou superior");
   if (need > KYBER && h > KYBER && h < 8) return T("Falta trocar a cor para ") + tierName(need) + T(" ou superior (Cristais Kyber)");
   return T("Falta subir para ") + tierName(need) + (need > KYBER ? T(" ou superior") : "");
 }
+// Símbolo dos droids de fusão (o mesmo da aba Fusões).
+function fusIcon() {
+  const s = el("span", "fz-ico"); s.title = T("Droid de fusão"); s.setAttribute("aria-label", T("Droid de fusão")); s.setAttribute("role", "img");
+  s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3"/><circle cx="17.5" cy="7.5" r="3"/><circle cx="12" cy="17" r="3.5"/><path d="M8.3 10l2 3.6M15.7 10l-2 3.6"/></svg>';
+  return s;
+}
+// Exibição dos níveis: todos abertos, todos recolhidos ou só o atual aberto. Um toque num nível vale até trocar a exibição.
+const renManual = new Map();
+function cardOpen(n) {
+  if (view.mode === "next") return true;
+  if (renManual.has(n)) return renManual.get(n);
+  return prefs.renFold === "all" ? true : prefs.renFold === "none" ? false : n === (nextRebirth() || state.target);
+}
+function toggleCard(n) { renManual.set(n, !cardOpen(n)); update(); }
 function nextRebirth() { for (let n = 1; n <= state.target; n++) if (!state.done[n]) return n; return null; }
 function sellable() {
   const seen = new Set(), out = [];
@@ -5406,15 +5979,16 @@ function update() {
         : isDone ? T("Concluído")
         : cov ? T("Coberto pela fusão ") + cov.f + " (" + tierName(cov.t) + T("): não precisa do ") + r.droid + T(" neste renascimento")
         : tierOk && where === 1 ? T("Variante certa, mas é projeto: monte para contar")
-        : ok ? (h === FLAGELO ? T("Pronto: Flagelo vale para qualquer variante") : T("Pronto"))
+        : ok ? (h === FLAGELO ? T("Pronto: Flagelo vale até Kyber Verde") : T("Pronto"))
         : h < 0 ? T("Falta conseguir") : needText(h, r.need);
-      const chips = isDone || soldOut || cov ? 0 : chipsNeeded(r.droid, h, r.need);
+      const chips = isDone || soldOut || cov || h === FLAGELO ? 0 : chipsNeeded(r.droid, h, r.need);
       chipTotal += chips;
       r.chipsEl.hidden = !chips;
       r.chipsEl.textContent = chips ? chipText(chips) + (h < 0 ? T(", depois de conseguir em Padrão") : "") : "";
       // Desde a v1.38.0, uma fusão conta para o pedido de cada ingrediente dela.
-      r.alt.hidden = !r.fus.length;
-      if (r.fus.length) {
+      r.alt.hidden = !r.fus.length && !r.recipe;
+      if (r.recipe) { r.alt.textContent = T("Receita: ") + r.recipe.join(" + "); }
+      else if (r.fus.length) {
         r.alt.textContent = "";
         r.alt.append(document.createTextNode(T("Ou uma fusão: ")));
         r.fus.forEach((f, i) => { if (i) r.alt.append(document.createTextNode(", ")); const t = state.fus[f]; r.alt.append(t != null ? el("b", "", f + " (" + tierName(t) + ")") : document.createTextNode(f)); });
@@ -5427,7 +6001,10 @@ function update() {
     c.chipSum.hidden = !chipTotal;
     if (chipTotal) c.chipSum.append(document.createTextNode(T("Chips que faltam: ")), el("b", "", fmtInt(chipTotal)));
     const isNext = c.n === next, isReady = !isDone && met === c.rows.length;
-    c.node.className = "card" + (isDone ? " done" : isReady ? " ready" : isNext ? " now" : "");
+    c.node.className = "card" + (isDone ? " done" : isReady ? " ready" : isNext ? " now" : "") + (cardOpen(c.n) ? "" : " collapsed");
+    c.fold.textContent = cardOpen(c.n) ? T("Recolher") : T("Mostrar");
+    c.fold.setAttribute("aria-expanded", String(cardOpen(c.n)));
+    c.fold.hidden = view.mode === "next";
     c.pill.className = "pill" + (isDone ? " done" : isReady ? " ready" : isNext ? " now" : "");
     c.pill.textContent = isDone ? T("Concluído") : isReady ? T("Droids prontos") : (isNext ? T("Próximo · ") : "") + met + "/" + c.rows.length + " droids";
     const modeOk = view.mode === "all" || c.n === shown;
@@ -5496,6 +6073,8 @@ function refreshCount(s) {
 }
 $("q").addEventListener("input", e => { view.q = norm(e.target.value.trim()); update(); });
 onSeg("f-view", v => { view.mode = v; view.focus = null; update(); });
+onSeg("ren-fold", v => { prefs.renFold = v; prefs.touched = true; savePrefs(); renManual.clear(); update(); });
+setSeg("ren-fold", prefs.renFold);
 function focusStep(d) { const shown = view.focus || nextRebirth() || state.target; view.focus = Math.min(state.target, Math.max(1, shown + d)); update(); }
 $("fx-prev").addEventListener("click", () => focusStep(-1));
 $("fx-next").addEventListener("click", () => focusStep(1));
@@ -5539,7 +6118,7 @@ function openCycle(c) {
   leave(cur);
   cur = newCycleStore(c); state = cur.state;
   REBIRTHS = parseCycle(CYCLES[c]);
-  view.q = ""; $("q").value = ""; view.focus = null;
+  view.q = ""; $("q").value = ""; view.focus = null; renManual.clear();
   hideToast();
   renderTabs(); renderCycleInfo(); render();
   if (conn.db) attach(cur); else say(localNote);
@@ -5760,7 +6339,7 @@ function updateHomeV6() {
   const sg = Object.keys(S).filter(s => s.startsWith("SG")).length;
   const vnd = new Set(Object.values(S).map(v => v[0]).filter(n => c.sell.has(n))).size;
   const amg = Object.entries(S).filter(([s, v]) => s.startsWith("PJ") && c.amg.has(v[0])).length;
-  $("hc-stk-n").textContent = (21 - sg) + T(" vagas livres no saguão");
+  $("hc-stk-n").textContent = Math.max(0, 9 + nsLv("lounge") - sg) + T(" vagas livres no saguão");
   const ul = $("hc-stk-list"); ul.textContent = "";
   ul.append(el("li", "", T("Para vender (VND): ") + vnd), el("li", "", T("Projetos para o amigo (AMG): ") + amg));
 }
@@ -5813,7 +6392,7 @@ async function connectAccount() {
     }
   } catch (e) { /* segue com o que está no navegador */ }
   conn.db = db; conn.uid = uid;
-  attach(inv); attach(sc); attach(dex); attach(stk); attach(prog); attach(evt);
+  attach(inv); attach(sc); attach(dex); attach(stk); attach(prog); attach(evt); attach(ns);
   if (prefs.cycle !== cur.cycle) openCycle(prefs.cycle);
   else { renderTabs(); renderCycleInfo(); update(); attach(cur); }
   loadPrevHeld(); updateBackupInfo();
@@ -5830,7 +6409,7 @@ async function snapshot() {
     }
     ciclos[c] = st;
   }
-  return { app: "central-droid-tycoon", v: 2, data: new Date().toISOString().slice(0, 10), inventario: inv.state, droidex: dex.state, estoque: stk.state, progresso: prog.state, eventos: evt.state, scourgedex: sc.state, ciclos, prefs: prefsBody(), lang: LANG };
+  return { app: "central-droid-tycoon", v: 2, data: new Date().toISOString().slice(0, 10), inventario: inv.state, droidex: dex.state, estoque: stk.state, progresso: prog.state, eventos: evt.state, novashop: ns.state, scourgedex: sc.state, ciclos, prefs: prefsBody(), lang: LANG };
 }
 const encodeBk = o => "DT1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function decodeBk(text) {
@@ -5867,12 +6446,12 @@ $("bk-restore").addEventListener("click", () => {
   let o;
   try { o = decodeBk($("bk-text").value); } catch (e) { bkSay(T("Código inválido. Cole o código inteiro, começando por DT1:, ou abra o arquivo de backup."), true); return; }
   ask({ title: T("Restaurar este backup?"), text: T("Isso substitui tudo o que está salvo aqui (Droidex, fusões, os 6 caminhos, Scourgedex e preferências) pelo backup de ") + (o.data || T("data desconhecida")) + T(". Não dá para desfazer."), yes: T("Restaurar"), danger: true }, async () => {
-    const docs = [["inventario", "inventario-v2", inv.cleanFn(o.inventario)], ["droidex", "droidex-v1", dex.cleanFn(o.droidex)], ["estoque", "inventario-base-v1", stk.cleanFn(o.estoque)], ["progresso", "progresso-v1", prog.cleanFn(o.progresso)], ["eventos", "eventos-v1", evt.cleanFn(o.eventos)], ["scourgedex", "scourgedex-v1", sc.cleanFn(o.scourgedex)]];
+    const docs = [["inventario", "inventario-v2", inv.cleanFn(o.inventario)], ["droidex", "droidex-v1", dex.cleanFn(o.droidex)], ["estoque", "inventario-base-v1", stk.cleanFn(o.estoque)], ["progresso", "progresso-v1", prog.cleanFn(o.progresso)], ["eventos", "eventos-v1", evt.cleanFn(o.eventos)], ["novashop", "novashop-v1", ns.cleanFn(o.novashop)], ["scourgedex", "scourgedex-v1", sc.cleanFn(o.scourgedex)]];
     for (const c of Object.keys(CYCLES)) docs.push(["ciclo" + c, lsKey(c), clean(o.ciclos && o.ciclos[c])]);
     const p = o.prefs || {};
     const pr = { cycle: CYCLES[p.cycle] ? p.cycle : 2, hideDone: !!p.hideDone, tab: TABS.includes(p.tab) ? p.tab : "", planOpen: p.planOpen !== false, sellOpen: true, fusRenOpen: false, mineOpen: false, invClosed: [], flaClosed: [], flaCompact: false };
     readPrefs(p, pr);
-    for (const s of [inv, sc, cur, dex, stk, prog, evt]) { clearTimeout(s.timer); s.ref = null; if (s.unsub) s.unsub(); }
+    for (const s of [inv, sc, cur, dex, stk, prog, evt, ns]) { clearTimeout(s.timer); s.ref = null; if (s.unsub) s.unsub(); }
     for (const [, k, v] of docs) writeLS(k, v);
     writeLS(PREF_KEY, pr);
     if (LANGS[o.lang]) { try { localStorage.setItem("cdt-lang", o.lang); } catch (e) { /* sem armazenamento */ } }
@@ -5901,6 +6480,12 @@ function updateBackupInfo() {
 $("bk-remind-go").addEventListener("click", () => $("backup").scrollIntoView({ block: "start" }));
 $("bk-remind-later").addEventListener("click", () => { writeLS("cdt-bk-snooze", new Date().toISOString()); updateBackupInfo(); });
 
+/* ---------- Apoie o criador: copiar o código ---------- */
+document.querySelectorAll(".copy-creator").forEach(b => b.addEventListener("click", () => {
+  const ok = () => toast(T("Código themasterdjinn copiado. Use na Loja de Itens do Fortnite."));
+  try { navigator.clipboard.writeText("themasterdjinn").then(ok, () => toast(T("Não deu para copiar. O código é themasterdjinn."))); } catch (e) { toast(T("Não deu para copiar. O código é themasterdjinn.")); }
+}));
+
 /* ---------- Código da ilha ---------- */
 $("copy-code").addEventListener("click", () => {
   const code = $("island-code").textContent;
@@ -5916,14 +6501,14 @@ $("copy-code").addEventListener("click", () => {
 /* ================= Versões ================= */
 // Versão da ilha (jogo) para a qual os dados estão atualizados, e versão desta ferramenta.
 const GAME_VERSION = "v1.42.0", GAME_DATE = "04/12/2026";
-const SITE_VERSION = IN_CLAUDE ? T("Pré v0.6 Beta") : "v0.6 Beta";
+const SITE_VERSION = IN_CLAUDE ? T("Pré v0.7 Beta") : "v0.7 Beta";
 
 /* ---------- Seletor de idioma ---------- */
 async function setLang(v) {
   if (v === LANG) return;
   try { localStorage.setItem("cdt-lang", v); } catch (e) { /* sem armazenamento */ }
   // Grava na conta o que ainda estiver pendente antes de recarregar no novo idioma.
-  for (const s of [inv, sc, cur, dex, stk, prog, evt]) if (s.ref && s.loaded && s.dirty) { clearTimeout(s.timer); try { await flush(s); } catch (e) { /* segue */ } }
+  for (const s of [inv, sc, cur, dex, stk, prog, evt, ns]) if (s.ref && s.loaded && s.dirty) { clearTimeout(s.timer); try { await flush(s); } catch (e) { /* segue */ } }
   location.reload();
 }
 document.querySelectorAll(".lang button").forEach(b => {
@@ -6001,12 +6586,12 @@ if (!IN_CLAUDE) $("privacy").textContent = T("Suas marcações ficam só neste n
 else $("bk-download").hidden = true;   // o visualizador do Claude não deixa baixar arquivos; o código de backup funciona
 applyMode();
 if (APP) { view.mode = "next"; setSeg("f-view", "next"); }
-buildInv(); buildFus(); buildFla(); buildStk(); buildImp(); buildEvt();
+buildInv(); buildFus(); buildFla(); buildStk(); buildImp(); buildEvt(); buildNs();
 $("fla-compact").checked = prefs.flaCompact; $("fla-list").classList.toggle("compact", prefs.flaCompact);
 applyFolds();
 renderTabs(); renderCycleInfo(); render();
 updateInv(); updateFus(); updateFla(); updateImp(); updateStk(); updateBackupInfo();
-updateEvt(); updateSexta();
+updateEvt(); updateSexta(); updateNs();
 showTab(hashTab() || "home"); markLast(); updateTabCounts();
 tryMigrate();
 connect();

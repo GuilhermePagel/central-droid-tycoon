@@ -2,7 +2,7 @@
 
 Ferramenta de fã para a ilha **Star Wars: Droid Tycoon** do Fortnite (código da ilha `7865-8305-9184`, criada por FOAD). Disponível em português (PT), inglês (EN) e espanhol (ES). Feita por Master Djinn.
 
-- **Versão do site:** v0.6 Beta
+- **Versão do site:** v0.7 Beta
 - **Dados atualizados para a ilha:** v1.42.0, de 04/12/2026
 
 Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**:
@@ -17,7 +17,8 @@ Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renasc
   - **Fusões:** as 28 receitas, com ingredientes separados, fusões fabricadas e favoritas.
   - **Impecáveis:** os 101 droids e o bônus de renda.
   - **Eventos:** o evento de inverno, o Calendário do Advento e a sexta do Scourge.
-  - **Almanaque**, **Nova Shop**, **Minha Base** e **Calculadora da base:** em breve.
+  - **Nova Shop:** todas as melhorias da Loja de Nova, com o nível comprado, o custo de cada nível, metas e os impulsos. As compras liberam as vagas do Inventário.
+  - **Almanaque**, **Minha Base** e **Calculadora da base:** em breve.
 
 A aba aberta fica no endereço da página (por exemplo, `#impecaveis`), então dá para mandar o link direto.
 
@@ -37,6 +38,14 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Novidades
 
+- **v0.7 Beta:**
+  - Aba **Nova Shop**: as 43 melhorias da Loja de Nova com o nível e o custo de cada nível (valor estimado), metas com o total de Cristais Nova que faltam, impulsos do lobby e droides icônicos. Marcar um icônico como comprado também marca no Droidex.
+  - **Inventário** ligado à Nova Shop: as vagas do saguão (9 + 12), de projeto, das estações de chips, dos tanques de fusão e a segunda vaga de mascote (MS1 e MS2) ficam bloqueadas até a compra.
+  - **Flagelo** nos renascimentos vale só até Kyber Verde; acima disso, só Kyber da cor pedida ou superior. Kyber Amarelo vale para todos.
+  - **Fusão em Flagelo** com Estelar: o Flagelo vai primeiro na máquina. O plano passa a contar Estelar, que custa menos chips.
+  - **Renascimentos** recolhíveis por nível, com os botões Recolher tudo, Mostrar tudo e Só a atual. A busca e os filtros ficam logo antes da lista. Os droids de fusão pedidos têm um símbolo e a receita.
+  - Novos icônicos no Droidex: **B2-EMO** e **B1 Mercenary** (114 droids, 922 no total do jogo).
+  - Aviso de apoio ao criador, com o código **themasterdjinn** para copiar.
 - **v0.6 Beta:**
   - Dados da ilha v1.42.0: renascimentos até o nível 50, com pedidos de fusões, protocolos e cores de Kyber. Um pedido de Kyber vale a cor pedida ou uma superior (Verde, Azul, Roxo, Amarelo).
   - **Início** com o progresso no jogo: total de renascimentos e de Super Renascimentos, que somam sozinhos, com botão **Atualizar**. Cards novos: evento de inverno, sexta do Scourge, impecáveis e inventário.

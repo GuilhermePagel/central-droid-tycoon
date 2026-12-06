@@ -1,6 +1,6 @@
 # Roadmap: Central Droid Tycoon
 
-Versão atual: **v0.6 Beta**, com dados da ilha v1.42.0.
+Versão atual: **v0.7 Beta**, com dados da ilha v1.42.0.
 
 ## v0.5 Beta: concluída em 01/12/2026
 
@@ -72,7 +72,28 @@ Versão atual: **v0.6 Beta**, com dados da ilha v1.42.0.
 ### Abas "Em breve"
 - [x] Nova Shop e Minha Base aparecem no "Mais" com o selo "Em breve".
 
-## v0.7 Beta: próxima versão
+## v0.7 Beta: concluída em 06/12/2026
+
+### Apoie o criador
+- [x] Aviso de que as ferramentas são feitas, revisadas, atualizadas e mantidas de graça, com o convite para usar o código de criador **themasterdjinn** na Loja de Itens do Fortnite.
+- [x] No rodapé (com botão de copiar o código), numa linha no fim do Início e no painel "Sobre a ilha".
+
+### Renascimentos: droids de fusão
+- [x] Símbolo de fusão ao lado do nome do droid pedido e a receita da fusão logo abaixo.
+
+### Nova Shop (adiantada da lista "Mais tarde")
+- [x] Aba para marcar as melhorias compradas na Nova Shop.
+- [x] O Inventário libera só as vagas das melhorias compradas (tanques de fusão extras, estações de chips e vagas de projeto).
+
+### Renascimentos recolhíveis
+- [x] Cada nível pode ser recolhido; botões Recolher tudo, Mostrar tudo e Só a atual (a escolha fica salva).
+- [x] Busca e filtros logo antes da lista de renascimentos.
+
+### Regras corrigidas
+- [x] Flagelo vale para pedidos até Kyber Verde; Kyber Amarelo vale para todos.
+- [x] Fusão em Flagelo com Estelar, com o Flagelo em primeiro na máquina.
+
+## v0.8 Beta: próxima versão
 
 ### "Onde está" em um botão só
 - [ ] Um botão único que abre os mapas da base, separados por área, incluindo um mapa para os projetos.
@@ -85,11 +106,7 @@ Versão atual: **v0.6 Beta**, com dados da ilha v1.42.0.
 
 ## Mais tarde
 
-Abas prometidas, com o selo "Em breve": **Nova Shop** e **Minha Base**.
-
-### Nova Shop (em breve)
-- [ ] Aba para marcar as melhorias compradas na Nova Shop.
-- [ ] As melhorias liberam as vagas que dependem delas no inventário (por exemplo, os 2 tanques de fusão extras). Até lá, todas as vagas aparecem disponíveis, com um aviso.
+Aba prometida, com o selo "Em breve": **Minha Base**.
 
 ### Minha Base (em breve)
 - [ ] Imagens e referências visuais da base, área por área, para controle e gestão mais fáceis.
