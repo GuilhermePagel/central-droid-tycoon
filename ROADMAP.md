@@ -1,6 +1,6 @@
 # Roadmap: Central Droid Tycoon
 
-Versão atual: **v0.7 Beta**, com dados da ilha v1.42.0.
+Versão atual: **v0.8 Beta**, com dados da ilha v1.42.0.
 
 ## v0.5 Beta: concluída em 01/12/2026
 
@@ -72,11 +72,11 @@ Versão atual: **v0.7 Beta**, com dados da ilha v1.42.0.
 ### Abas "Em breve"
 - [x] Nova Shop e Minha Base aparecem no "Mais" com o selo "Em breve".
 
-## v0.7 Beta: concluída em 06/12/2026
+## v0.7 Beta: concluída em 07/12/2026
 
 ### Apoie o criador
 - [x] Aviso de que as ferramentas são feitas, revisadas, atualizadas e mantidas de graça, com o convite para usar o código de criador **themasterdjinn** na Loja de Itens do Fortnite.
-- [x] No rodapé (com botão de copiar o código), numa linha no fim do Início e no painel "Sobre a ilha".
+- [x] Aviso no painel "Sobre a ilha".
 
 ### Renascimentos: droids de fusão
 - [x] Símbolo de fusão ao lado do nome do droid pedido e a receita da fusão logo abaixo.
@@ -93,14 +93,47 @@ Versão atual: **v0.7 Beta**, com dados da ilha v1.42.0.
 - [x] Flagelo vale para pedidos até Kyber Verde; Kyber Amarelo vale para todos.
 - [x] Fusão em Flagelo com Estelar, com o Flagelo em primeiro na máquina.
 
-## v0.8 Beta: próxima versão
+## v0.8 Beta: pronta em 07/12/2026
+
+### Apoie o criador no Início
+- [x] Card "Apoie o criador" no Início, com o código e o botão de copiar abaixo do texto; o rodapé mostra o aviso em todas as abas, menos no Início.
+
+### Controle Flagelo mais simples
+- [x] Um toque no droid marca entregue ou falta; "com você" e prontos para entregar vêm do Inventário.
+- [x] Fusões Flagelo recolhível, com a explicação do plano mais barato e caixas de Flagelo, Estelar e Kyber em cada receita.
+- [x] Marcos concluídos depois do primeiro prestígio.
+- [x] Migração das marcações antigas de "Tenho".
+- [x] Caixa "Entregue" em cada fusão, ligada ao registro geral da aba.
+- [x] Botões Lista e Grade para a lista do Scourgedex (Site e App).
+- [x] Marcos recolhidos depois do primeiro prestígio, com botão para expandir.
+- [x] Fusões Flagelo depois da leitura de prints, recolhida na primeira visita e lembrando o último estado.
+
+### Almanaque (primeira versão)
+- [x] Sai o selo "Em breve". Seis temas com atalhos no topo: Variantes, Chips por passo, Renascimentos (créditos e cristais de 1 a 50), Droides icônicos (efeito e preço na Nova Shop), Scourgedex (marcos e regras) e Vagas da base.
+- [x] Tabelas geradas dos mesmos dados que a Central usa nos cálculos; no celular, cada linha vira um cartão.
+
+- [x] Descrição da aba no topo e atalhos dos próximos temas com o adesivo "Em breve".
+- [x] Variantes: todas saem de projeto, fusão ou chips (Flagelo só de projeto Flagelo ou fusão). Ativação do Kyber e a garantia do Amarelo na 15ª tentativa.
+- [x] Chips por passo com a parte "Droids de fusão" (Em breve).
+- [x] Fontes no fim da aba: o jogo, as notas de atualização e a wiki da comunidade.
+
+### Adesivo de novidade
+- [x] Adesivo **Novo** na aba que mudou desde a versão anterior do site; some depois que a aba é aberta.
+- [x] Adesivo nas partes que mudaram, até a próxima versão.
+- [x] Card "Novidades" no Início com um atalho para cada aba; dá para dispensar.
+- [x] Uma lista única no código com o que mudou em cada versão.
+
+## v0.9 Beta: próxima versão
+
+### Almanaque: chips das fusões
+- [ ] Custo em chips de cada passo para os droids de fusão (liberado na v1.41.0). Falta encontrar e conferir os valores.
 
 ### "Onde está" em um botão só
 - [ ] Um botão único que abre os mapas da base, separados por área, incluindo um mapa para os projetos.
 - [ ] Conversa direto com a aba **Minha Base**, que vai ter as imagens e referências visuais da base.
 
 ### Tutorial (dentro do Almanaque)
-- [ ] Fica salvo e acessível pela aba **Almanaque**, que entra com conteúdo na v0.7.
+- [ ] Fica salvo e acessível pela aba **Almanaque**.
 - [ ] Explica as principais mecânicas do jogo e as ferramentas da Central, não só os três passos do começo.
 - [ ] Dá para pular, ou escolher uma ferramenta específica para ver como funciona.
 
@@ -112,15 +145,15 @@ Aba prometida, com o selo "Em breve": **Minha Base**.
 - [ ] Imagens e referências visuais da base, área por área, para controle e gestão mais fáceis.
 - [ ] Liga com o "Onde está" e com as vagas do Inventário.
 
-### Almanaque (conteúdo)
-- [ ] Aba de referência com:
+### Almanaque (próximos temas)
+- [ ] Atalhos já aparecem com o adesivo "Em breve". Dados já reunidos (07/12/2026, wiki da comunidade): custo, renda, venda, tempo de criação e produção na Estação de Chips de 95 droids; chance de impecável; Cristais Kyber de ativação; cristais do Super Renascimento; traits.
+- [ ] Novos temas, conforme os dados forem conferidos:
   - custo e renda por droid e raridade;
   - custo de troca de droids;
   - buffs e características;
   - chance de impecável;
   - escala de renda do Flagelo;
-  - custo dos chips e produção da estação;
-  - Cristais Nova por nível;
+  - produção da estação de chips;
   - upgrades da picareta.
 - [ ] Os dados ficam num bloco separado no código, para servir de base para a calculadora.
 - [ ] Antes de usar, conferir cada número em mais de uma fonte da comunidade ou no jogo, e citar as fontes usadas.
@@ -130,7 +163,7 @@ Aba prometida, com o selo "Em breve": **Minha Base**.
 - [ ] Clicar numa vaga para colocar um droid, com a renda por segundo de cada área e o total.
 - [ ] Reaproveitar o mesmo mapa no "Onde está": tocar em "Montado" abre o mapa e marca a vaga do droid.
 - [ ] Vagas por área (informadas em 30/11/2026, confirmar no jogo):
-  - Operário: 11, mais 1 estação de chips e 2 de protocolo.
+  - Operário: 11 (8 numa plataforma circular e 3 na borda), mais 2 de protocolo e 2 estações de chips (compradas na loja de Cristais Nova).
   - Astromecânico: 9, mais 2 de protocolo.
   - Batalha: 5 no térreo, mais 2 de protocolo, e 6 no 2º andar.
   - Saguão: 21, em 3 seções (5, 11 e 5).

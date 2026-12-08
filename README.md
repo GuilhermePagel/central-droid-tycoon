@@ -2,7 +2,7 @@
 
 Ferramenta de fã para a ilha **Star Wars: Droid Tycoon** do Fortnite (código da ilha `7865-8305-9184`, criada por FOAD). Disponível em português (PT), inglês (EN) e espanhol (ES). Feita por Master Djinn.
 
-- **Versão do site:** v0.7 Beta
+- **Versão do site:** v0.8 Beta
 - **Dados atualizados para a ilha:** v1.42.0, de 04/12/2026
 
 Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**:
@@ -11,14 +11,15 @@ Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renasc
 - **Busca única:** um campo no topo procura o droid em todas as abas e leva direto a ele.
 - **Droidex:** marque as variantes que você já fez de cada um dos 112 droids, como no Droidex do jogo (Padrão a Estelar, as cinco cores de Kyber e Flagelo). A estrela ao lado do nome marca o droid como impecável. Também dá para ler prints do Droidex do jogo.
 - **Renascimentos:** os 50 renascimentos de cada um dos 6 caminhos, com a variante pedida (inclusive a cor do Kyber), os Cristais Nova de cada nível, os chips que faltam, o plano de chips, o botão de Super Renascimento, onde o droid volta a ser pedido, as fusões que valem por ele e o que já pode ser vendido.
-- **Controle Flagelo:** os 101 espaços do Scourgedex em 5 páginas, com Falta, Tenho e Entregue, as cópias Flagelo e Kyber que cada droid precisa, o plano de cada fusão em Flagelo, os marcos, o contador de prestígios e a leitura de prints.
+- **Controle Flagelo:** os 101 espaços do Scourgedex em 5 páginas: um toque marca o droid como entregue. A parte Fusões Flagelo organiza cada receita com caixas de Flagelo, Estelar e Kyber, a sugestão do plano mais barato e o aviso de pronta para fundir. Também tem os marcos, o contador de prestígios e a leitura de prints.
 - **Em Mais:**
   - **Inventário:** a base vaga por vaga (setores, saguão, fusões e projetos), com etiquetas curtas e venda por vaga.
   - **Fusões:** as 28 receitas, com ingredientes separados, fusões fabricadas e favoritas.
   - **Impecáveis:** os 101 droids e o bônus de renda.
   - **Eventos:** o evento de inverno, o Calendário do Advento e a sexta do Scourge.
   - **Nova Shop:** todas as melhorias da Loja de Nova, com o nível comprado, o custo de cada nível, metas e os impulsos. As compras liberam as vagas do Inventário.
-  - **Almanaque**, **Minha Base** e **Calculadora da base:** em breve.
+  - **Almanaque:** tabelas do jogo em seis temas (variantes, chips por passo, créditos e cristais dos renascimentos 1 a 50, droids icônicos, Scourgedex e vagas da base), geradas dos mesmos números que a Central usa nos cálculos.
+  - **Minha Base** e **Calculadora da base:** em breve.
 
 A aba aberta fica no endereço da página (por exemplo, `#impecaveis`), então dá para mandar o link direto.
 
@@ -38,6 +39,15 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Novidades
 
+- **v0.8 Beta:**
+  - Card **Apoie o criador** no Início, aviso no rodapé das outras abas e no painel Sobre a ilha, com o código **themasterdjinn** e um botão para copiar.
+  - **Controle Flagelo mais simples:** tocar no droid marca como entregue ou falta. Os Flagelos "com você" e os prontos para entregar vêm do Inventário.
+  - Nova parte **Fusões Flagelo:** cada receita com caixas para marcar Flagelo (roxo), Estelar (dourado) e Kyber (cinza), já com a sugestão do plano mais barato, o aviso de "pronta para fundir" e o lembrete de colocar o Flagelo na primeira posição da esquerda quando houver Estelar. Uma caixa "Entregue" no canto de cada fusão marca também o espaço dela no Scourgedex.
+  - Depois do primeiro prestígio, os marcos aparecem como concluídos e ficam recolhidos (dá para expandir).
+  - Botões **Lista** e **Grade** para escolher como ver os droids do Scourgedex, no Site e no App. A escolha fica salva.
+  - Quem usava o "Tenho" vê uma lista para registrar essas entregas antes de a marcação ser descartada.
+  - **Almanaque** com seis temas: variantes, chips por passo, créditos e cristais dos renascimentos 1 a 50, droides icônicos, Scourgedex e vagas da base. Os próximos temas aparecem com o adesivo **Em breve**.
+  - Adesivo **Novo** nas abas e partes que mudaram desde a versão anterior, e card **Novidades** no Início, com atalhos para cada aba.
 - **v0.7 Beta:**
   - Aba **Nova Shop**: as 43 melhorias da Loja de Nova com o nível e o custo de cada nível (valor estimado), metas com o total de Cristais Nova que faltam, impulsos do lobby e droides icônicos. Marcar um icônico como comprado também marca no Droidex.
   - **Inventário** ligado à Nova Shop: as vagas do saguão (9 + 12), de projeto, das estações de chips, dos tanques de fusão e a segunda vaga de mascote (MS1 e MS2) ficam bloqueadas até a compra.
@@ -45,7 +55,6 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
   - **Fusão em Flagelo** com Estelar: o Flagelo vai primeiro na máquina. O plano passa a contar Estelar, que custa menos chips.
   - **Renascimentos** recolhíveis por nível, com os botões Recolher tudo, Mostrar tudo e Só a atual. A busca e os filtros ficam logo antes da lista. Os droids de fusão pedidos têm um símbolo e a receita.
   - Novos icônicos no Droidex: **B2-EMO** e **B1 Mercenary** (114 droids, 922 no total do jogo).
-  - Aviso de apoio ao criador, com o código **themasterdjinn** para copiar.
 - **v0.6 Beta:**
   - Dados da ilha v1.42.0: renascimentos até o nível 50, com pedidos de fusões, protocolos e cores de Kyber. Um pedido de Kyber vale a cor pedida ou uma superior (Verde, Azul, Roxo, Amarelo).
   - **Início** com o progresso no jogo: total de renascimentos e de Super Renascimentos, que somam sozinhos, com botão **Atualizar**. Cards novos: evento de inverno, sexta do Scourge, impecáveis e inventário.
