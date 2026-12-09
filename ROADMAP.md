@@ -1,6 +1,6 @@
 # Roadmap: Central Droid Tycoon
 
-Versão atual: **v0.8 Beta**, com dados da ilha v1.42.0.
+Versão atual: **v0.9 Beta**, com dados da ilha v1.42.0.
 
 ## v0.5 Beta: concluída em 01/12/2026
 
@@ -123,10 +123,23 @@ Versão atual: **v0.8 Beta**, com dados da ilha v1.42.0.
 - [x] Card "Novidades" no Início com um atalho para cada aba; dá para dispensar.
 - [x] Uma lista única no código com o que mudou em cada versão.
 
-## v0.9 Beta: próxima versão
+## v0.9 Beta: pronta em 09/12/2026
 
-### Almanaque: chips das fusões
-- [ ] Custo em chips de cada passo para os droids de fusão (liberado na v1.41.0). Falta encontrar e conferir os valores.
+### Abas preferidas
+- [x] Em Mais › Personalizar abas: estrela para marcar as preferidas e setas para a ordem.
+- [x] Início sempre a primeira; App mostra 3 preferidas e Site até 6; as outras vão para Mais, com as "Em breve" no fim.
+- [x] A escolha fica salva com as outras preferências (navegador, nuvem e backup).
+
+### Barra de abas presa no topo (Site)
+- [x] Só a linha de abas acompanha a rolagem, numa versão compacta. Os filtros de Renascimentos e o painel lateral ficam logo abaixo dela.
+
+### Almanaque
+- [x] Todas as seções começam recolhidas; descrição nova, simples e direta.
+- [x] Guia: regra do ritmo, metas por fase, Nova Shop por custo-benefício, icônicos e Scourge Prime, rotina de cada corrida.
+- [x] Custo e renda por droid: grade no estilo do Droidex com tabela de variantes (Compra, Renda/s, Tempo de montagem, Chips/min, Perk de companheiro).
+- [x] Chips das fusões (seguem a raridade), Estação de Chips, Cristais Kyber e Super Renascimento.
+
+## v1.0 Beta: próxima versão
 
 ### "Onde está" em um botão só
 - [ ] Um botão único que abre os mapas da base, separados por área, incluindo um mapa para os projetos.
@@ -145,16 +158,13 @@ Aba prometida, com o selo "Em breve": **Minha Base**.
 - [ ] Imagens e referências visuais da base, área por área, para controle e gestão mais fáceis.
 - [ ] Liga com o "Onde está" e com as vagas do Inventário.
 
+### Guia: fase do jogador
+- [ ] Campo do multiplicador no Guia para destacar a fase do jogador e marcar o que ele já comprou na aba Nova Shop.
+
 ### Almanaque (próximos temas)
-- [ ] Atalhos já aparecem com o adesivo "Em breve". Dados já reunidos (07/12/2026, wiki da comunidade): custo, renda, venda, tempo de criação e produção na Estação de Chips de 95 droids; chance de impecável; Cristais Kyber de ativação; cristais do Super Renascimento; traits.
-- [ ] Novos temas, conforme os dados forem conferidos:
-  - custo e renda por droid e raridade;
-  - custo de troca de droids;
-  - buffs e características;
-  - chance de impecável;
-  - escala de renda do Flagelo;
-  - produção da estação de chips;
-  - upgrades da picareta.
+- [ ] Atalhos já aparecem com o adesivo "Em breve": chance de impecável, traits, troca de droids e picareta.
+- [ ] Números das 8 fusões ainda sem dados na wiki da comunidade (AX-L, BI-BIT, HV-EE, LFT-3R, MO-TRO, SKM-MR, STRD-3 e TOR-Q), por prints das cartas.
+- [ ] Escala de renda do Flagelo.
 - [ ] Os dados ficam num bloco separado no código, para servir de base para a calculadora.
 - [ ] Antes de usar, conferir cada número em mais de uma fonte da comunidade ou no jogo, e citar as fontes usadas.
 
@@ -166,5 +176,6 @@ Aba prometida, com o selo "Em breve": **Minha Base**.
   - Operário: 11 (8 numa plataforma circular e 3 na borda), mais 2 de protocolo e 2 estações de chips (compradas na loja de Cristais Nova).
   - Astromecânico: 9, mais 2 de protocolo.
   - Batalha: 5 no térreo, mais 2 de protocolo, e 6 no 2º andar.
-  - Saguão: 21, em 3 seções (5, 11 e 5).
-- [ ] Faltam: as vagas da fusão e das bancadas, a imagem de cada área (prompt em `prompt-mapa-base.md`) e a tabela de renda.
+  - Saguão: 21, em 3 seções (5, 11 e 5): três pisos circulares, o de 5 vagas à direita num nível elevado.
+  - Fusão: 3 tanques com 1 vaga cada (o droid resultado da fusão) e a bancada de fusão com 3 vagas (uma por ingrediente).
+- [ ] Faltam: a imagem de cada área (prompt em `prompt-mapa-base.md`) e a tabela de renda.

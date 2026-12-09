@@ -2,10 +2,10 @@
 
 Ferramenta de fã para a ilha **Star Wars: Droid Tycoon** do Fortnite (código da ilha `7865-8305-9184`, criada por FOAD). Disponível em português (PT), inglês (EN) e espanhol (ES). Feita por Master Djinn.
 
-- **Versão do site:** v0.8 Beta
+- **Versão do site:** v0.9 Beta
 - **Dados atualizados para a ilha:** v1.42.0, de 04/12/2026
 
-Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**:
+Tudo roda numa página só, sem cadastro. A barra começa com **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**, e cada pessoa pode escolher as abas preferidas e a ordem delas (Início é sempre a primeira):
 
 - **Início:** seu progresso no jogo (total de renascimentos e de Super Renascimentos), continuar de onde parou, próximo passo do caminho, Scourgedex da semana, evento de inverno, sexta do Scourge, impecáveis e inventário.
 - **Busca única:** um campo no topo procura o droid em todas as abas e leva direto a ele.
@@ -18,7 +18,7 @@ Tudo roda numa página só, sem cadastro. A barra tem **Início, Droidex, Renasc
   - **Impecáveis:** os 101 droids e o bônus de renda.
   - **Eventos:** o evento de inverno, o Calendário do Advento e a sexta do Scourge.
   - **Nova Shop:** todas as melhorias da Loja de Nova, com o nível comprado, o custo de cada nível, metas e os impulsos. As compras liberam as vagas do Inventário.
-  - **Almanaque:** tabelas do jogo em seis temas (variantes, chips por passo, créditos e cristais dos renascimentos 1 a 50, droids icônicos, Scourgedex e vagas da base), geradas dos mesmos números que a Central usa nos cálculos.
+  - **Almanaque:** um Guia para chegar mais rápido ao Super Renascimento, o custo e a renda de cada droid em todas as variantes, e as tabelas do jogo: variantes, chips por passo (com as fusões), Estação de Chips, Cristais Kyber, renascimentos 1 a 50, Super Renascimento, droides icônicos, Scourgedex e vagas da base.
   - **Minha Base** e **Calculadora da base:** em breve.
 
 A aba aberta fica no endereço da página (por exemplo, `#impecaveis`), então dá para mandar o link direto.
@@ -39,6 +39,13 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Novidades
 
+- **v0.9 Beta:**
+  - **Abas preferidas:** em Mais › Personalizar abas, escolha quais abas ficam na barra e em que ordem. Início é sempre a primeira. No App cabem 3 preferidas; no Site, até 6. As outras ficam em Mais, com as "Em breve" no fim.
+  - **No Site, a barra de abas fica presa no topo** ao rolar a página, numa versão compacta.
+  - **Almanaque** com todas as seções recolhidas e uma descrição nova.
+  - Nova seção **Guia**: quando fazer o Super Renascimento (a regra do ritmo, em cristais por hora), metas por fase, onde gastar os Cristais Nova, onde colocar os icônicos e o Scourge Prime e o que fazer em cada corrida.
+  - Nova seção **Custo e renda por droid:** uma grade com os 114 droids; ao tocar, abre a compra, a renda por segundo, o tempo de montagem, os chips por minuto e o perk de companheiro de cada variante. Os Kyber coloridos vêm com * (valor estimado), e as 8 fusões ainda sem números na wiki da comunidade aparecem com o adesivo **a confirmar**.
+  - Novas seções **Chips das fusões**, **Estação de Chips**, **Cristais Kyber** e **Super Renascimento** (cristais e bônus do nível 12 ao 50, com 41 a 50 estimados).
 - **v0.8 Beta:**
   - Card **Apoie o criador** no Início, aviso no rodapé das outras abas e no painel Sobre a ilha, com o código **themasterdjinn** e um botão para copiar.
   - **Controle Flagelo mais simples:** tocar no droid marca como entregue ou falta. Os Flagelos "com você" e os prontos para entregar vêm do Inventário.

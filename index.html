@@ -713,6 +713,48 @@ button.imp-star:hover { color: var(--gold); }
 .hc-in input { min-height: 42px; padding: 6px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; max-width: 220px; }
 .hcard.evt { border-top-color: #22b8ff; }
 .hcard.support-card { border-top-color: var(--smoke); }
+/* v0.9: barra de abas presa no topo (Site) */
+:root:not(.app) #tabnav { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 8px 0; margin: -8px 0; }
+:root:not(.app) .tabs { grid-template-columns: repeat(var(--ntabs, 5), minmax(0, 1fr)); }
+:root.tabs-stuck:not(.app) #tabnav { box-shadow: 0 12px 16px -12px rgba(0,0,0,.55); border-bottom: 1px solid var(--line); }
+:root.tabs-stuck:not(.app) .tab { min-height: 0; padding: 6px 12px; border-bottom-width: 3px; }
+:root.tabs-stuck:not(.app) .tab span:not(.new-tag) { display: none; }
+:root.tabs-stuck:not(.app) .tab b { font-size: 15px; }
+:root:not(.app) .tools { top: var(--navh, 0px); }
+:root:not(.app) .side { top: calc(var(--navh, 0px) + 16px); }
+.card, .alm-sec, .alm-sub { scroll-margin-top: calc(var(--navh, 0px) + 70px); }
+.tabs-mark { height: 0; }
+@media (max-width: 860px) {
+  :root:not(.app) .tabs { display: flex; overflow-x: auto; scrollbar-width: thin; padding-top: 10px; margin-top: -10px; }
+  :root:not(.app) .tab { flex: 0 0 auto; min-width: 132px; }
+}
+/* v0.9: abas preferidas */
+.fav-row { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px 4px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.fav-row.on { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+.fav-row .grow { flex: 1; font-weight: 600; }
+.fav-row .icon-btn { width: 40px; height: 40px; font-size: 20px; }
+.fav-row .icon-btn:disabled { opacity: .3; }
+.fav-star[aria-pressed=true] { color: var(--gold); }
+.fav-pin { width: 40px; text-align: center; }
+.fav-where { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.fav-h { margin: 8px 0 0; font: 700 15px var(--display); }
+.soon-row { opacity: .7; }
+.more-pz { border-style: dashed; }
+/* v0.9: Almanaque */
+.alm-body ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; line-height: 1.55; }
+.alm-body h4.alm-sub { font-size: 14.5px; margin-top: 2px; }
+.alm-callout { margin: 0; padding: 10px 14px; border-left: 4px solid var(--gold); background: var(--bg); border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.6; }
+.alm-guide td { white-space: normal; }
+.alm-q { width: 100%; max-width: 360px; min-height: 42px; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.alm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.alm-card { display: grid; gap: 2px; align-content: start; justify-items: start; padding: 10px 12px; min-height: 64px; background: var(--bg); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 12px; text-align: left; cursor: pointer; color: var(--ink); }
+.alm-card:hover { border-color: var(--accent); border-top-color: var(--c); }
+.alm-card-name { font: 700 15px/1.25 var(--display); }
+.alm-card-sub { font-size: 12.5px; color: var(--muted); }
+.confirm-tag { display: inline-block; vertical-align: middle; padding: 2px 7px; border-radius: 999px; border: 1px dashed var(--warn); color: var(--warn); font: 800 10px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.alm-card .confirm-tag { margin-top: 4px; }
+dialog.sheet.wide { width: min(860px, 100vw); }
+
 .new-tag { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font: 800 10px/1.3 var(--body); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
 .tab .new-tag, .app .tab .new-tag { display: inline-block; position: absolute; top: -8px; right: 8px; margin: 0; color: var(--on-gold); font: 800 10px/1.3 var(--body); box-shadow: 0 0 0 2px var(--bg); }
 .app .tab .new-tag { top: 0; font-size: 9px; right: calc(50% - 34px); font-size: 9px; padding: 1px 5px; }
@@ -946,21 +988,31 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
     <p class="mode-fine">Ferramenta de fã, sem ligação com a Epic Games, a Lucasfilm ou a FOAD. Os dados vêm de guias da comunidade e podem mudar com atualizações do jogo.</p>
   </section>
 
-  <nav class="tabbar" aria-label="Seções">
+  <nav class="tabbar" id="tabnav" aria-label="Seções">
     <div class="tabs" role="tablist" id="tabs">
       <button type="button" class="tab" role="tab" id="tab-home" aria-controls="pane-home" data-tab="home"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><b>Início</b><i class="tab-short">Início</i><span id="tc-home"></span></button>
       <button type="button" class="tab" role="tab" id="tab-inv" aria-controls="pane-inv" data-tab="inv"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 6.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg><b>Droidex</b><i class="tab-short">Droidex</i><span id="tc-inv"></span></button>
       <button type="button" class="tab" role="tab" id="tab-ren" aria-controls="pane-ren" data-tab="ren"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/><path d="M12 9v3l2 2"/></svg><b>Renascimentos</b><i class="tab-short">Renascer</i><span id="tc-ren"></span></button>
       <button type="button" class="tab" role="tab" id="tab-fla" aria-controls="pane-fla" data-tab="fla"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M12.5 7l-2.5 4 3 2-1.5 4"/></svg><b>Controle Flagelo</b><i class="tab-short">Flagelo</i><span id="tc-fla"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-stk" aria-controls="pane-stk" data-tab="stk" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><b>Inventário</b><i class="tab-short">Inventário</i><span id="tc-stk"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-fus" aria-controls="pane-fus" data-tab="fus" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3"/><circle cx="17.5" cy="7.5" r="3"/><circle cx="12" cy="17" r="3.5"/><path d="M8.3 10l2 3.6M15.7 10l-2 3.6"/></svg><b>Fusões</b><i class="tab-short">Fusões</i><span id="tc-fus"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-imp" aria-controls="pane-imp" data-tab="imp" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><b>Impecáveis</b><i class="tab-short">Impecáveis</i><span id="tc-imp"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-evt" aria-controls="pane-evt" data-tab="evt" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>Eventos</b><i class="tab-short">Eventos</i><span id="tc-evt"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-alm" aria-controls="pane-alm" data-tab="alm" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/></svg><b>Almanaque</b><i class="tab-short">Almanaque</i><span id="tc-alm"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-shop" aria-controls="pane-shop" data-tab="shop" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Nova Shop</b><i class="tab-short">Nova Shop</i><span id="tc-shop"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-base" aria-controls="pane-base" data-tab="base" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg><b>Minha Base</b><i class="tab-short">Minha Base</i><span id="tc-base"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-calc" aria-controls="pane-calc" data-tab="calc" hidden><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>Calculadora da base</b><i class="tab-short">Calculadora</i><span id="tc-calc"></span></button>
       <button type="button" class="tab tab-more" role="tab" id="tab-more" aria-haspopup="dialog" data-tab="more"><svg class="tab-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg><b id="more-label">Mais</b><i class="tab-short" id="more-short">Mais</i><span id="tc-more"></span></button>
     </div>
+  </nav>
+  <div class="tabbar tabbar-rest">
     <div class="gsearch">
       <input type="search" id="gq" placeholder="Buscar droid em todas as abas" aria-label="Buscar droid em todas as abas" autocomplete="off">
       <div class="gres" id="gres" hidden></div>
     </div>
     <p class="save" id="save" role="status">Carregando suas marcações…</p>
     <p class="remind" id="bk-remind" hidden><span id="bk-remind-text"></span> <button type="button" class="btn mini primary" id="bk-remind-go">Fazer backup</button> <button type="button" class="btn mini" id="bk-remind-later">Agora não</button></p>
-  </nav>
+  </div>
 
   <!-- ================= Início ================= -->
   <div class="pane" id="pane-home" role="tabpanel" aria-labelledby="tab-home">
@@ -1569,7 +1621,7 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
     <header class="top">
       <div class="top-text">
         <h1>Almanaque</h1>
-        <p class="lede">O Almanaque é a consulta rápida da Central: reúne as regras e as tabelas do jogo num lugar só. Os números são os mesmos que as outras abas usam nos cálculos. Toque num tema para ir direto a ele; os marcados como Em breve chegam nas próximas versões.</p>
+        <p class="lede">Consulta rápida do jogo: um guia para evoluir mais rápido, o custo e a renda de cada droid e as tabelas de chips, renascimentos e outras regras. Toque num tema para abrir.</p>
       </div>
     </header>
     <nav class="alm-nav" id="alm-nav" aria-label="Temas do Almanaque"></nav>
@@ -1607,7 +1659,7 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
   <footer class="site-foot">
     <p class="support foot-support"><span>Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.</span><button type="button" class="icon-btn copy-creator" aria-label="Copiar o código themasterdjinn" title="Copiar o código themasterdjinn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></p>
     <span id="privacy">Suas marcações são privadas: só a sua conta vê.</span>
-    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.8 Beta</span></span>
+    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.9 Beta</span></span>
   </footer>
 </div>
 
@@ -2613,7 +2665,178 @@ const I18N = {
 "Novidades da v": "What's new in v",
 "Novidades": "What's new",
 "Abrir ": "Open ",
-"Dispensar": "Dismiss"
+"Dispensar": "Dismiss",
+"Consulta rápida do jogo: um guia para evoluir mais rápido, o custo e a renda de cada droid e as tabelas de chips, renascimentos e outras regras. Toque num tema para abrir.": "Quick game reference: a guide to progress faster, each droid's cost and income, and the tables for chips, rebirths and other rules. Tap a topic to open it.",
+"Versão do site: Pré v0.9 Beta": "Site version: Pre v0.9 Beta",
+"Pré v0.9 Beta": "Pre v0.9 Beta",
+"Personalizar abas": "Customize tabs",
+"Droids por vaga": "Droids by slot",
+"Receitas e planos": "Recipes and plans",
+"Droids impecáveis": "Flawless droids",
+"Eventos da ilha": "Island events",
+"Guia e tabelas": "Guide and tables",
+"Melhorias e metas": "Upgrades and goals",
+" e mais": " and more",
+"Números ainda não publicados na wiki da comunidade": "Numbers not yet published on the community wiki",
+"% vel. de criação": "% craft speed",
+"Guia": "Guide",
+" nív. de picareta": " pickaxe lvl",
+" de vida máx.": " max health",
+"% da renda base": "% of base income",
+"Renda:": "Income:",
+"% da renda base total, só trabalhando numa vaga da base.": "% of total base income, only while working in a base slot.",
+"Efeito:": "Effect:",
+"Na vaga de protocolo (buff do setor), não rende: aplica ": "In the protocol slot (sector buff), it earns nothing: it applies ",
+" ao setor inteiro.": " to the whole sector.",
+"Icônicos não têm carta nem variantes: existem só no Padrão.": "Iconics have no card and no variants: they only exist as Standard.",
+"A wiki da comunidade ainda não publicou os números deste droid. O custo em chips segue a raridade, como na seção Chips por passo.": "The community wiki hasn't published this droid's numbers yet. Its chip cost follows its rarity, as in the Chips per step section.",
+"Buff do setor": "Sector buff",
+"Renda/s": "Income/s",
+"Protocolos só rendem fora da vaga de protocolo. Na vaga de protocolo (buff do setor), aplicam o multiplicador ao setor inteiro.": "Protocols only earn outside the protocol slot. In the protocol slot (sector buff), they apply the multiplier to the whole sector.",
+"Compra": "Buy",
+"Tempo de montagem": "Craft time",
+"Chips/min": "Chips/min",
+"Perk de companheiro": "Companion perk",
+"* Valor estimado: vem da wiki da comunidade e ainda depende de confirmação no jogo. — sem dados ainda.": "* Estimated value: from the community wiki, still to be confirmed in game. — no data yet.",
+"Renda da carta, sem bônus: buffs de setor, protocolos, Hive Mind e o bônus Flagelo somam por cima.": "Card income, without bonuses: sector buffs, protocols, Hive Mind and the Scourge bonus add on top.",
+"Guia: como chegar mais rápido ao Super Renascimento": "Guide: how to reach Super Rebirth faster",
+"Cada Super Renascimento (SRB) dá Cristais Nova e um multiplicador permanente de créditos e de XP. Esses multiplicadores se somam a cada SRB e deixam a corrida seguinte mais rápida. Durante a corrida, cada renascimento também soma um bônus de créditos e de XP, que zera no SRB.": "Each Super Rebirth (SRB) gives Nova Crystals and a permanent credit and XP multiplier. These multipliers stack with every SRB and make the next run faster. During a run, each rebirth also adds a credit and XP bonus, which resets at the SRB.",
+"O multiplicador que aparece no jogo, abaixo dos créditos, junta tudo: os SRBs, a melhoria Créditos da Nova Shop e os renascimentos da corrida atual. O de XP aparece abaixo do personagem.": "The multiplier shown in game, below your credits, adds it all up: your SRBs, the Nova Shop Credits upgrade and the rebirths of the current run. The XP one shows below your character.",
+"SRB cedo demais rende pouco.": "An SRB too early pays little.",
+"No nível 12, o SRB dá 11 cristais e +22% de créditos. No nível 20, dá 79 cristais e +158%.": "At level 12, the SRB gives 11 crystals and +22% credits. At level 20, it gives 79 crystals and +158%.",
+"SRB tarde demais faz perder tempo.": "An SRB too late wastes time.",
+"Cada renascimento custa cerca de 1,5× o anterior, mas o bônus cresce bem mais devagar.": "Each rebirth costs about 1.5× the previous one, but the bonus grows much more slowly.",
+"O ponto ideal sobe com o tempo.": "The sweet spot rises over time.",
+"Quanto mais SRBs e níveis de Créditos você tem, mais alto vale a pena subir antes do próximo SRB.": "The more SRBs and Credits levels you have, the higher it pays to climb before the next SRB.",
+"Quando dar o Super Renascimento: a regra do ritmo": "When to Super Rebirth: the pace rule",
+"Pense em cristais por hora:": "Think in crystals per hour:",
+"Some o que a corrida já garantiu: os cristais do SRB no nível em que você está mais os Cristais Nova que os renascimentos a partir do 20 já deram. Esses cristais se repetem em toda corrida.": "Add up what the run has already secured: the SRB crystals at your current level plus the Nova Crystals that rebirths from 20 on have already given. Those crystals repeat every run.",
+"Divida pelas horas desde o último SRB. Essa é a sua média.": "Divide by the hours since your last SRB. That's your average.",
+"Veja quanto o próximo renascimento rende: os cristais a mais no SRB mais os cristais do próprio renascimento. Divida pelo tempo que você estima levar até ele.": "See what the next rebirth gives: the extra SRB crystals plus the rebirth's own crystals. Divide by the time you expect it to take.",
+"Continue enquanto o próximo renascimento render mais por hora que a sua média. Faça o SRB quando render menos.": "Keep going while the next rebirth gives more per hour than your average. Super Rebirth when it gives less.",
+"Exemplo: no nível 30, a corrida já garantiu 749 cristais (254 do SRB + 495 dos renascimentos) em 10 horas, uma média de 75 por hora. O renascimento 31 rende +23 no SRB e +140 dele mesmo, 163 no total. Se ele levar menos de cerca de 2 horas (163 ÷ 75), vale subir. Se levar mais, faça o SRB.": "Example: at level 30, the run has secured 749 crystals (254 from the SRB + 495 from rebirths) in 10 hours, an average of 75 per hour. Rebirth 31 gives +23 on the SRB and +140 of its own, 163 in total. If it takes less than about 2 hours (163 ÷ 75), climb. If it takes longer, Super Rebirth.",
+"Eventos de créditos:": "Credit events:",
+"quando um evento aumenta o multiplicador de créditos, a corrida pode levar metade do tempo. É a melhor hora para subir alguns níveis além da sua meta.": "when an event raises the credit multiplier, a run can take half the time. It's the best moment to climb a few levels past your goal.",
+"Metas por fase": "Goals by phase",
+"As fases seguem o número de SRBs já feitos e o nível da melhoria Créditos na Nova Shop. Os limites são uma referência, não uma regra.": "Phases follow how many SRBs you've done and your Nova Shop Credits level. The limits are a reference, not a rule.",
+"Fase": "Phase",
+"SRBs feitos": "SRBs done",
+"Meta da corrida": "Run goal",
+"Por quê": "Why",
+"1. Primeiro SRB": "1. First SRB",
+"Renascimento 20 (até 22 se ainda estiver rápido)": "Rebirth 20 (up to 22 if it's still fast)",
+"Até o 20 os custos são baixos. O SRB salta de 11 para 79 cristais, e o renascimento 20 já dá os primeiros Cristais Nova.": "Up to 20 the costs are low. The SRB jumps from 11 to 79 crystals, and rebirth 20 gives the first Nova Crystals.",
+"2. Arrancada": "2. Takeoff",
+"1 a 3": "1 to 3",
+"25 a 30": "25 to 30",
+"No 30 a corrida garante 749 cristais e +508% de créditos, quase 10× o que garante no 20.": "At 30 the run secures 749 crystals and +508% credits, almost 10× what it secures at 20.",
+"3. Meio do jogo": "3. Midgame",
+"4 a 7": "4 to 7",
+"30 a 35": "30 to 35",
+"A partir do 35, cada renascimento dá 300 cristais por conta própria.": "From 35 on, each rebirth gives 300 crystals on its own.",
+"4. Avançado": "4. Advanced",
+"8 a 11": "8 to 11",
+"35 a 40": "35 to 40",
+"O 40 garante 3.504 cristais e +1058% de créditos.": "40 secures 3,504 crystals and +1058% credits.",
+"5. Topo": "5. Top",
+"12 ou mais": "12 or more",
+"40 a 45, e depois até 50": "40 to 45, then up to 50",
+"Do 41 ao 50, cada renascimento dá de 350 a 500 cristais.": "From 41 to 50, each rebirth gives 350 to 500 crystals.",
+"Referência real: com 14 SRBs, Créditos no nível 50, Chance de Crítico 20, Quantidade de Crítico 14, Multicríticos 3 e Valor da Sucata 25, uma corrida até o renascimento 42 leva no máximo 2 dias. Com evento de créditos, cerca de 1 dia.": "Real reference: with 14 SRBs, Credits at level 50, Critical Chance 20, Critical Amount 14, Multi Crits 3 and Scrap Value 25, a run to rebirth 42 takes at most 2 days. With a credit event, about 1 day.",
+"Onde gastar os Cristais Nova": "Where to spend Nova Crystals",
+"Ordem pensada para subir mais rápido. Cosméticos, impecáveis e conforto ficam por último.": "An order meant to climb faster. Cosmetics, flawless and comfort items come last.",
+"Fase 1 (primeiros ~80 cristais)": "Phase 1 (first ~80 crystals)",
+"Cristais Diários (30):": "Daily Crystals (30):",
+"se paga sozinho em poucos dias.": "pays for itself in a few days.",
+"Espaço de Saguão nv. 1 (1), Projeto (Sucata) nv. 1 (1) e Coletar Tudo nv. 1 (3):": "Lounge Slot lv. 1 (1), Blueprint Scrap lv. 1 (1) and Collect All lv. 1 (3):",
+"quase de graça.": "almost free.",
+"Créditos nv. 1 a 3 (2 + 6 + 10):": "Credits lv. 1 to 3 (2 + 6 + 10):",
+"+0,6x nos créditos por 18 cristais, enorme no começo.": "+0.6x credits for 18 crystals, huge early on.",
+"Chip de Aprimoramento (Sucata) nv. 1 e 2 (2 + 5), Domínio da Picareta nv. 1 (5) e Velocidade de Movimento nv. 1 a 3 (1 + 2 + 4).": "Upgrade Chip Scrap lv. 1 and 2 (2 + 5), Pickaxe Mastery lv. 1 (5) and Movement Speed lv. 1 to 3 (1 + 2 + 4).",
+"Alerta de Droide pra Renascimento (10) e Vendedor de Projetos (10):": "Rebirth Droid Alert (10) and Blueprint Vendor (10):",
+"poupam tempo em toda corrida.": "save time every run.",
+"Fase 2 (corridas de ~250 a ~750 cristais)": "Phase 2 (runs of ~250 to ~750 crystals)",
+"Icônicos:": "Iconics:",
+"voltam depois do SRB (recompra de 1M de créditos com o Loadlifter) e rendem uma porcentagem da renda base total, se estiverem trabalhando numa vaga da base. R2-D2 e C-3PO (200 cada) rendem +25% cada; BB-8 (100) dobra os chips; os demais (100 cada) rendem +15% cada.": "they come back after the SRB (rebuy for 1M credits from the Loadlifter) and earn a share of your total base income while working in a base slot. R2-D2 and C-3PO (200 each) earn +25% each; BB-8 (100) doubles chips; the others (100 each) earn +15% each.",
+"Créditos:": "Credits:",
+"continue subindo sempre que puder. É a melhoria que mais encurta as corridas.": "keep leveling it whenever you can. It's the upgrade that shortens runs the most.",
+"Bônus de Venda de Crédito (25, 40, 55):": "Credit Sell Bonus (25, 40, 55):",
+"barato. Vender o que o caminho não pede mais vira créditos para subir.": "cheap. Selling what your path no longer asks for turns into credits to climb.",
+"Velocidade de Criação nv. 1 a 3 (18, 33, 48) e Armazenamento de Projetos nv. 1 e 2 (10, 75).": "Crafting Speed lv. 1 to 3 (18, 33, 48) and Blueprint Storage lv. 1 and 2 (10, 75).",
+"Estação de Chips de Aprimoramento nv. 1 (120), Dobro de Tarefas Diárias (75), Supercaixotes (10, 25, 50) e Coletar Tudo nv. 2 (25).": "Upgrade Chip Station lv. 1 (120), Double Daily Quests (75), Super Crates (10, 25, 50) and Collect All lv. 2 (25).",
+"Chance de Crítico nos primeiros níveis (60, 90) e Valor da Sucata.": "Critical Chance in its first levels (60, 90) and Scrap Value.",
+"Fase 3 (corridas de ~1.000 a ~3.500 cristais)": "Phase 3 (runs of ~1,000 to ~3,500 crystals)",
+"Tanque de Fusão (300 + 300) e Classes de Fusão (500).": "Fusion Tank (300 + 300) and Fusion Classes (500).",
+"Espaço de Mascote (250), Multicríticos (400…), Quantidade de Crítico e Bônus de Venda de Chip.": "Companion Slot (250), Multi Crits (400…), Critical Amount and Chip Sell Bonus.",
+"Mais níveis de Créditos, Saguão, Armazenamento de Projetos, Velocidade de Criação e Valor da Sucata.": "More levels of Credits, Lounge, Blueprint Storage, Crafting Speed and Scrap Value.",
+"Fase 4 em diante": "Phase 4 and beyond",
+"Estação de Chips nv. 2 (1.200), Venda de Droides de Kyber (1.000), Holograma de Huyang (1.500), Capacidade de Chip de Aprimoramento e as melhorias do Eco (Chance, Quantidade e Carregamento do Golpe de Eco).": "Upgrade Chip Station lv. 2 (1,200), Kyber Droid Sell (1,000), Huyang Hologram (1,500), Upgrade Chip Capacity and the Echo Strike upgrades (Chance, Amount and Charge).",
+"Por último:": "Last:",
+"os roladores automáticos e o Chip Off-line (5.000 cada), o Amuleto Impecável (500, que ajuda o Droidex mas não acelera a subida), Notificações do Droidex, Monitoramento de Variante e os cosméticos.": "the auto rerollers and Upgrade Chip Offline (5,000 each), the Flawless Charm (500, which helps the Droidex but doesn't speed up climbing), Droidex Notification, Variant Watch and cosmetics.",
+"Impulsos do lobby:": "Lobby boosts:",
+"guarde para a reta final antes do SRB, quando cada renascimento é mais caro.": "save them for the final stretch before the SRB, when each rebirth costs more.",
+"Onde colocar os icônicos e o Scourge Prime": "Where to place iconics and Scourge Prime",
+"Icônicos só rendem trabalhando numa vaga da base.": "Iconics only earn while working in a base slot.",
+"Nas vagas de protocolo (buff do setor), não rendem: aplicam um multiplicador ao setor inteiro.": "In protocol slots (sector buff), they earn nothing: they apply a multiplier to the whole sector.",
+"Scourge Prime": "Scourge Prime",
+"no buff do setor dos Operários.": "in the Worker sector buff.",
+"C-3PO": "C-3PO",
+"no buff do setor dos Astromecânicos.": "in the Astromech sector buff.",
+"Os demais icônicos": "The other iconics",
+"nas vagas do setor dos Astromecânicos, enquanto couberem.": "in the Astromech sector slots, as many as fit.",
+"Nas vagas de missão da nave,": "In the ship mission slots,",
+"não coloque icônicos de Batalha nem de Operários, para a missão não demorar.": "don't put Battle or Worker iconics, so the mission doesn't take longer.",
+"Por quê: os icônicos não recebem o bônus Hive do Scourge Prime. Por isso o Scourge Prime fica num setor sem icônicos, e os icônicos se concentram num setor só. Se o jogo mudar isso, volte cada icônico para o setor da sua função.": "Why: iconics don't get Scourge Prime's Hive bonus. So Scourge Prime goes to a sector without iconics, and the iconics are grouped in a single sector. If the game changes this, move each iconic back to its own role's sector.",
+"Em cada corrida": "Every run",
+"Siga o caminho na aba Renascimentos.": "Follow the path in the Rebirths tab.",
+"Guarde só o que ainda será pedido; o que aparece com VND pode ser vendido.": "Keep only what will still be asked for; anything marked VND can be sold.",
+"Gaste chips só em droids que voltam a ser pedidos": "Spend chips only on droids that get asked for again",
+"em variantes altas. O Plano de chips, na aba Renascimentos, mostra quais são.": "in high variants. The Chip plan, in the Rebirths tab, shows which ones.",
+"Use fusões": "Use fusions",
+"para cobrir pedidos. Uma fusão conta para os pedidos dos ingredientes dela.": "to cover requests. A fusion counts for its ingredients' requests.",
+"Às sextas, entregue Flagelos no Scourgedex.": "On Fridays, turn in Scourges at the Scourgedex.",
+"O prestígio dá 500 cristais e +1 Hive Mind permanente.": "Prestige gives 500 crystals and +1 permanent Hive Mind.",
+"Faça as tarefas diárias": "Do the daily quests",
+"(com o Dobro de Tarefas, elas valem duas vezes).": "(with Double Daily Quests, they count twice).",
+"Antes do SRB,": "Before the SRB,",
+"confira na tabela do Super Renascimento quanto falta para o próximo salto de cristais.": "check the Super Rebirth table to see how far the next crystal jump is.",
+"Ver a tabela do Super Renascimento": "See the Super Rebirth table",
+"* Valor estimado: os valores dos Kyber coloridos vêm da wiki da comunidade e ainda dependem de confirmação no jogo. — sem dados ainda.": "* Estimated value: colored Kyber values come from the community wiki and still need to be confirmed in game. — no data yet.",
+"O droid ainda não tem números publicados na wiki da comunidade.": "The droid doesn't have numbers published on the community wiki yet.",
+"A renda é a da carta, sem bônus: buffs de setor, protocolos, Hive Mind e o bônus Flagelo somam por cima. Toque num droid para ver as variantes.": "Income is the card's, without bonuses: sector buffs, protocols, Hive Mind and the Scourge bonus add on top. Tap a droid to see its variants.",
+"Desde a v1.41.0, os droids de fusão também sobem com chips, na Estação de Chips de Aprimoramento e no Lucky Pit. O custo segue a raridade da fusão: uma fusão Mítica custa o mesmo que um Mítico comum, como na tabela acima.": "Since v1.41.0, fusion droids also level up with chips, at the Upgrade Chip Station and the Lucky Pit. The cost follows the fusion's rarity: a Mythic fusion costs the same as a regular Mythic, as in the table above.",
+"Chips por minuto que um droid gera na Estação de Chips de Aprimoramento. O valor depende só da raridade e da variante; o Kyber rende o mesmo em qualquer cor.": "Chips per minute a droid generates at the Upgrade Chip Station. It depends only on rarity and variant; Kyber gives the same in any color.",
+"A estação CH01 vem com a Estação de Chips de Aprimoramento nv. 1 da Nova Shop (120 cristais) e a CH02 com o nv. 2 (1.200). O BB-8 dobra os chips coletados.": "Station CH01 comes with the Nova Shop's Upgrade Chip Station lv. 1 (120 crystals) and CH02 with lv. 2 (1,200). BB-8 doubles the chips collected.",
+"Cristais para ativar": "Crystals to activate",
+"Ativação:": "Activation:",
+"o Kyber sai inativo (Kyber Base). Para ativar, fale com o Huyang, descendo a escada no prédio mais à esquerda da Cantina, ou compre o Holograma de Huyang na Nova Shop para tê-lo na base.": "Kyber comes out inactive (Base Kyber). To activate it, talk to Huyang, down the stairs in the leftmost building of the Cantina, or buy the Huyang Hologram in the Nova Shop to have him at your base.",
+"Cor:": "Color:",
+"é sorteada na ativação. São até 15 tentativas, e a 15ª garante o Amarelo se ele não vier antes.": "it's rolled at activation. You get up to 15 tries, and the 15th guarantees Yellow if it hasn't come before.",
+"Como conseguir:": "How to get them:",
+"missões de mundo (mais estrelas, mais cristais), missões da Cantina (droid mais raro, mais cristais), a melhoria Venda de Droides de Kyber da Nova Shop (vender um droid Kyber dá cristais) e o evento Mega Caixotes às quintas, com caixas grandes a cada 15 minutos.": "world missions (more stars, more crystals), Cantina missions (rarer droid, more crystals), the Nova Shop's Kyber Droid Sell upgrade (selling a Kyber droid gives crystals) and the Mega Crate event on Thursdays, with big crates every 15 minutes.",
+"Atenção:": "Heads up:",
+"os Cristais Kyber zeram no Super Renascimento. Gaste antes.": "Kyber Crystals reset at Super Rebirth. Spend them first.",
+"Nível no SRB": "Level at SRB",
+"Cristais dos renascimentos até o nível": "Rebirth crystals up to that level",
+"Total da corrida": "Run total",
+"Os bônus de créditos e de XP do SRB são permanentes e se somam a cada SRB. Os Cristais Nova dos renascimentos, a partir do 20, se repetem em toda corrida.": "The SRB's credit and XP bonuses are permanent and stack with every SRB. Rebirth Nova Crystals, from 20 on, repeat every run.",
+"* Valor estimado: a wiki da comunidade vai até o nível 40. Do 41 ao 50, segue o mesmo padrão (cada nível soma 1 cristal a mais que o anterior).": "* Estimated value: the community wiki goes up to level 40. From 41 to 50 it follows the same pattern (each level adds 1 crystal more than the previous one).",
+"Renda": "Income",
+"A renda é uma porcentagem da renda base total e só vale com o icônico trabalhando numa vaga da base. Na vaga de protocolo (buff do setor), o C-3PO e o Scourge Prime aplicam ×1.20 ao setor.": "Income is a share of your total base income and only counts while the iconic works in a base slot. In the protocol slot (sector buff), C-3PO and Scourge Prime apply ×1.20 to the sector.",
+", conferidas em 09/12/2026.": ", checked on 12/09/2026.",
+"Almanaque: Guia para chegar mais rápido ao Super Renascimento, custo e renda de cada droid e as seções Chips das fusões, Estação de Chips, Cristais Kyber e Super Renascimento.": "Almanac: a Guide to reach Super Rebirth faster, each droid's cost and income, and the Fusion chips, Chip Station, Kyber Crystals and Super Rebirth sections.",
+"Abas preferidas: escolha quais abas ficam na barra e em que ordem, em Mais › Personalizar abas. Início é sempre a primeira.": "Favorite tabs: choose which tabs stay in the bar and in what order, in More › Customize tabs. Home is always first.",
+"No Site, a barra de abas fica presa no topo ao rolar a página.": "In Site mode, the tab bar stays pinned to the top as you scroll.",
+"Marque com a estrela as abas que você mais usa e ajuste a ordem com as setas. Início é sempre a primeira. No App, a barra mostra Início e as 3 primeiras; no Site, Início e até 6. As outras ficam em Mais.": "Star the tabs you use most and adjust the order with the arrows. Home is always first. In App mode the bar shows Home and the first 3; in Site mode, Home and up to 6. The rest go in More.",
+"Tirar das preferidas: ": "Remove from favorites: ",
+"Marcar como preferida: ": "Add to favorites: ",
+"Na barra": "In the bar",
+"Em Mais": "In More",
+"Subir": "Move up",
+"Descer": "Move down",
+"Sempre a primeira": "Always first",
+"Outras abas": "Other tabs",
+"Voltar ao padrão": "Reset to default"
 },
 "es": {
 "Versão da ilha no Fortnite para a qual os dados desta página estão atualizados": "Versión de la isla de Fortnite con la que están actualizados los datos de esta página",
@@ -3599,7 +3822,178 @@ const I18N = {
 "Novidades da v": "Novedades de la v",
 "Novidades": "Novedades",
 "Abrir ": "Abrir ",
-"Dispensar": "Descartar"
+"Dispensar": "Descartar",
+"Consulta rápida do jogo: um guia para evoluir mais rápido, o custo e a renda de cada droid e as tabelas de chips, renascimentos e outras regras. Toque num tema para abrir.": "Consulta rápida del juego: una guía para avanzar más rápido, el costo y los ingresos de cada droid y las tablas de chips, renacimientos y otras reglas. Toca un tema para abrirlo.",
+"Versão do site: Pré v0.9 Beta": "Versión del sitio: Pre v0.9 Beta",
+"Pré v0.9 Beta": "Pre v0.9 Beta",
+"Personalizar abas": "Personalizar pestañas",
+"Droids por vaga": "Droids por espacio",
+"Receitas e planos": "Recetas y planes",
+"Droids impecáveis": "Droids impecables",
+"Eventos da ilha": "Eventos de la isla",
+"Guia e tabelas": "Guía y tablas",
+"Melhorias e metas": "Mejoras y metas",
+" e mais": " y más",
+"Números ainda não publicados na wiki da comunidade": "Números aún no publicados en la wiki de la comunidad",
+"% vel. de criação": "% vel. de creación",
+"Guia": "Guía",
+" nív. de picareta": " niv. de pico",
+" de vida máx.": " de vida máx.",
+"% da renda base": "% de los ingresos base",
+"Renda:": "Ingresos:",
+"% da renda base total, só trabalhando numa vaga da base.": "% de los ingresos base totales, solo trabajando en un espacio de la base.",
+"Efeito:": "Efecto:",
+"Na vaga de protocolo (buff do setor), não rende: aplica ": "En el espacio de protocolo (buff del sector), no genera ingresos: aplica ",
+" ao setor inteiro.": " a todo el sector.",
+"Icônicos não têm carta nem variantes: existem só no Padrão.": "Los icónicos no tienen carta ni variantes: solo existen en Estándar.",
+"A wiki da comunidade ainda não publicou os números deste droid. O custo em chips segue a raridade, como na seção Chips por passo.": "La wiki de la comunidad aún no publicó los números de este droid. El costo en chips sigue la rareza, como en la sección Chips por paso.",
+"Buff do setor": "Buff del sector",
+"Renda/s": "Ingresos/s",
+"Protocolos só rendem fora da vaga de protocolo. Na vaga de protocolo (buff do setor), aplicam o multiplicador ao setor inteiro.": "Los protocolos solo generan ingresos fuera del espacio de protocolo. En el espacio de protocolo (buff del sector), aplican el multiplicador a todo el sector.",
+"Compra": "Compra",
+"Tempo de montagem": "Tiempo de montaje",
+"Chips/min": "Chips/min",
+"Perk de companheiro": "Perk de compañero",
+"* Valor estimado: vem da wiki da comunidade e ainda depende de confirmação no jogo. — sem dados ainda.": "* Valor estimado: viene de la wiki de la comunidad y aún depende de confirmación en el juego. — sin datos aún.",
+"Renda da carta, sem bônus: buffs de setor, protocolos, Hive Mind e o bônus Flagelo somam por cima.": "Ingresos de la carta, sin bonos: los buffs de sector, protocolos, Hive Mind y el bono Scourge se suman encima.",
+"Guia: como chegar mais rápido ao Super Renascimento": "Guía: cómo llegar más rápido al Súper Renacimiento",
+"Cada Super Renascimento (SRB) dá Cristais Nova e um multiplicador permanente de créditos e de XP. Esses multiplicadores se somam a cada SRB e deixam a corrida seguinte mais rápida. Durante a corrida, cada renascimento também soma um bônus de créditos e de XP, que zera no SRB.": "Cada Súper Renacimiento (SRB) da Cristales Nova y un multiplicador permanente de créditos y de XP. Esos multiplicadores se suman en cada SRB y hacen más rápida la siguiente partida. Durante la partida, cada renacimiento también suma un bono de créditos y de XP, que vuelve a cero en el SRB.",
+"O multiplicador que aparece no jogo, abaixo dos créditos, junta tudo: os SRBs, a melhoria Créditos da Nova Shop e os renascimentos da corrida atual. O de XP aparece abaixo do personagem.": "El multiplicador que aparece en el juego, debajo de los créditos, lo junta todo: los SRB, la mejora Créditos de la Nova Shop y los renacimientos de la partida actual. El de XP aparece debajo del personaje.",
+"SRB cedo demais rende pouco.": "Un SRB demasiado pronto rinde poco.",
+"No nível 12, o SRB dá 11 cristais e +22% de créditos. No nível 20, dá 79 cristais e +158%.": "En el nivel 12, el SRB da 11 cristales y +22% de créditos. En el nivel 20, da 79 cristales y +158%.",
+"SRB tarde demais faz perder tempo.": "Un SRB demasiado tarde hace perder tiempo.",
+"Cada renascimento custa cerca de 1,5× o anterior, mas o bônus cresce bem mais devagar.": "Cada renacimiento cuesta cerca de 1,5× el anterior, pero el bono crece mucho más despacio.",
+"O ponto ideal sobe com o tempo.": "El punto ideal sube con el tiempo.",
+"Quanto mais SRBs e níveis de Créditos você tem, mais alto vale a pena subir antes do próximo SRB.": "Cuantos más SRB y niveles de Créditos tengas, más alto vale la pena subir antes del próximo SRB.",
+"Quando dar o Super Renascimento: a regra do ritmo": "Cuándo hacer el Súper Renacimiento: la regla del ritmo",
+"Pense em cristais por hora:": "Piensa en cristales por hora:",
+"Some o que a corrida já garantiu: os cristais do SRB no nível em que você está mais os Cristais Nova que os renascimentos a partir do 20 já deram. Esses cristais se repetem em toda corrida.": "Suma lo que la partida ya aseguró: los cristales del SRB en tu nivel actual más los Cristales Nova que ya dieron los renacimientos desde el 20. Esos cristales se repiten en cada partida.",
+"Divida pelas horas desde o último SRB. Essa é a sua média.": "Divide entre las horas desde el último SRB. Ese es tu promedio.",
+"Veja quanto o próximo renascimento rende: os cristais a mais no SRB mais os cristais do próprio renascimento. Divida pelo tempo que você estima levar até ele.": "Mira cuánto rinde el próximo renacimiento: los cristales extra del SRB más los cristales del propio renacimiento. Divide entre el tiempo que estimas que te llevará.",
+"Continue enquanto o próximo renascimento render mais por hora que a sua média. Faça o SRB quando render menos.": "Sigue mientras el próximo renacimiento rinda más por hora que tu promedio. Haz el SRB cuando rinda menos.",
+"Exemplo: no nível 30, a corrida já garantiu 749 cristais (254 do SRB + 495 dos renascimentos) em 10 horas, uma média de 75 por hora. O renascimento 31 rende +23 no SRB e +140 dele mesmo, 163 no total. Se ele levar menos de cerca de 2 horas (163 ÷ 75), vale subir. Se levar mais, faça o SRB.": "Ejemplo: en el nivel 30, la partida ya aseguró 749 cristales (254 del SRB + 495 de los renacimientos) en 10 horas, un promedio de 75 por hora. El renacimiento 31 rinde +23 en el SRB y +140 propios, 163 en total. Si te lleva menos de unas 2 horas (163 ÷ 75), vale subir. Si te lleva más, haz el SRB.",
+"Eventos de créditos:": "Eventos de créditos:",
+"quando um evento aumenta o multiplicador de créditos, a corrida pode levar metade do tempo. É a melhor hora para subir alguns níveis além da sua meta.": "cuando un evento aumenta el multiplicador de créditos, la partida puede durar la mitad. Es el mejor momento para subir algunos niveles más allá de tu meta.",
+"Metas por fase": "Metas por fase",
+"As fases seguem o número de SRBs já feitos e o nível da melhoria Créditos na Nova Shop. Os limites são uma referência, não uma regra.": "Las fases siguen el número de SRB ya hechos y el nivel de la mejora Créditos en la Nova Shop. Los límites son una referencia, no una regla.",
+"Fase": "Fase",
+"SRBs feitos": "SRB hechos",
+"Meta da corrida": "Meta de la partida",
+"Por quê": "Por qué",
+"1. Primeiro SRB": "1. Primer SRB",
+"Renascimento 20 (até 22 se ainda estiver rápido)": "Renacimiento 20 (hasta 22 si todavía va rápido)",
+"Até o 20 os custos são baixos. O SRB salta de 11 para 79 cristais, e o renascimento 20 já dá os primeiros Cristais Nova.": "Hasta el 20 los costos son bajos. El SRB salta de 11 a 79 cristales, y el renacimiento 20 ya da los primeros Cristales Nova.",
+"2. Arrancada": "2. Arranque",
+"1 a 3": "1 a 3",
+"25 a 30": "25 a 30",
+"No 30 a corrida garante 749 cristais e +508% de créditos, quase 10× o que garante no 20.": "En el 30 la partida asegura 749 cristales y +508% de créditos, casi 10× lo que asegura en el 20.",
+"3. Meio do jogo": "3. Mitad del juego",
+"4 a 7": "4 a 7",
+"30 a 35": "30 a 35",
+"A partir do 35, cada renascimento dá 300 cristais por conta própria.": "Desde el 35, cada renacimiento da 300 cristales por sí solo.",
+"4. Avançado": "4. Avanzado",
+"8 a 11": "8 a 11",
+"35 a 40": "35 a 40",
+"O 40 garante 3.504 cristais e +1058% de créditos.": "El 40 asegura 3.504 cristales y +1058% de créditos.",
+"5. Topo": "5. Cima",
+"12 ou mais": "12 o más",
+"40 a 45, e depois até 50": "40 a 45, y después hasta 50",
+"Do 41 ao 50, cada renascimento dá de 350 a 500 cristais.": "Del 41 al 50, cada renacimiento da de 350 a 500 cristales.",
+"Referência real: com 14 SRBs, Créditos no nível 50, Chance de Crítico 20, Quantidade de Crítico 14, Multicríticos 3 e Valor da Sucata 25, uma corrida até o renascimento 42 leva no máximo 2 dias. Com evento de créditos, cerca de 1 dia.": "Referencia real: con 14 SRB, Créditos en nivel 50, Chance de Crítico 20, Quantidade de Crítico 14, Multicríticos 3 y Valor da Sucata 25, una partida hasta el renacimiento 42 lleva como máximo 2 días. Con evento de créditos, cerca de 1 día.",
+"Onde gastar os Cristais Nova": "Dónde gastar los Cristales Nova",
+"Ordem pensada para subir mais rápido. Cosméticos, impecáveis e conforto ficam por último.": "Un orden pensado para subir más rápido. Cosméticos, impecables y comodidad van al final.",
+"Fase 1 (primeiros ~80 cristais)": "Fase 1 (primeros ~80 cristales)",
+"Cristais Diários (30):": "Cristais Diários (30):",
+"se paga sozinho em poucos dias.": "se paga solo en pocos días.",
+"Espaço de Saguão nv. 1 (1), Projeto (Sucata) nv. 1 (1) e Coletar Tudo nv. 1 (3):": "Espaço de Saguão nv. 1 (1), Projeto (Sucata) nv. 1 (1) y Coletar Tudo nv. 1 (3):",
+"quase de graça.": "casi gratis.",
+"Créditos nv. 1 a 3 (2 + 6 + 10):": "Créditos nv. 1 a 3 (2 + 6 + 10):",
+"+0,6x nos créditos por 18 cristais, enorme no começo.": "+0,6x en créditos por 18 cristales, enorme al principio.",
+"Chip de Aprimoramento (Sucata) nv. 1 e 2 (2 + 5), Domínio da Picareta nv. 1 (5) e Velocidade de Movimento nv. 1 a 3 (1 + 2 + 4).": "Chip de Aprimoramento (Sucata) nv. 1 y 2 (2 + 5), Domínio da Picareta nv. 1 (5) y Velocidade de Movimento nv. 1 a 3 (1 + 2 + 4).",
+"Alerta de Droide pra Renascimento (10) e Vendedor de Projetos (10):": "Alerta de Droide pra Renascimento (10) y Vendedor de Projetos (10):",
+"poupam tempo em toda corrida.": "ahorran tiempo en cada partida.",
+"Fase 2 (corridas de ~250 a ~750 cristais)": "Fase 2 (partidas de ~250 a ~750 cristales)",
+"Icônicos:": "Icónicos:",
+"voltam depois do SRB (recompra de 1M de créditos com o Loadlifter) e rendem uma porcentagem da renda base total, se estiverem trabalhando numa vaga da base. R2-D2 e C-3PO (200 cada) rendem +25% cada; BB-8 (100) dobra os chips; os demais (100 cada) rendem +15% cada.": "vuelven después del SRB (recompra de 1M de créditos con el Loadlifter) y generan un porcentaje de los ingresos base totales si están trabajando en un espacio de la base. R2-D2 y C-3PO (200 cada uno) rinden +25% cada uno; BB-8 (100) duplica los chips; los demás (100 cada uno) rinden +15% cada uno.",
+"Créditos:": "Créditos:",
+"continue subindo sempre que puder. É a melhoria que mais encurta as corridas.": "sigue subiéndola siempre que puedas. Es la mejora que más acorta las partidas.",
+"Bônus de Venda de Crédito (25, 40, 55):": "Bônus de Venda de Crédito (25, 40, 55):",
+"barato. Vender o que o caminho não pede mais vira créditos para subir.": "barato. Vender lo que el camino ya no pide se convierte en créditos para subir.",
+"Velocidade de Criação nv. 1 a 3 (18, 33, 48) e Armazenamento de Projetos nv. 1 e 2 (10, 75).": "Velocidade de Criação nv. 1 a 3 (18, 33, 48) y Armazenamento de Projetos nv. 1 y 2 (10, 75).",
+"Estação de Chips de Aprimoramento nv. 1 (120), Dobro de Tarefas Diárias (75), Supercaixotes (10, 25, 50) e Coletar Tudo nv. 2 (25).": "Estação de Chips de Aprimoramento nv. 1 (120), Dobro de Tarefas Diárias (75), Supercaixotes (10, 25, 50) y Coletar Tudo nv. 2 (25).",
+"Chance de Crítico nos primeiros níveis (60, 90) e Valor da Sucata.": "Chance de Crítico en los primeros niveles (60, 90) y Valor da Sucata.",
+"Fase 3 (corridas de ~1.000 a ~3.500 cristais)": "Fase 3 (partidas de ~1.000 a ~3.500 cristales)",
+"Tanque de Fusão (300 + 300) e Classes de Fusão (500).": "Tanque de Fusão (300 + 300) y Classes de Fusão (500).",
+"Espaço de Mascote (250), Multicríticos (400…), Quantidade de Crítico e Bônus de Venda de Chip.": "Espaço de Mascote (250), Multicríticos (400…), Quantidade de Crítico y Bônus de Venda de Chip.",
+"Mais níveis de Créditos, Saguão, Armazenamento de Projetos, Velocidade de Criação e Valor da Sucata.": "Más niveles de Créditos, Saguão, Armazenamento de Projetos, Velocidade de Criação y Valor da Sucata.",
+"Fase 4 em diante": "Fase 4 en adelante",
+"Estação de Chips nv. 2 (1.200), Venda de Droides de Kyber (1.000), Holograma de Huyang (1.500), Capacidade de Chip de Aprimoramento e as melhorias do Eco (Chance, Quantidade e Carregamento do Golpe de Eco).": "Estação de Chips nv. 2 (1.200), Venda de Droides de Kyber (1.000), Holograma de Huyang (1.500), Capacidade de Chip de Aprimoramento y las mejoras del Eco (Chance, Quantidade y Carregamento do Golpe de Eco).",
+"Por último:": "Al final:",
+"os roladores automáticos e o Chip Off-line (5.000 cada), o Amuleto Impecável (500, que ajuda o Droidex mas não acelera a subida), Notificações do Droidex, Monitoramento de Variante e os cosméticos.": "los roladores automáticos y el Chip Off-line (5.000 cada uno), el Amuleto Impecável (500, que ayuda al Droidex pero no acelera la subida), Notificações do Droidex, Monitoramento de Variante y los cosméticos.",
+"Impulsos do lobby:": "Impulsos del lobby:",
+"guarde para a reta final antes do SRB, quando cada renascimento é mais caro.": "guárdalos para el tramo final antes del SRB, cuando cada renacimiento es más caro.",
+"Onde colocar os icônicos e o Scourge Prime": "Dónde poner los icónicos y el Scourge Prime",
+"Icônicos só rendem trabalhando numa vaga da base.": "Los icónicos solo generan ingresos trabajando en un espacio de la base.",
+"Nas vagas de protocolo (buff do setor), não rendem: aplicam um multiplicador ao setor inteiro.": "En los espacios de protocolo (buff del sector), no generan ingresos: aplican un multiplicador a todo el sector.",
+"Scourge Prime": "Scourge Prime",
+"no buff do setor dos Operários.": "en el buff del sector de Obreros.",
+"C-3PO": "C-3PO",
+"no buff do setor dos Astromecânicos.": "en el buff del sector de Astromecánicos.",
+"Os demais icônicos": "Los demás icónicos",
+"nas vagas do setor dos Astromecânicos, enquanto couberem.": "en los espacios del sector de Astromecánicos, mientras quepan.",
+"Nas vagas de missão da nave,": "En los espacios de misión de la nave,",
+"não coloque icônicos de Batalha nem de Operários, para a missão não demorar.": "no pongas icónicos de Batalla ni de Obreros, para que la misión no tarde.",
+"Por quê: os icônicos não recebem o bônus Hive do Scourge Prime. Por isso o Scourge Prime fica num setor sem icônicos, e os icônicos se concentram num setor só. Se o jogo mudar isso, volte cada icônico para o setor da sua função.": "Por qué: los icónicos no reciben el bono Hive del Scourge Prime. Por eso el Scourge Prime va a un sector sin icónicos, y los icónicos se concentran en un solo sector. Si el juego cambia eso, vuelve cada icónico al sector de su función.",
+"Em cada corrida": "En cada partida",
+"Siga o caminho na aba Renascimentos.": "Sigue el camino en la pestaña Renacimientos.",
+"Guarde só o que ainda será pedido; o que aparece com VND pode ser vendido.": "Guarda solo lo que aún se pedirá; lo que aparece con VND se puede vender.",
+"Gaste chips só em droids que voltam a ser pedidos": "Gasta chips solo en droids que vuelven a pedirse",
+"em variantes altas. O Plano de chips, na aba Renascimentos, mostra quais são.": "en variantes altas. El Plan de chips, en la pestaña Renacimientos, muestra cuáles son.",
+"Use fusões": "Usa fusiones",
+"para cobrir pedidos. Uma fusão conta para os pedidos dos ingredientes dela.": "para cubrir pedidos. Una fusión cuenta para los pedidos de sus ingredientes.",
+"Às sextas, entregue Flagelos no Scourgedex.": "Los viernes, entrega Scourges en el Scourgedex.",
+"O prestígio dá 500 cristais e +1 Hive Mind permanente.": "El prestigio da 500 cristales y +1 Hive Mind permanente.",
+"Faça as tarefas diárias": "Haz las tareas diarias",
+"(com o Dobro de Tarefas, elas valem duas vezes).": "(con el Dobro de Tarefas, valen el doble).",
+"Antes do SRB,": "Antes del SRB,",
+"confira na tabela do Super Renascimento quanto falta para o próximo salto de cristais.": "mira en la tabla del Súper Renacimiento cuánto falta para el próximo salto de cristales.",
+"Ver a tabela do Super Renascimento": "Ver la tabla del Súper Renacimiento",
+"* Valor estimado: os valores dos Kyber coloridos vêm da wiki da comunidade e ainda dependem de confirmação no jogo. — sem dados ainda.": "* Valor estimado: los valores de los Kyber de color vienen de la wiki de la comunidad y aún dependen de confirmación en el juego. — sin datos aún.",
+"O droid ainda não tem números publicados na wiki da comunidade.": "El droid aún no tiene números publicados en la wiki de la comunidad.",
+"A renda é a da carta, sem bônus: buffs de setor, protocolos, Hive Mind e o bônus Flagelo somam por cima. Toque num droid para ver as variantes.": "Los ingresos son los de la carta, sin bonos: los buffs de sector, protocolos, Hive Mind y el bono Scourge se suman encima. Toca un droid para ver sus variantes.",
+"Desde a v1.41.0, os droids de fusão também sobem com chips, na Estação de Chips de Aprimoramento e no Lucky Pit. O custo segue a raridade da fusão: uma fusão Mítica custa o mesmo que um Mítico comum, como na tabela acima.": "Desde la v1.41.0, los droids de fusión también suben con chips, en la Estación de Chips de Mejora y en el Lucky Pit. El costo sigue la rareza de la fusión: una fusión Mítica cuesta lo mismo que un Mítico común, como en la tabla de arriba.",
+"Chips por minuto que um droid gera na Estação de Chips de Aprimoramento. O valor depende só da raridade e da variante; o Kyber rende o mesmo em qualquer cor.": "Chips por minuto que genera un droid en la Estación de Chips de Mejora. El valor depende solo de la rareza y la variante; el Kyber rinde lo mismo en cualquier color.",
+"A estação CH01 vem com a Estação de Chips de Aprimoramento nv. 1 da Nova Shop (120 cristais) e a CH02 com o nv. 2 (1.200). O BB-8 dobra os chips coletados.": "La estación CH01 viene con la Estação de Chips de Aprimoramento nv. 1 de la Nova Shop (120 cristales) y la CH02 con el nv. 2 (1.200). El BB-8 duplica los chips recogidos.",
+"Cristais para ativar": "Cristales para activar",
+"Ativação:": "Activación:",
+"o Kyber sai inativo (Kyber Base). Para ativar, fale com o Huyang, descendo a escada no prédio mais à esquerda da Cantina, ou compre o Holograma de Huyang na Nova Shop para tê-lo na base.": "el Kyber sale inactivo (Kyber Base). Para activarlo, habla con Huyang, bajando la escalera en el edificio más a la izquierda de la Cantina, o compra el Holograma de Huyang en la Nova Shop para tenerlo en la base.",
+"Cor:": "Color:",
+"é sorteada na ativação. São até 15 tentativas, e a 15ª garante o Amarelo se ele não vier antes.": "se sortea en la activación. Hay hasta 15 intentos, y el 15.º garantiza el Amarillo si no salió antes.",
+"Como conseguir:": "Cómo conseguirlos:",
+"missões de mundo (mais estrelas, mais cristais), missões da Cantina (droid mais raro, mais cristais), a melhoria Venda de Droides de Kyber da Nova Shop (vender um droid Kyber dá cristais) e o evento Mega Caixotes às quintas, com caixas grandes a cada 15 minutos.": "misiones de mundo (más estrellas, más cristales), misiones de la Cantina (droid más raro, más cristales), la mejora Venda de Droides de Kyber de la Nova Shop (vender un droid Kyber da cristales) y el evento Mega Cajas los jueves, con cajas grandes cada 15 minutos.",
+"Atenção:": "Atención:",
+"os Cristais Kyber zeram no Super Renascimento. Gaste antes.": "los Cristales Kyber vuelven a cero en el Súper Renacimiento. Gástalos antes.",
+"Nível no SRB": "Nivel en el SRB",
+"Cristais dos renascimentos até o nível": "Cristales de los renacimientos hasta el nivel",
+"Total da corrida": "Total de la partida",
+"Os bônus de créditos e de XP do SRB são permanentes e se somam a cada SRB. Os Cristais Nova dos renascimentos, a partir do 20, se repetem em toda corrida.": "Los bonos de créditos y de XP del SRB son permanentes y se suman en cada SRB. Los Cristales Nova de los renacimientos, desde el 20, se repiten en cada partida.",
+"* Valor estimado: a wiki da comunidade vai até o nível 40. Do 41 ao 50, segue o mesmo padrão (cada nível soma 1 cristal a mais que o anterior).": "* Valor estimado: la wiki de la comunidad llega hasta el nivel 40. Del 41 al 50 sigue el mismo patrón (cada nivel suma 1 cristal más que el anterior).",
+"Renda": "Ingresos",
+"A renda é uma porcentagem da renda base total e só vale com o icônico trabalhando numa vaga da base. Na vaga de protocolo (buff do setor), o C-3PO e o Scourge Prime aplicam ×1.20 ao setor.": "Los ingresos son un porcentaje de los ingresos base totales y solo cuentan con el icónico trabajando en un espacio de la base. En el espacio de protocolo (buff del sector), el C-3PO y el Scourge Prime aplican ×1.20 al sector.",
+", conferidas em 09/12/2026.": ", revisadas el 09/12/2026.",
+"Almanaque: Guia para chegar mais rápido ao Super Renascimento, custo e renda de cada droid e as seções Chips das fusões, Estação de Chips, Cristais Kyber e Super Renascimento.": "Almanaque: Guía para llegar más rápido al Súper Renacimiento, costo e ingresos de cada droid y las secciones Chips de las fusiones, Estación de Chips, Cristales Kyber y Súper Renacimiento.",
+"Abas preferidas: escolha quais abas ficam na barra e em que ordem, em Mais › Personalizar abas. Início é sempre a primeira.": "Pestañas favoritas: elige qué pestañas quedan en la barra y en qué orden, en Más › Personalizar pestañas. Inicio es siempre la primera.",
+"No Site, a barra de abas fica presa no topo ao rolar a página.": "En el modo Sitio, la barra de pestañas queda fija arriba al desplazar la página.",
+"Marque com a estrela as abas que você mais usa e ajuste a ordem com as setas. Início é sempre a primeira. No App, a barra mostra Início e as 3 primeiras; no Site, Início e até 6. As outras ficam em Mais.": "Marca con la estrella las pestañas que más usas y ajusta el orden con las flechas. Inicio es siempre la primera. En el modo App, la barra muestra Inicio y las 3 primeras; en el modo Sitio, Inicio y hasta 6. Las demás quedan en Más.",
+"Tirar das preferidas: ": "Quitar de favoritas: ",
+"Marcar como preferida: ": "Marcar como favorita: ",
+"Na barra": "En la barra",
+"Em Mais": "En Más",
+"Subir": "Subir",
+"Descer": "Bajar",
+"Sempre a primeira": "Siempre la primera",
+"Outras abas": "Otras pestañas",
+"Voltar ao padrão": "Volver a lo predeterminado"
 }
 };
 const LANGS = { pt: "pt-BR", en: "en-US", es: "es" };
@@ -4267,13 +4661,14 @@ const obj = v => (v && typeof v === "object" && !Array.isArray(v)) ? Object.assi
 /* ---------- Preferências ---------- */
 const PREF_KEY = "renascimentos-prefs-v1";
 // Barra: Início, Droidex, Renascimentos e Controle Flagelo; as outras abas ficam em "Mais".
-const MAIN_TABS = ["home", "inv", "ren", "fla"], MORE_TABS = ["stk", "fus", "imp", "evt", "alm", "shop", "base", "calc"];
-const TABS = MAIN_TABS.concat(MORE_TABS);
+// Todas as abas, na ordem padrão. A barra e o menu Mais seguem as abas preferidas (ver applyTabs).
+const TABS = ["home", "inv", "ren", "fla", "stk", "fus", "imp", "evt", "alm", "shop", "base", "calc"];
+let MAIN_TABS = ["home", "inv", "ren", "fla"], MORE_TABS = TABS.filter(t => !MAIN_TABS.includes(t));
 const TAB_HASH = { home: "inicio", inv: "droidex", ren: "renascimentos", fla: "flagelo", stk: "inventario", fus: "fusoes", imp: "impecaveis", evt: "eventos", alm: "almanaque", shop: "nova-shop", base: "minha-base", calc: "calculadora" };
 const TAB_NAME = { home: T("Início"), inv: "Droidex", ren: T("Renascimentos"), fla: T("Controle Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora da base") };
 const TAB_SHORT = { home: T("Início"), inv: "Droidex", ren: T("Renascer"), fla: T("Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora") };
 const SOON = new Set(["base", "calc"]);
-const prefs = { cycle: 2, hideDone: false, tab: "", renFold: "all", flaView: "grid", planOpen: true, sellOpen: true, fusRenOpen: false, mineOpen: false, cpOpen: true, invClosed: [], flaClosed: [], flaCompact: false, newsSeen: {}, newsCard: "", touched: false };
+const prefs = { cycle: 2, hideDone: false, tab: "", renFold: "all", flaView: "grid", planOpen: true, sellOpen: true, fusRenOpen: false, mineOpen: false, cpOpen: true, invClosed: [], flaClosed: [], flaCompact: false, newsSeen: {}, newsCard: "", favTabs: null, touched: false };
 const INV_KEYS = ["r0", "r1", "r2", "r3", "r4", "ic"], FLA_KEYS = ["p1", "p2", "p3", "p4", "p5"];
 function readPrefs(p, into) {
   if (typeof p.sellOpen === "boolean") into.sellOpen = p.sellOpen;
@@ -4288,8 +4683,10 @@ function readPrefs(p, into) {
   if (typeof p.fzOpen === "boolean") into.fzOpen = p.fzOpen;
   if (p.newsSeen && typeof p.newsSeen === "object") into.newsSeen = Object.assign({}, p.newsSeen);
   if (typeof p.newsCard === "string") into.newsCard = p.newsCard;
+  if (Array.isArray(p.favTabs)) into.favTabs = [...new Set(p.favTabs.filter(t => typeof t === "string"))];
+  else if (p.favTabs === null) into.favTabs = null;
 }
-const prefsBody = () => ({ cycle: prefs.cycle, hideDone: prefs.hideDone, tab: prefs.tab, planOpen: prefs.planOpen, sellOpen: prefs.sellOpen, fusRenOpen: prefs.fusRenOpen, mineOpen: prefs.mineOpen, cpOpen: prefs.cpOpen, renFold: prefs.renFold, flaView: prefs.flaView, fzOpen: prefs.fzOpen, invClosed: prefs.invClosed, flaClosed: prefs.flaClosed, flaCompact: prefs.flaCompact, newsSeen: prefs.newsSeen, newsCard: prefs.newsCard });
+const prefsBody = () => ({ cycle: prefs.cycle, hideDone: prefs.hideDone, tab: prefs.tab, planOpen: prefs.planOpen, sellOpen: prefs.sellOpen, fusRenOpen: prefs.fusRenOpen, mineOpen: prefs.mineOpen, cpOpen: prefs.cpOpen, renFold: prefs.renFold, flaView: prefs.flaView, fzOpen: prefs.fzOpen, invClosed: prefs.invClosed, flaClosed: prefs.flaClosed, flaCompact: prefs.flaCompact, newsSeen: prefs.newsSeen, newsCard: prefs.newsCard, favTabs: prefs.favTabs });
 (() => { const p = readLS(PREF_KEY); if (!p) return; if (CYCLES[p.cycle]) prefs.cycle = p.cycle; prefs.hideDone = !!p.hideDone; if (TABS.includes(p.tab)) prefs.tab = p.tab; if (typeof p.planOpen === "boolean") prefs.planOpen = p.planOpen; readPrefs(p, prefs); })();
 let LAST_TAB = prefs.tab;   // aba usada por último na sessão anterior: ganha uma marca na barra
 function savePrefs() {
@@ -4336,6 +4733,7 @@ function showTab(t) {
   if (t === "evt") updateEvt();
   if (t === "shop") updateNs();
   seeNews(t);
+  keepTabVisible();
 }
 function goTab(t) { showTab(t); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", () => { const t = hashTab(); if (t && t !== curTab) goTab(t); });
@@ -4366,6 +4764,11 @@ function openMore() {
       b.addEventListener("click", () => { $("sheet").close(); goTab(k); });
       body.append(b);
     }
+    const pz = el("button", "pick-opt more-opt more-pz"); pz.type = "button";
+    pz.append(el("span", "grow", T("Personalizar abas")));
+    if (!prefs.favTabs) pz.append(newTag());
+    pz.addEventListener("click", openTabPrefs);
+    body.append(pz);
   });
 }
 function updateTabCounts() {
@@ -4373,7 +4776,8 @@ function updateTabCounts() {
   $("tc-inv").textContent = dexTotals().game + "/" + DEX_GAME;
   $("tc-ren").textContent = T("Caminho ") + cur.cycle + " · " + counts[cur.cycle] + "/" + MAXN;
   $("tc-fla").textContent = SCOURGE_LIST.filter(d => sx(d.name) === 2).length + T("/101 Flagelos");
-  $("tc-more").textContent = T("Inventário, Eventos e mais");
+  for (const [k, v] of [["stk", T("Droids por vaga")], ["fus", T("Receitas e planos")], ["imp", T("Droids impecáveis")], ["evt", T("Eventos da ilha")], ["alm", T("Guia e tabelas")], ["shop", T("Melhorias e metas")], ["base", T("Em breve")], ["calc", T("Em breve")]]) $("tc-" + k).textContent = v;
+  $("tc-more").textContent = MORE_TABS.slice(0, 2).map(t => TAB_SHORT[t]).join(", ") + T(" e mais");
   updateHome();
 }
 
@@ -6703,6 +7107,10 @@ $("hc-sexta-go").addEventListener("click", () => goTab("fla"));
 $("hc-imp-go").addEventListener("click", () => goTab("imp"));
 $("hc-stk-go").addEventListener("click", () => goTab("stk"));
 
+// Custo e renda de cada droid (wiki da comunidade, conferida em 09/12/2026). Variantes: Padrão … Estelar, Kyber Base, Verde, Azul, Roxo, Amarelo, Flagelo.
+const ALM_STATS = {"2BB":{"k":"p","r":[["30.00K","17","00:00:59","2",4],["120.00K","34","00:03:59","3",8],["240.00K","68","00:05:59","4",12],["360.00K","136","00:07:58","5",16],["480.00K","204","00:09:58","6",20],["600.00K","408","00:13:57","7",24],["720.00K","544","00:17:57","8",28],["1.08M","598","00:35:54","9",32],["1.08M","1.79K","00:35:54","9",32],["1.08M","1.94K","00:35:54","9",32],["1.08M","2.15K","00:35:54","9",32],null,["960.00K","489","00:13:57","8",28]]},"A-LT":{"k":"p","r":[["74.00K","36","00:01:33","2",4],["296.00K","72","00:06:12","3",8],["592.00K","144","00:10:52","4",12],["888.00K","288","00:12:25","5",16],["1.18M","432","00:15:31","6",20],["1.48M","864","00:21:44","7",24],["1.78M","1.15K","00:27:57","8",28],["2.66M","1.26K","00:55:54","9",32],["2.66M","3.80K","00:55:54","9",32],["2.66M","4.11K","00:55:54","9",32],["2.66M","4.56K","00:55:54","9",32],null,["2.37M","1.04K","00:21:44","8",28]]},"AMP Walker":{"k":"c","r":[["5.40M","570","00:17:10","60",6],["21.60M","1.14K","01:08:41","80",12],["43.20M","2.28K","02:00:12","100",15],["64.80M","4.56K","02:17:22","120",18],["675.00M","19.38K","02:51:43","140",21],["1.62B","29.64K","04:17:35","160",24],["4.05B","45.60K","05:09:06","180",27],["24.30B","50.16K","10:18:12","200",30],["24.30B","150.48K","10:18:12","200",30],["24.30B","163.02K","10:18:12","200",30],["24.30B","180.58K","10:18:12","200",30],null,["5.27B","41.04K","04:17:35","180",27]]},"ARG":{"k":"c","r":[["88.00K","42","00:01:43","40",4],["352.00K","84","00:06:54","60",8],["704.00K","168","00:12:05","80",12],["1.06M","336","00:13:49","100",16],["1.41M","504","00:17:17","120",20],["1.76M","1.00K","00:25:55","140",24],["2.11M","1.34K","00:31:06","160",28],["3.17M","1.48K","01:02:13","180",32],["3.17M","4.44K","01:02:13","180",32],["3.17M","4.80K","01:02:13","180",32],["3.17M","5.32K","01:02:13","180",32],null,["2.82M","1.21K","00:25:55","160",28]]},"ARM-Core":{"k":"h","r":[["13.25M","1.04K","00:20:40","80",6],["53.00M","2.07K","01:22:43","120",12],["106.00M","4.14K","02:04:05","160",15],["159.00M","8.28K","02:45:27","200",18],["1.66B","35.19K","03:26:49","240",21],["3.98B","53.82K","04:49:43","280",24],["9.94B","82.80K","09:13:55","320",27],["59.63B","91.08K","18:27:51","360",30],["59.63B","273.24K","18:27:51","360",30],["59.63B","296.01K","18:27:51","360",30],["59.63B","327.89K","18:27:51","360",30],null,["12.92B","74.52K","04:49:43","320",27]]},"AXI-POD":{"k":"p","r":[["360.00M","12.00K","02:55:40","6",10],["1.44B","24.00K","11:42:40","7",20],["2.88B","48.00K","17:34:00","8",30],["8.64B","96.00K","17:12:00","9",40],["288.00B","192.00K","21:30:00","10",50],["1.69T","528.00K","30:06:00","11",60],["10.08T","1.50M","38:41:00","12",70],["60.48T","1.65M","105:24:00","13",80],["60.48T","4.95M","105:24:00","13",80],["60.48T","5.36M","105:24:00","13",80],["60.48T","5.94M","105:24:00","13",80],null,["13.11T","1.41M","30:06:00","12",70]]},"B-U4D":{"k":"c","r":[["130.00K","58","00:02:11","40",4],["520.00K","116","00:08:47","60",8],["1.04M","232","00:13:10","80",12],["1.56M","464","00:17:43","100",16],["2.08M","696","00:21:57","120",20],["2.60M","1.39K","00:30:45","140",24],["3.12M","1.86K","00:39:32","160",28],["4.68M","2.04K","01:19:04","180",32],["4.68M","6.12K","01:19:04","180",32],["4.68M","6.63K","01:19:04","180",32],["4.68M","7.34K","01:19:04","180",32],null,["4.16M","1.67K","00:30:45","160",28]]},"B1 Battle":{"k":"h","r":[["4.00K","5","00:00:38","20",2],["16.00K","10","00:02:35","60",4],["32.00K","20","00:03:52","100",6],["48.00K","40","00:05:10","140",8],["64.00K","60","00:06:27","180",10],["80.00K","120","00:09:41","220",12],["96.00K","160","00:11:37","260",14],["144.00K","176","00:23:15","300",16],["144.00K","528","00:23:15","300",16],["144.00K","572","00:23:15","300",16],["144.00K","634","00:23:15","300",16],["144.00K","739","00:23:15","340",16],["128.00K","144","00:09:41","260",14]]},"B1 Heavy":{"k":"h","r":[["6.00M","600","00:18:03","60",6],["24.00M","1.20K","01:12:12","100",12],["48.00M","2.40K","02:06:21","140",15],["72.00M","4.80K","02:24:24","180",18],["750.00M","20.40K","03:00:30","220",21],["1.80B","31.20K","03:38:06","260",24],["4.50B","48.00K","05:24:54","300",27],["27.00B","52.80K","10:49:48","340",30],["27.00B","158.40K","10:49:48","340",30],["27.00B","171.60K","10:49:48","340",30],["27.00B","190.08K","10:49:48","340",30],null,["5.85B","43.20K","03:38:06","300",27]]},"B1 Security":{"k":"h","r":[["150.00K","66","00:02:25","40",4],["600.00K","132","00:09:43","80",8],["1.20M","264","00:14:34","120",12],["1.80M","528","00:19:26","160",16],["2.40M","792","00:24:48","200",20],["3.00M","1.58K","00:36:27","240",24],["3.60M","2.11K","00:43:44","280",28],["5.40M","2.32K","01:27:29","320",32],["5.40M","6.96K","01:27:29","320",32],["5.40M","7.55K","01:27:29","320",32],["5.40M","8.36K","01:27:29","320",32],null,["4.80M","1.90K","00:36:27","280",28]]},"B2 Heavy":{"k":"h","r":[["3.30M","360","00:14:32","60",6],["13.20M","720","00:58:09","100",12],["26.40M","1.44K","01:27:14","140",15],["39.60M","2.88K","01:56:19","180",18],["412.50M","12.24K","02:25:24","220",21],["990.00M","18.72K","03:38:06","260",24],["2.48B","28.80K","04:21:43","300",27],["14.85B","31.68K","08:43:26","340",30],["14.85B","95.04K","08:43:26","340",30],["14.85B","102.96K","08:43:26","340",30],["14.85B","114.05K","08:43:26","340",30],null,["3.22B","25.92K","03:38:06","300",27]]},"B2 Super":{"k":"h","r":[["3.90M","420","00:12:47","60",6],["15.60M","840","00:51:08","100",12],["31.20M","1.68K","01:16:42","140",15],["46.80M","3.36K","01:42:16","180",18],["487.50M","14.28K","02:07:51","220",21],["1.17B","21.84K","02:58:59","260",24],["2.93B","33.60K","03:50:07","300",27],["17.55B","36.96K","07:40:15","340",30],["17.55B","110.88K","07:40:15","340",30],["17.55B","120.12K","07:40:15","340",30],["17.55B","133.06K","07:40:15","340",30],null,["3.80B","30.24K","02:58:59","300",27]]},"B2-RP":{"k":"h","r":[["31.00M","1.30K","00:38:38","80",8],["124.00M","2.60K","02:34:34","120",16],["248.00M","5.21K","04:30:29","160",24],["372.00M","10.43K","05:09:08","200",32],["12.40B","31.30K","06:26:25","240",40],["74.40B","78.24K","09:00:59","280",48],["449.50B","195.60K","11:35:33","320",56],["2.70T","215.16K","23:11:06","360",64],["2.70T","645.48K","23:11:06","360",64],["2.70T","699.27K","23:11:06","360",64],["2.70T","774.58K","23:11:06","360",64],null,["584.35B","176.04K","09:00:59","320",56]]},"BAL-Core":{"k":"c","r":[["43.00K","23","00:01:10","40",4],["172.00K","46","00:04:41","60",8],["344.00K","92","00:07:02","80",12],["516.00K","184","00:09:22","100",16],["688.00K","276","00:11:43","120",20],["860.00K","552","00:16:25","140",24],["1.03M","736","00:21:06","160",28],["1.55M","809","00:42:13","180",32],["1.55M","2.42K","00:42:13","180",32],["1.55M","2.63K","00:42:13","180",32],["1.55M","2.91K","00:42:13","180",32],null,["1.38M","662","00:16:25","160",28]]},"BB":{"k":"p","r":[["1.20M","150","00:04:53","3",6],["4.80M","300","00:19:33","4",12],["9.60M","600","00:29:19","5",15],["14.40M","1.20K","00:39:06","6",18],["150.00M","5.10K","00:48:52","7",21],["360.00M","7.80K","01:08:25","8",24],["900.00M","12.00K","01:27:58","9",27],["5.40B","13.20K","02:55:57","10",30],["5.40B","39.60K","02:55:57","10",30],["5.40B","42.90K","02:55:57","10",30],["5.40B","47.52K","02:55:57","10",30],null,["1.17B","10.80K","01:08:25","9",27]]},"BB9":{"k":"p","r":[["28.00M","1.30K","00:38:31","4",8],["112.00M","2.60K","02:34:06","5",16],["224.00M","5.20K","03:51:09","6",24],["336.00M","10.40K","05:08:12","7",32],["11.20B","31.20K","06:25:15","8",40],["67.20B","78.00K","08:59:21","9",48],["406.00B","195.00K","11:33:27","10",56],["2.44T","214.50K","23:06:54","11",64],["2.44T","643.50K","23:06:54","11",64],["2.44T","697.13K","23:06:54","11",64],["2.44T","772.20K","23:06:54","11",64],null,["527.80B","175.50K","08:59:21","10",56]]},"BDX Explorer":{"k":"c","r":[["25.00K","15","00:00:56","40",4],["100.00K","30","00:03:45","60",8],["200.00K","60","00:06:34","80",12],["300.00K","120","00:07:30","100",16],["400.00K","180","00:09:23","120",20],["500.00K","360","00:14:04","140",24],["600.00K","480","00:16:53","160",28],["900.00K","528","00:33:47","180",32],["900.00K","1.58K","00:33:47","180",32],["900.00K","1.72K","00:33:47","1800",32],["900.00K","1.90K","00:33:47","1800",32],null,["800.00K","432","00:14:04","160",28]]},"BTL-R":{"k":"h","r":[["325.00K","72","00:02:36","80",4],["1.30M","144","00:10:25","120",8],["2.60M","288","00:15:38","160",12],["3.90M","576","00:20:50","200",16],["5.20M","864","00:26:03","240",20],["6.50M","1.73K","00:36:29","280",24],["7.80M","2.30K","00:46:54","320",28],["11.70M","2.53K","01:33:48","320",32],["11.70M","7.60K","01:33:48","320",32],["11.70M","8.32K","01:33:48","320",32],["11.70M","9.12K","01:33:48","320",32],null,["10.40M","2.07K","00:36:29","280",28]]},"CB":{"k":"p","r":[["2.00K","3","00:00:35","1",2],["8.00K","6","00:02:21","2",4],["16.00K","12","00:03:31","3",6],["24.00K","24","00:04:42","4",8],["32.00K","36","00:05:52","5",10],["40.00K","72","00:08:13","6",12],["48.00K","96","00:10:34","7",14],["72.00K","105","00:21:09","8",16],["72.00K","316","00:21:09","8",16],["72.00K","343","00:21:09","8",16],["72.00K","380","00:21:09","8",16],["72.00K","444","00:21:09","9",16],["64.00K","86","00:08:13","7",14]]},"CYCLENS":{"k":"p","r":[["180.00M","4.40K","01:27:00","5",10],["720.00M","8.80K","05:48:00","6",20],["1.44B","17.60K","08:42:00","7",30],["4.32B","35.20K","11:36:00","8",40],["144.00B","70.40K","14:30:00","9",50],["846.00B","193.60K","20:18:00","10",60],["5.04T","550.00K","26:06:00","11",70],["30.24T","605.00K","52:12:00","12",80],["30.24T","1.82M","52:12:00","12",80],["30.24T","1.97M","52:12:00","12",80],["30.24T","2.18M","52:12:00","12",80],null,["6.55T","492.80K","20:18:00","11",70]]},"Cyclo-Grav":{"k":"h","r":[["30.00M","1.26K","00:37:21","80",8],["120.00M","2.52K","02:29:25","120",16],["240.00M","5.04K","03:44:07","160",24],["360.00M","10.08K","04:58:50","200",32],["12.00B","30.24K","06:13:33","240",40],["72.00B","75.60K","08:42:58","280",48],["435.00B","189.00K","11:12:23","320",56],["2.61T","207.90K","22:24:26","360",64],["2.61T","623.70K","22:24:26","360",64],["2.61T","675.68K","22:24:26","360",64],["2.61T","748.44K","22:24:26","360",64],null,["565.50B","170.10K","08:42:58","320",56]]},"DRFT-R":{"k":"p","r":[["228.00M","5.80K","01:43:20","5",10],["912.00M","11.60K","06:53:20","6",20],["1.82B","23.20K","10:20:00","7",30],["5.47B","46.40K","13:46:40","8",40],["182.40B","92.80K","17:13:20","9",50],["1.07T","255.20K","24:06:40","10",60],["6.38T","725.00K","31:00:00","11",70],["38.30T","797.50K","62:00:00","12",80],["38.30T","2.39M","62:00:00","12",80],["38.30T","2.59M","62:00:00","12",80],["38.30T","2.87M","62:00:00","12",80],null,["8.30T","649.60K","24:06:40","11",70]]},"DRK-1 Probe":{"k":"h","r":[["3.00K","3","00:00:35","20",2],["12.00K","6","00:02:21","60",4],["24.00K","12","00:03:31","100",6],["36.00K","24","00:04:42","140",8],["48.00K","36","00:05:52","180",10],["60.00K","72","00:08:13","220",12],["72.00K","96","00:10:34","260",14],["108.00K","105","00:21:09","300",16],["108.00K","316","00:21:09","300",16],["108.00K","343","00:21:09","300",16],["108.00K","380","00:21:09","300",16],["108.00K","444","00:21:09","340",16],["96.00K","86","00:08:13","260",14]]},"ECG":{"k":"p","r":[["240.00M","6.20K","01:48:00","5",10],["960.00M","12.40K","07:12:00","6",20],["1.92B","24.80K","10:48:00","7",30],["5.76B","49.60K","14:24:00","8",40],["192.00B","99.20K","18:00:00","9",50],["1.13T","272.80K","25:12:00","10",60],["6.72T","775.00K","32:24:00","11",70],["40.32T","852.50K","64:48:00","12",80],["40.32T","2.56M","64:48:00","12",80],["40.32T","2.77M","64:48:00","12",80],["40.32T","3.07M","64:48:00","12",80],null,["8.74T","694.40K","25:12:00","11",70]]},"EG-58":{"k":"c","r":[["160.00K","70","00:02:32","40",4],["640.00K","140","00:10:11","60",8],["1.28M","280","00:15:17","80",12],["1.92M","560","00:20:22","100",16],["2.56M","840","00:25:28","120",20],["3.20M","1.68K","00:35:39","140",24],["3.84M","2.24K","00:45:51","160",28],["5.76M","2.46K","01:31:42","180",32],["5.76M","7.39K","01:31:42","180",32],["5.76M","8.00K","01:31:42","180",32],["5.76M","8.87K","01:31:42","180",32],null,["5.12M","2.02K","00:35:39","160",28]]},"EGL":{"k":"c","r":[["2.70M","300","00:09:16","60",6],["10.80M","600","00:37:06","80",12],["21.60M","1.20K","00:55:39","100",15],["32.40M","2.40K","01:14:12","120",18],["337.50M","10.20K","01:32:45","140",21],["810.00M","15.60K","02:09:51","160",24],["2.03B","24.00K","02:46:57","180",27],["12.15B","26.40K","05:33:54","200",30],["12.15B","79.20K","05:33:54","200",30],["12.15B","85.80K","05:33:54","200",30],["12.15B","95.04K","05:33:54","200",30],null,["2.63B","21.60K","02:09:51","180",27]]},"FUS-3":{"k":"c","r":[["80.00M","2.40K","00:47:18","100",8],["320.00M","4.80K","03:09:12","120",16],["640.00M","9.60K","04:43:48","140",24],["960.00M","19.20K","06:18:24","160",32],["32.00B","57.60K","07:53:00","180",40],["192.00B","144.00K","14:51:20","200",48],["1.16T","360.00K","19:06:00","220",56],["6.96T","396.00K","38:12:00","240",64],["6.96T","1.19M","38:12:00","240",64],["6.96T","1.28M","38:12:00","240",64],["6.96T","1.42M","38:12:00","240",64],null,["1.51T","324.00K","14:51:20","220",56]]},"Gonk":{"k":"c","r":[["3.00K","4","00:00:37","20",2],["12.00K","8","00:02:28","40",4],["24.00K","16","00:03:42","60",6],["36.00K","32","00:04:56","80",8],["48.00K","48","00:06:10","100",10],["60.00K","96","00:08:38","120",12],["72.00K","128","00:11:06","140",14],["108.00K","140","00:22:12","160",16],["108.00K","422","00:22:12","160",16],["108.00K","457","00:22:12","160",16],["108.00K","506","00:22:12","160",16],["108.00K","591","00:22:12","180",16],["96.00K","115","00:08:38","140",14]]},"Groundmech":{"k":"c","r":[["900.00K","120","00:04:00","60",6],["3.60M","240","00:16:02","80",12],["7.20M","480","00:24:03","100",15],["10.80M","960","00:32:04","120",18],["112.50M","4.08K","00:40:06","140",21],["270.00M","6.24K","01:00:09","160",24],["675.00M","9.60K","01:12:10","180",27],["4.05B","10.56K","02:24:21","200",30],["4.05B","31.68K","02:24:21","200",30],["4.05B","34.32K","02:24:21","200",30],["4.05B","38.01K","02:24:21","200",30],null,["877.50M","8.64K","01:00:09","180",27]]},"Gunrunner":{"k":"c","r":[["6.30M","660","00:19:48","60",6],["25.20M","1.32K","01:19:13","80",12],["50.40M","2.64K","01:58:49","100",15],["75.60M","5.28K","02:38:26","120",18],["787.50M","22.44K","03:18:03","140",21],["1.89B","34.32K","04:37:16","160",24],["4.73B","52.80K","05:56:29","180",27],["28.35B","58.08K","11:52:58","200",30],["28.35B","174.24K","11:52:58","200",30],["28.35B","188.76K","11:52:58","200",30],["28.35B","209.09K","11:52:58","200",30],null,["6.14B","47.52K","04:37:16","180",27]]},"HOV-R":{"k":"h","r":[["140.00K","62","00:02:18","40",4],["560.00K","124","00:09:15","80",8],["1.12M","248","00:13:52","120",12],["1.68M","496","00:18:30","160",16],["2.24M","744","00:23:08","200",20],["2.80M","1.49K","00:32:23","240",24],["3.36M","1.98K","00:41:38","280",28],["5.04M","2.18K","01:23:17","320",32],["5.04M","6.55K","01:23:17","320",32],["5.04M","7.09K","01:23:17","320",32],["5.04M","7.86K","01:23:17","320",32],null,["4.48M","1.79K","00:32:23","280",28]]},"Haul-R":{"k":"h","r":[["2.40M","270","00:08:23","60",6],["9.60M","540","00:33:35","100",12],["19.20M","1.08K","00:50:23","140",15],["28.80M","2.16K","01:07:10","180",18],["300.00M","9.18K","01:23:58","220",21],["720.00M","14.04K","02:05:57","260",24],["1.80B","21.60K","02:31:09","300",27],["10.80B","23.76K","05:02:18","340",30],["10.80B","71.28K","05:02:18","340",30],["10.80B","77.22K","05:02:18","340",30],["10.80B","85.54K","05:02:18","340",30],null,["2.34B","19.44K","02:05:57","300",27]]},"ID10":{"k":"h","r":[["4.00K","4","00:00:37","20",2],["16.00K","8","00:02:28","60",4],["32.00K","16","00:03:42","100",6],["48.00K","32","00:04:56","140",8],["64.00K","48","00:06:10","180",10],["80.00K","96","00:08:38","220",12],["96.00K","128","00:11:06","260",14],["144.00K","140","00:22:12","300",16],["144.00K","422","00:22:12","300",16],["144.00K","457","00:22:12","300",16],["144.00K","507","00:22:12","300",16],["144.00K","591","00:22:12","340",16],["128.00K","115","00:08:38","300",14]]},"IG":{"k":"h","r":[["228.00M","5.80K","01:43:20","100",10],["912.00M","11.60K","06:53:20","140",20],["1.82B","23.20K","10:20:00","180",30],["5.47B","46.40K","13:46:40","220",40],["182.40B","92.80K","17:13:20","260",50],["1.07T","255.20K","24:06:40","300",60],["6.38T","725.00K","31:00:00","340",70],["38.30T","797.50K","62:00:00","380",80],["38.30T","2.39M","62:00:00","380",80],["38.30T","2.59M","62:00:00","380",80],["38.30T","2.87M","62:00:00","380",80],null,["8.30T","649.60K","24:06:40","340",70]]},"Ion Probe":{"k":"c","r":[["26.00K","16","00:00:58","40",2],["104.00K","32","00:03:52","60",4],["208.00K","64","00:05:48","80",6],["312.00K","128","00:07:45","100",8],["416.00K","192","00:09:41","120",10],["520.00K","384","00:13:33","140",12],["624.00K","512","00:17:25","160",14],["936.00K","563.2","00:34:51","180",16],["936.00K","1.69K","00:34:51","180",16],["936.00K","1.83K","00:34:51","180",16],["936.00K","2.03K","00:34:51","180",16],["936.00K","2.37K","00:34:51","200",16],["832.00K","460.8","00:13:33","160",14]]},"Imperial Probe":{"k":"h","r":[["5.00K","6","00:00:40","20",2],["20.00K","12","00:02:42","60",4],["40.00K","24","00:04:03","100",6],["60.00K","48","00:05:24","140",8],["80.00K","72","00:06:45","180",10],["100.00K","144","00:09:27","220",12],["120.00K","192","00:12:09","260",14],["180.00K","211","00:24:19","300",16],["180.00K","633","00:24:19","300",16],["180.00K","686","00:24:19","300",16],["180.00K","760","00:24:19","300",16],["180.00K","887","00:24:19","340",16],["160.00K","172","00:09:27","260",14]]},"J09-4MN":{"k":"c","r":[["28.00M","1.30K","00:38:31","80",8],["112.00M","2.60K","02:34:06","100",16],["224.00M","5.20K","03:51:09","120",24],["336.00M","10.40K","05:08:12","140",32],["11.20B","31.20K","06:25:15","160",40],["67.20B","78.00K","08:59:21","180",48],["406.00B","195.00K","11:33:27","200",56],["2.44T","214.50K","23:06:54","220",64],["2.44T","643.50K","23:06:54","220",64],["2.44T","697.13K","23:06:54","220",64],["2.44T","772.20K","23:06:54","220",64],null,["527.80B","175.50K","08:59:21","200",56]]},"KL-NK":{"p":[["×1.25","3.75"],["×1.50","7.5"],["×1.75","11.25"],["×2.00","15"],["×2.25","18.75"],["×2.50","22.5"],["×2.75","26.25"],["×3.00","30"],["×3.00","30"],["×3.00","30"],["×3.00","30"],null,["×2.75","26.25"]]},"KT":{"k":"c","r":[["4.20M","450","00:13:39","60",6],["16.80M","900","00:54:39","80",12],["33.60M","1.80K","01:21:58","100",15],["50.40M","3.60K","01:49:18","120",18],["525.00M","15.30K","02:16:37","140",21],["1.26B","23.40K","03:11:16","160",24],["3.15B","36.00K","04:05:55","180",27],["18.90B","39.60K","08:11:51","200",30],["18.90B","118.80K","08:11:51","200",30],["18.90B","128.70K","08:11:51","200",30],["18.90B","142.56K","08:11:51","200",30],null,["4.10B","32.40K","03:11:16","180",27]]},"KX":{"k":"h","r":[["300.00M","7.20K","01:59:40","100",10],["1.20B","14.40K","07:58:40","140",20],["2.40B","28.80K","11:58:00","180",30],["7.20B","57.60K","15:57:20","220",40],["240.00B","115.20K","19:56:40","260",50],["1.41T","316.80K","27:55:20","300",60],["8.40T","900.00K","35:54:00","340",70],["50.40T","990.00K","71:48:00","380",80],["50.40T","2.97M","71:48:00","380",80],["50.40T","3.22M","71:48:00","380",80],["50.40T","3.56M","71:48:00","380",80],null,["10.92T","806.40K","27:55:20","340",70]]},"LO":{"k":"c","r":[["2.10M","240","00:07:31","60",6],["8.40M","480","00:30:04","80",12],["16.80M","960","00:52:38","100",15],["25.20M","1.92K","01:00:09","120",18],["262.50M","8.16K","01:15:12","140",21],["630.00M","12.48K","01:52:48","160",24],["1.58B","19.20K","02:15:21","180",27],["9.45B","21.12K","04:30:43","200",30],["9.45B","63.36K","04:30:43","200",30],["9.45B","68.64K","04:30:43","200",30],["9.45B","76.03K","04:30:43","200",30],null,["2.05B","17.28K","01:52:48","180",27]]},"LEP":{"k":"c","r":[["252.00M","6.50K","01:51:30","100",10],["1.01B","13.00K","07:26:00","120",20],["2.02B","26.00K","11:09:00","140",30],["6.05B","52.00K","14:52:00","160",40],["201.60B","104.00K","18:35:00","180",50],["1.18T","286.00K","26:01:00","200",60],["7.06T","812.50K","33:27:00","220",70],["42.34T","893.75K","66:54:00","240",80],["42.34T","2.68M","66:54:00","240",80],["42.34T","2.90M","66:54:00","240",80],["42.34T","3.22M","66:54:00","240",80],null,["9.17T","728.00K","26:01:00","220",70]]},"LNG-Shot":{"k":"h","r":[["4.20M","450","00:13:39","60",6],["16.80M","900","00:54:39","100",12],["33.60M","1.80K","01:21:58","140",15],["50.40M","3.60K","01:49:18","180",18],["525.00M","15.30K","02:16:37","220",21],["1.26B","23.40K","03:11:16","260",24],["3.15B","36.00K","04:05:55","300",27],["18.90B","39.60K","08:11:51","340",30],["18.90B","118.80K","08:11:51","340",30],["18.90B","128.70K","08:11:51","340",30],["18.90B","142.56K","08:11:51","340",30],null,["4.10B","32.40K","03:11:16","300",27]]},"LOM":{"p":[["×1.12","1.8"],["×1.24","3.6"],["×1.36","5.4"],["×1.48","7.2"],["×1.60","9"],["×1.72","10.8"],["×1.84","12.6"],["×1.96","14.4"],["×1.96","14.4"],["×1.96","14.4"],["×1.96","14.4"],null,["×1.84","12.6"]]},"LOW-MO":{"k":"c","r":[["340.00M","12.60K","02:06:40","120",10],["1.36B","25.20K","08:26:40","140",20],["2.72B","50.40K","17:13:00","160",30],["8.16B","100.80K","22:57:20","180",40],["272.00B","201.60K","30:26:40","200",50],["1.60T","554.40K","42:37:20","220",60],["9.52T","1.57M","51:39:00","240",70],["57.12T","1.60M","103:18:00","260",80],["57.12T","4.82M","103:18:00","260",80],["57.12T","5.21M","103:18:00","260",80],["57.12T","5.79M","103:18:00","260",80],null,["12.38T","1.31M","42:37:20","240",70]]},"LUG-G":{"k":"c","r":[["320.00M","11.40K","02:04:20","120",10],["1.28B","22.80K","08:17:20","140",20],["2.56B","45.60K","12:26:00","160",30],["7.68B","91.20K","16:34:40","180",40],["256.00B","182.40K","20:43:20","200",50],["1.50T","501.60K","29:00:40","220",60],["8.96T","1.43M","37:18:00","240",70],["53.76T","1.57M","101:12:00","260",80],["53.76T","4.70M","101:12:00","260",80],["53.76T","5.09M","101:12:00","260",80],["53.76T","5.64M","101:12:00","260",80],null,["11.65T","1.28M","29:00:40","240",70]]},"Loadlifter":{"k":"c","r":[["300.00M","7.20K","01:59:40","100",10],["1.20B","14.40K","07:58:40","120",20],["2.40B","28.80K","11:58:00","140",30],["7.20B","57.60K","15:57:20","160",40],["240.00B","115.20K","19:56:40","180",50],["1.41T","316.80K","27:55:20","200",60],["8.40T","900.00K","35:54:00","220",70],["50.40T","990.00K","71:48:00","240",80],["50.40T","2.97M","71:48:00","240",80],["50.40T","3.22M","71:48:00","240",80],["50.40T","3.56M","71:48:00","240",80],null,["10.92T","806.40K","27:55:20","220",70]]},"MO-TRAK":{"k":"p","r":[["300.00M","7.20K","01:59:13","5",10],["1.20B","14.40K","07:58:40","6",20],["2.40B","28.80K","11:58:00","7",30],["7.20B","57.60K","15:57:20","8",40],["240.00B","115.20K","19:56:40","9",50],["1.41T","316.80K","27:55:20","10",60],["8.40T","900.00K","35:54:00","11",70],["50.40T","990.00K","71:48:00","12",80],["50.40T","2.97M","71:48:00","12",80],["50.40T","3.22M","71:48:00","12",80],["50.40T","3.56M","71:48:00","12",80],null,["10.92T","806.40K","27:55:20","11",70]]},"MPH":{"k":"p","r":[["6.60M","690","00:20:40","3",6],["26.40M","1.38K","01:22:43","4",12],["52.80M","2.76K","02:04:05","5",15],["79.20M","5.52K","02:45:27","6",18],["825.00M","23.46K","03:26:49","7",21],["1.98B","35.88K","04:49:33","8",24],["4.95B","55.20K","06:12:17","9",27],["29.70B","60.72K","12:24:34","10",30],["29.70B","182.16K","12:24:34","10",30],["29.70B","197.34K","12:24:34","10",30],["29.70B","218.59K","12:24:34","10",30],null,["6.44B","49.68K","04:49:33","9",27]]},"Mecha-Droid":{"k":"c","r":[["29.00M","1.24K","00:36:53","80",8],["116.00M","2.49K","02:27:32","100",16],["232.00M","4.97K","04:18:12","120",24],["348.00M","9.95K","04:55:05","140",32],["11.60B","29.86K","06:08:52","160",40],["69.60B","74.64K","08:36:25","180",48],["420.50B","186.60K","11:03:57","200",56],["2.52T","204.60K","22:07:55","220",64],["2.52T","613.80K","22:07:55","220",64],["2.52T","664.95K","22:07:55","220",64],["2.52T","738.94K","22:07:55","220",64],null,["546.65B","167.94K","08:36:25","200",56]]},"Mono-WLKR":{"k":"c","r":[["37.00M","1.50K","00:44:22","80",8],["148.00M","3.00K","02:57:30","100",16],["296.00M","6.00K","04:26:15","120",24],["444.00M","12.00K","05:55:00","140",32],["14.80B","36.00K","07:23:45","160",40],["88.80B","90.00K","10:21:15","180",48],["536.50B","225.00K","13:18:45","200",56],["3.22T","247.50K","26:37:30","220",64],["3.22T","742.50K","26:37:30","220",64],["3.22T","804.38K","26:37:30","220",64],["3.22T","891.00K","26:37:30","220",64],null,["697.45B","202.50K","10:21:15","200",56]]},"Mouse":{"k":"c","r":[["950","2","00:00:34","20",2],["3.8K","4","00:02:14","40",4],["7.6K","8","00:03:21","60",6],["11.4K","16","00:04:28","80",8],["15.2K","24","00:05:35","100",10],["19K","48","00:07:49","120",12],["22.8K","64","00:10:03","140",14],["34.2K","70.4","00:20:06","160",16],["34.2K","211.2","00:20:06","160",16],["34.2K","228.2","00:20:06","160",16],["34.2K","253.4","00:20:06","160",16],["34.2K","296","00:20:06","180",16],["30.4K","57.6","00:07:49","140",14]]},"N-UL":{"k":"c","r":[["13.60M","1.08K","00:32:05","60",6],["54.40M","2.16K","02:08:22","80",12],["108.80M","4.32K","03:12:32","100",15],["163.20M","8.64K","04:16:43","120",18],["1.70B","36.72K","05:20:54","140",21],["4.08B","56.16K","07:29:16","160",24],["10.20B","86.40K","09:37:37","180",27],["61.20B","95.04K","19:15:14","200",30],["61.20B","285.12K","19:15:14","200",30],["61.20B","308.88K","19:15:14","200",30],["61.20B","342.14K","19:15:14","200",30],null,["13.26B","77.76K","07:29:16","180",27]]},"NAV-EX":{"k":"h","r":[["36.00K","18","00:01:01","40",4],["144.00K","36","00:04:06","80",8],["288.00K","72","00:07:11","120",12],["432.00K","144","00:08:12","160",16],["576.00K","216","00:10:15","200",20],["720.00K","432","00:14:22","240",24],["864.00K","576","00:18:28","280",28],["1.30M","633","00:36:57","320",32],["1.30M","1.90K","00:36:57","320",32],["1.30M","2.05K","00:36:57","320",32],["1.30M","2.28K","00:36:57","320",32],null,["1.15M","518","00:14:22","280",28]]},"OPT-AR":{"k":"h","r":[["13.20M","1.08K","00:21:33","80",6],["52.80M","2.16K","01:26:14","120",12],["105.60M","4.32K","02:09:21","160",15],["158.40M","8.64K","02:52:28","200",18],["1.65B","36.72K","03:35:36","240",21],["3.96B","56.16K","05:01:50","280",24],["9.90B","86.40K","09:37:37","320",27],["59.40B","95.04K","19:15:14","360",30],["59.40B","285.12K","19:15:14","360",30],["59.40B","308.88K","19:15:14","360",30],["59.40B","342.14K","19:15:14","360",30],null,["12.87B","77.76K","05:01:50","320",27]]},"ORB-XL":{"k":"h","r":[["80.00M","2.40K","00:47:18","100",8],["320.00M","4.80K","04:14:40","140",16],["640.00M","9.60K","06:22:00","180",24],["960.00M","19.20K","06:18:24","220",32],["32.00B","57.60K","07:53:00","260",40],["192.00B","144.00K","11:02:12","300",48],["1.16T","360.00K","14:11:24","340",56],["6.96T","396.00K","38:12:00","380",64],["6.96T","1.19M","38:12:00","380",64],["6.96T","1.28M","38:12:00","380",64],["6.96T","1.42M","38:12:00","380",64],null,["1.51T","324.00K","11:02:12","340",56]]},"Opti-Pod":{"k":"c","r":[["3.60M","390","00:11:54","60",6],["14.40M","780","00:47:38","80",12],["28.80M","1.56K","01:23:21","100",15],["43.20M","3.12K","01:35:15","120",18],["450.00M","13.26K","01:59:04","140",21],["1.08B","20.28K","02:46:42","160",24],["2.70B","31.20K","03:34:20","180",27],["16.20B","34.32K","07:08:40","200",30],["16.20B","102.96K","07:08:40","200",30],["16.20B","111.54K","07:08:40","200",30],["16.20B","123.55K","07:08:40","200",30],null,["3.51B","28.08K","02:46:42","180",27]]},"OPTI-STRK":{"k":"h","r":[["37.00M","1.50K","00:44:22","80",8],["148.00M","3.00K","02:57:30","120",16],["296.00M","6.00K","04:26:15","160",24],["444.00M","12.00K","05:55:00","200",32],["14.80B","36.00K","07:23:45","240",40],["88.80B","90.00K","10:21:15","280",48],["536.50B","225.00K","13:18:45","320",56],["3.22T","247.50K","26:37:20","360",64],["3.22T","742.50K","26:37:20","360",64],["3.22T","804.38K","26:37:20","360",64],["3.22T","891.00K","26:37:20","360",64],null,["697.45B","202.50K","10:21:15","320",56]]},"Orb-Walker":{"k":"p","r":[["1.50M","180","00:05:45","3",6],["6.00M","360","00:23:03","4",12],["12.00M","720","00:40:21","5",15],["18.00M","1.44K","00:46:07","6",18],["187.50M","6.12K","00:57:39","7",21],["450.00M","9.36K","01:26:28","8",24],["1.13B","14.40K","01:43:46","9",27],["6.75B","15.84K","03:27:32","10",30],["6.75B","47.52K","03:27:32","10",30],["6.75B","51.48K","03:27:32","10",30],["6.75B","57.02K","03:27:32","10",30],null,["1.46B","12.96K","01:26:28","9",27]]},"PLNK":{"k":"c","r":[["31.00M","1.40K","00:41:27","80",8],["124.00M","2.80K","02:45:48","100",16],["248.00M","5.60K","04:08:42","120",24],["372.00M","11.20K","05:31:36","140",32],["12.40B","33.60K","06:54:30","160",40],["74.40B","84.00K","09:40:18","180",48],["449.50B","210.00K","12:26:06","200",56],["2.70T","231.00K","24:52:12","220",64],["2.70T","693.00K","24:52:12","220",64],["2.70T","750.75K","24:52:12","220",64],["2.70T","831.60K","24:52:12","220",64],null,["584.35B","189.00K","09:40:18","200",56]]},"PZ":{"p":[["×1.16","2.4"],["×1.32","4.8"],["×1.48","7.2"],["×1.64","9.6"],["×1.80","12"],["×1.96","14.4"],["×2.12","16.8"],["×2.28","19.2"],["×2.28","19.2"],["×2.28","19.2"],["×2.28","19.2"],null,["×2.12","16.8"]]},"PIT":{"k":"c","r":[["1.10K","2","00:00:33","20",2],["4.40K","4","00:02:14","40",4],["8.80K","8","00:03:21","60",6],["13.20K","16","00:04:28","80",8],["17.60K","24","00:05:35","100",10],["22.00K","48","00:07:49","120",12],["26.40K","64","00:10:03","140",14],["39.60K","70","00:20:06","160",16],["39.60K","211","00:20:06","160",16],["39.60K","228","00:20:06","160",16],["39.60K","253","00:20:06","160",16],["39.60K","296","00:20:06","180",16],["35.20K","57","00:07:49","140",14]]},"Proto-Roller":{"k":"c","r":[["22.00M","972","00:28:55","80",8],["88.00M","1.94K","01:55:43","100",16],["176.00M","3.89K","03:22:31","120",24],["264.00M","7.78K","03:51:26","140",32],["8.80B","23.33K","04:49:18","160",40],["52.80B","58.32K","06:45:02","180",48],["319.00B","145.80K","08:40:45","200",56],["1.91T","160.38K","17:21:20","220",64],["1.91T","481.14K","17:21:20","220",64],["1.91T","521.23K","17:21:20","220",64],["1.91T","577.36K","17:21:20","220",64],null,["414.70B","131.22K","06:45:02","200",56]]},"QIK-BIT":{"k":"p","r":[["80.00M","2.40K","00:47:18","5",8],["320.00M","4.80K","03:09:12","6",16],["640.00M","9.60K","04:43:48","7",24],["960.00M","19.20K","06:18:24","8",32],["32.00B","57.60K","07:53:00","9",40],["192.00B","144.00K","11:02:12","10",48],["1.16T","360.00K","14:11:24","11",56],["6.96T","396.00K","38:12:00","12",64],["6.96T","1.19M","38:12:00","12",64],["6.96T","1.28M","38:12:00","12",64],["6.96T","1.42M","38:12:00","12",64],null,["1.51T","324.00K","11:02:12","11",56]]},"Quad Sentry":{"k":"p","r":[["28.00K","17","00:01:00","2",2],["112.00K","34","00:03:59","4",4],["224.00K","68","00:05:59","6",6],["336.00K","136","00:07:59","8",8],["448.00K","204","00:09:58","10",10],["560.00K","408","00:13:58","12",12],["672.00K","544","00:17:57","14",14],["1.01M","598.4","00:35:54","16",16],["1.01M","1.80K","00:35:54","16",16],["1.01M","1.95K","00:35:54","16",16],["1.01M","2.15K","00:35:54","16",16],["1.01M","2.51K","00:35:54","17",16],["896.00K","489.6","00:13:58","14",14]]},"R2":{"k":"p","r":[["4.50M","480","00:11:01","3",6],["18.00M","960","00:44:07","4",12],["36.00M","1.92K","01:17:12","5",15],["54.00M","3.84K","01:28:14","6",18],["562.50M","16.32K","01:50:18","7",21],["1.35B","24.96K","02:45:27","8",24],["3.38B","38.40K","03:18:32","9",27],["20.25B","42.24K","06:37:04","10",30],["20.25B","126.72K","06:37:04","10",30],["20.25B","137.28K","06:37:04","10",30],["20.25B","152.06K","06:37:04","10",30],null,["4.39B","34.56K","02:45:27","9",27]]},"R3":{"k":"p","r":[["2.00K","3","00:00:35","1",2],["8.00K","6","00:02:21","2",4],["16.00K","12","00:03:31","3",6],["24.00K","24","00:04:42","4",8],["32.00K","36","00:05:52","5",10],["40.00K","72","00:08:13","6",12],["48.00K","96","00:10:34","7",14],["72.00K","105","00:21:09","8",16],["72.00K","316","00:21:09","8",16],["72.00K","343","00:21:09","8",16],["72.00K","380","00:21:09","8",16],["72.00K","444","00:21:09","9",16],["64.00K","86","00:08:13","7",14]]},"R4":{"k":"p","r":[["110.00K","50","00:01:57","2",4],["440.00K","100","00:07:51","3",8],["880.00K","200","00:11:46","4",12],["1.32M","400","00:15:42","5",16],["1.76M","600","00:19:37","6",20],["2.20M","1.20K","00:29:26","7",24],["2.64M","1.60K","00:35:19","8",28],["3.96M","1.76K","01:10:39","9",32],["3.96M","5.28K","01:10:39","9",32],["3.96M","5.72K","01:10:39","9",32],["3.96M","6.33K","01:10:39","9",32],null,["3.52M","1.44K","00:29:26","8",28]]},"R5":{"k":"p","r":[["2.00K","3","00:00:35","1",2],["8.00K","6","00:02:21","2",4],["16.00K","12","00:03:31","3",6],["24.00K","24","00:04:42","4",8],["32.00K","36","00:05:52","5",10],["40.00K","72","00:08:13","6",12],["48.00K","96","00:10:34","7",14],["72.00K","105","00:21:09","8",16],["72.00K","316","00:21:09","8",16],["72.00K","343","00:21:09","8",16],["72.00K","380","00:21:09","8",16],["72.00K","444","00:21:09","9",16],["64.00K","86","00:08:13","7",14]]},"R6":{"k":"p","r":[["2.70M","300","00:10:09","3",6],["10.80M","600","00:40:36","4",12],["21.60M","1.20K","01:11:04","5",15],["32.40M","2.40K","01:21:13","6",18],["337.50M","10.20K","01:41:31","7",21],["810.00M","15.60K","02:32:17","8",24],["2.03B","24.00K","03:02:44","9",27],["12.15B","26.40K","06:05:29","10",30],["12.15B","79.20K","06:05:29","10",30],["12.15B","85.80K","06:05:29","10",30],["12.15B","95.04K","06:05:29","10",30],null,["2.63B","21.60K","02:32:17","9",27]]},"R7":{"k":"p","r":[["37.00M","1.50K","00:44:22","4",8],["148.00M","3.00K","02:57:30","5",16],["296.00M","6.00K","04:26:15","6",24],["444.00M","12.00K","05:55:00","7",32],["14.80B","36.00K","07:23:45","8",40],["88.80B","90.00K","10:21:15","9",48],["536.50B","225.00K","13:18:45","10",56],["3.22T","247.50K","26:37:30","11",64],["3.22T","742.50K","26:37:30","11",64],["3.22T","804.38K","26:37:30","11",64],["3.22T","891.00K","26:37:30","11",64],null,["697.45B","202.50K","10:21:15","10",56]]},"R8":{"k":"p","r":[["3.00K","4","00:00:37","1",2],["12.00K","8","00:02:28","2",4],["24.00K","16","00:03:42","3",6],["36.00K","32","00:04:56","4",8],["48.00K","48","00:06:10","5",10],["60.00K","96","00:08:38","6",12],["72.00K","128","00:11:06","7",14],["108.00K","140","00:22:12","8",16],["108.00K","422","00:22:12","8",16],["108.00K","457","00:22:12","8",16],["108.00K","507","00:22:12","8",16],["108.00K","591","00:22:12","9",16],["96.00K","115","00:08:38","7",14]]},"R9":{"k":"p","r":[["120.00K","54","00:02:04","2",4],["480.00K","108","00:08:19","3",8],["960.00K","216","00:12:28","4",12],["1.44M","432","00:16:38","5",16],["1.92M","648","00:20:47","6",20],["2.40M","1.29K","00:31:11","7",24],["2.88M","1.73K","00:37:52","8",28],["4.32M","1.90K","01:14:51","9",32],["4.32M","5.70K","01:14:51","9",32],["4.32M","6.17K","01:14:51","9",32],["4.32M","6.84K","01:14:51","9",32],null,["3.84M","1.56K","00:31:11","8",28]]},"RIC":{"k":"c","r":[["204.00M","5.10K","01:35:10","100",10],["816.00M","10.20K","06:20:40","120",20],["1.63B","20.40K","09:31:00","140",30],["4.90B","40.80K","12:41:20","160",40],["163.20B","81.60K","15:51:40","180",50],["979.20B","224.40K","22:12:20","200",60],["5.71T","637.50K","28:33:00","220",70],["34.27T","701.25K","57:06:00","240",80],["34.27T","2.10M","57:06:00","240",80],["34.27T","2.28M","57:06:00","240",80],["34.27T","2.52M","57:06:00","240",80],null,["7.43T","571.20K","22:12:20","220",70]]},"RIC-1200":{"k":"c","r":[["228.00M","5.80K","01:43:20","100",10],["912.00M","11.60K","06:53:20","120",20],["1.82B","23.20K","10:20:00","140",30],["5.47B","46.40K","13:46:40","160",40],["182.40B","92.80K","17:13:20","180",50],["1.07T","255.20K","24:06:40","200",60],["6.38T","725.00K","31:00:00","220",70],["38.30T","797.50K","62:00:00","240",80],["38.30T","2.39M","62:00:00","240",80],["38.30T","2.59M","62:00:00","240",80],["38.30T","2.87M","62:00:00","240",80],null,["8.30T","649.60K","24:06:40","220",70]]},"RIV-3T":{"k":"c","r":[["360.00M","12.60K","02:13:40","120",10],["1.44B","25.20K","08:54:40","140",20],["2.88B","50.40K","13:22:00","160",30],["8.64B","100.80K","24:21:20","180",40],["288.00B","201.60K","30:26:40","200",50],["1.69T","554.40K","31:11:20","220",60],["10.08T","1.57M","54:48:00","240",70],["60.48T","1.73M","109:36:00","260",80],["60.48T","5.20M","109:36:00","260",80],["60.48T","5.63M","109:36:00","260",80],["60.48T","6.24M","109:36:00","260",80],null,["13.11T","1.41M","31:11:20","240",70]]},"RO-TOR":{"k":"c","r":[["72.00M","2.25K","00:44:22","100",8],["288.00M","4.50K","02:57:30","120",16],["576.00M","9.00K","04:26:15","140",24],["864.00M","18.00K","05:55:00","160",32],["28.80B","54.00K","10:19:10","180",40],["172.80B","135.00K","14:26:50","200",48],["1.04T","337.50K","18:34:30","220",56],["6.26T","371.25K","37:09:00","240",64],["6.26T","1.11M","37:09:00","240",64],["6.26T","1.21M","37:09:00","240",64],["6.26T","1.34M","37:09:00","240",64],null,["1.36T","303.75K","14:26:50","220",56]]},"Roll-R":{"k":"c","r":[["62.00K","31","00:01:24","40",4],["248.00K","62","00:05:37","60",8],["496.00K","124","00:09:50","80",12],["744.00K","248","00:11:15","100",16],["992.00K","372","00:14:04","120",20],["1.24M","744","00:21:06","140",24],["1.49M","992","00:25:19","160",28],["2.23M","1.09K","00:50:38","180",32],["2.23M","3.27K","00:50:38","180",32],["2.23M","3.54K","00:50:38","180",32],["2.23M","3.93K","00:50:38","180",32],null,["1.98M","892","00:21:06","160",28]]},"SA-5":{"p":[["×1.08","1.2"],["×1.16","2.4"],["×1.24","3.6"],["×1.32","4.8"],["×1.40","6"],["×1.48","7.2"],["×1.56","8.4"],["×1.64","9.6"],["×1.64","9.6"],["×1.64","9.6"],["×1.64","9.6"],null,["×1.56","8.4"]]},"SCRP-R":{"k":"p","r":[["13.60M","1.08K","00:32:05","4",6],["54.40M","2.16K","02:08:22","5",12],["108.80M","4.32K","03:12:32","6",15],["163.20M","8.64K","04:16:43","7",18],["1.70B","36.72K","05:20:54","8",21],["4.08B","56.16K","07:29:16","9",24],["10.20B","86.40K","09:37:37","10",27],["61.20B","95.04K","19:15:14","11",30],["61.20B","285.12K","19:15:14","11",30],["61.20B","308.88K","19:15:14","11",30],["61.20B","342.14K","19:15:14","11",30],null,["13.26B","77.76K","07:29:16","10",27]]},"SRV-O":{"k":"h","r":[["320.00M","11.40K","02:48:40","120",10],["1.28B","22.80K","08:17:20","160",20],["2.56B","45.60K","12:26:00","200",30],["7.68B","91.20K","22:29:20","240",40],["256.00B","182.40K","28:06:40","280",50],["1.50T","501.60K","39:21:20","320",60],["8.96T","1.43M","50:36:00","360",70],["53.76T","1.57M","101:12:00","400",80],["53.76T","4.70M","101:12:00","400",80],["53.76T","5.09M","101:12:00","400",80],["53.76T","5.64M","101:12:00","400",80],null,["11.65T","1.28M","39:21:20","360",70]]},"Sen-Tri":{"k":"c","r":[["4.80M","510","00:15:25","60",6],["19.20M","1.02K","01:01:40","80",12],["38.40M","2.04K","01:32:30","100",15],["57.60M","4.08K","02:03:20","120",18],["600.00M","17.34K","02:34:10","140",21],["1.44B","26.52K","03:51:15","160",24],["3.60B","40.80K","04:37:30","180",27],["21.60B","44.88K","09:15:01","200",30],["21.60B","134.64K","09:15:01","200",30],["21.60B","145.86K","09:15:01","200",30],["21.60B","161.57K","09:15:01","200",30],null,["4.68B","36.72K","03:51:15","180",27]]},"Senate Hovercam":{"k":"c","r":[["100.00K","46","00:01:50","40",4],["400.00K","92","00:07:22","60",8],["800.00K","184","00:12:55","80",12],["1.20M","368","00:14:45","100",16],["1.60M","552","00:18:27","120",20],["2.00M","1.10K","00:25:50","140",24],["2.40M","1.47K","00:33:13","160",28],["3.60M","1.61K","01:06:26","180",32],["3.60M","4.85K","01:06:26","180",32],["3.60M","5.26K","01:06:26","180",32],["3.60M","5.83K","01:06:26","180",32],null,["3.20M","1.32K","00:25:50","160",28]]},"Snow Mouse":{"k":"c","r":[["180.00M","4.40K","01:27:00","100",10],["720.00M","8.80K","05:48:00","120",20],["1.44B","17.60K","08:42:00","140",30],["4.32B","35.20K","11:36:00","160",40],["144.00B","70.40K","14:30:00","180",50],["864.00B","193.60K","20:18:00","200",60],["5.04T","550.00K","26:06:00","220",70],["30.24T","605.00K","52:12:00","240",80],["30.24T","1.82M","52:12:00","240",80],["30.24T","1.97M","52:12:00","240",80],["30.24T","2.18M","52:12:00","240",80],null,["6.55T","492.80K","20:18:00","220",70]]},"Strike-Orb":{"k":"h","r":[["5.10M","540","00:16:17","60",6],["20.40M","1.08K","01:05:10","100",12],["40.80M","2.16K","01:54:03","140",15],["61.20M","4.32K","02:10:21","180",18],["637.50M","18.36K","02:42:57","220",21],["1.53B","28.08K","04:04:25","260",24],["3.83B","43.20K","04:53:18","300",27],["22.95B","47.52K","09:46:37","340",30],["22.95B","142.56K","09:46:37","340",30],["22.95B","154.44K","09:46:37","340",30],["22.95B","171.07K","09:46:37","340",30],null,["4.97B","38.88K","04:04:25","300",27]]},"TDA":{"p":[["×1.20","3"],["×1.40","6"],["×1.60","9"],["×1.80","12"],["×2.00","15"],["×2.20","18"],["×2.40","21"],["×2.60","24"],["×2.60","24"],["×2.60","24"],["×2.60","24"],null,["×2.40","21"]]},"TRI-TEK":{"k":"p","r":[["252.00M","6.50K","01:51:30","5",10],["1.01B","13.00K","07:26:00","6",20],["2.02B","26.00K","11:09:00","7",30],["6.05B","52.00K","14:52:00","8",40],["201.60B","104.00K","18:35:00","9",50],["1.18T","286.00K","26:01:00","10",60],["7.06T","812.50K","33:27:00","11",70],["42.34T","893.75K","66:54:00","12",80],["42.34T","2.68M","66:54:00","12",80],["42.34T","2.90M","66:54:00","12",80],["42.34T","3.22M","66:54:00","12",80],null,["9.17T","728.00K","26:01:00","11",70]]},"Trak-R":{"k":"p","r":[["3.00M","330","00:10:09","3",6],["12.00M","660","00:40:36","4",12],["24.00M","1.32K","01:11:04","5",15],["36.00M","2.64K","01:21:13","6",18],["375.00M","11.22K","01:41:31","7",21],["900.00M","17.16K","02:32:17","8",24],["2.25B","26.40K","03:02:44","9",27],["13.50B","29.04K","06:05:29","10",30],["13.50B","87.12K","06:05:29","10",30],["13.50B","94.38K","06:05:29","10",30],["13.50B","104.54K","06:05:29","10",30],null,["2.93B","23.76K","02:32:17","9",27]]},"Util-Tec":{"k":"p","r":[["1.80M","210","00:06:38","3",6],["7.20M","420","00:26:34","4",12],["14.40M","840","00:39:51","5",15],["21.60M","1.68K","00:53:08","6",18],["225.00M","7.14K","01:06:25","7",21],["540.00M","10.92K","01:39:38","8",24],["1.35B","16.80K","01:59:33","9",27],["8.10B","18.48K","03:59:07","10",30],["8.10B","55.44K","03:59:07","10",30],["8.10B","60.06K","03:59:07","10",30],["8.10B","66.53K","03:59:07","10",30],null,["1.76B","15.12K","01:39:38","9",27]]},"Vect-Arm":{"k":"h","r":[["52.00K","27","00:01:17","40",4],["208.00K","54","00:05:09","80",8],["416.00K","108","00:09:01","120",12],["624.00K","216","00:10:19","160",16],["832.00K","324","00:12:53","200",20],["1.04M","648","00:19:20","240",24],["1.25M","864","00:23:12","280",28],["1.87M","950","00:46:25","320",32],["1.87M","2.85K","00:46:25","320",32],["1.87M","3.08K","00:46:25","320",32],["1.87M","3.42K","00:46:25","320",32],null,["1.66M","777","00:19:20","280",28]]},"WHL-EX":{"k":"c","r":[["325.00K","72","00:02:36","60",4],["1.30M","144","00:10:25","80",8],["2.60M","288","00:15:38","120",12],["3.90M","576","00:20:50","160",16],["5.20M","864","00:26:03","200",20],["6.50M","1.73K","00:36:29","240",24],["7.80M","2.30K","00:46:54","280",28],["11.70M","2.53K","01:33:48","320",32],["11.70M","7.60K","01:33:48","320",32],["11.70M","8.32K","01:33:48","320",32],["11.70M","9.12K","01:33:48","320",32],null,["10.40M","2.07K","00:36:29","280",28]]},"X-ONK":{"k":"h","r":[["360.00M","12.00K","02:09:00","120",10],["1.44B","24.00K","08:36:00","160",20],["2.88B","48.00K","12:54:00","200",30],["8.64B","96.00K","17:12:00","240",40],["288.00B","192.00K","21:30:00","280",50],["1.69T","528.00K","40:59:20","320",60],["10.08T","1.50M","52:42:00","360",70],["60.48T","1.65M","105:24:00","400",80],["60.48T","4.95M","105:24:00","400",80],["60.48T","5.36M","105:24:00","400",80],["60.48T","5.94M","105:24:00","400",80],null,["13.11T","1.41M","40:59:20","360",70]]},"ZRO-TEC":{"k":"p","r":[["325.00K","72","00:02:36","3",4],["1.30M","144","00:10:25","4",8],["2.60M","288","00:15:38","5",12],["3.90M","576","00:20:50","6",16],["5.20M","864","00:26:03","7",20],["6.50M","1.73K","00:36:29","8",24],["7.80M","2.30K","00:46:54","9",28],["11.70M","2.53K","01:33:48","10",32],["11.70M","7.60K","01:33:48","10",32],["11.70M","8.32K","01:33:48","10",32],["11.70M","9.12K","01:33:48","10",32],null,["10.40M","2.07K","00:36:29","9",28]]}};
+// Chips por minuto na Estação de Chips, por raridade: Padrão … Estelar, Kyber, Flagelo.
+const ALM_CPM = [[2, 4, 6, 8, 10, 12, 14, 16, 14], [4, 8, 12, 16, 20, 24, 28, 32, 28], [6, 12, 15, 18, 21, 24, 27, 30, 27], [8, 16, 24, 32, 40, 48, 56, 64, 56], [10, 20, 30, 40, 50, 60, 70, 80, 70]];
 /* ================= Almanaque ================= */
 // Tabelas geradas dos mesmos dados que a Central usa nos cálculos: mudou um número, o Almanaque acompanha.
 function almTable(head, rows, cls) {
@@ -6720,18 +7128,199 @@ function almTable(head, rows, cls) {
   return w;
 }
 function almNote(text) { return el("p", "alm-note", text); }
+function almList(items, ordered) {
+  const ul = el(ordered ? "ol" : "ul");
+  for (const it of items) {
+    const li = el("li");
+    if (Array.isArray(it)) li.append(el("b", "", it[0]), document.createTextNode(" " + it[1])); else li.textContent = it;
+    ul.append(li);
+  }
+  return ul;
+}
+const almH = (text, tag) => el(tag || "h3", "alm-sub", text);
+const confirmTag = () => { const s = el("span", "confirm-tag", T("a confirmar")); s.title = T("Números ainda não publicados na wiki da comunidade"); return s; };
+
+// ---------- Custo e renda por droid ----------
+const ALM_TIERS = [0, 1, 2, 3, 4, 5, 6, 7, 7.1, 7.2, 7.3, 7.4, 8];
+const ICONIC_PCT = { "R2-D2": 25, "C-3PO": 25 };
+const ICONIC_BUFF = { "C-3PO": "×1.20", "Scourge Prime": "×1.20" };
+function fmtTime(s) {
+  const [h, m, x] = s.split(":").map(Number), out = [];
+  if (h) out.push(h + "h"); if (m) out.push(m + "min"); if (x) out.push(x + "s");
+  return out.join(" ") || "0s";
+}
+function perkText(kind, v) {
+  return "+" + v + (kind === "c" ? T("% vel. de criação") : kind === "p" ? T(" nív. de picareta") : T(" de vida máx."));
+}
+function almDroidCard(d) {
+  const b = el("button", "alm-card"); b.type = "button";
+  b.style.setProperty("--c", d.rar == null ? "var(--gold)" : "var(" + RCOLOR[d.rar] + ")");
+  const n = el("span", "alm-card-name", d.name); if (d.kind === "fusion") n.append(fusIcon());
+  b.append(n);
+  const sub = d.rar == null ? T("Icônico") + " · " + typeName(d.type) : RARITY_NAMES[d.rar] + " · " + typeName(d.type);
+  b.append(el("span", "alm-card-sub", sub));
+  if (d.kind === "iconic") b.append(el("span", "alm-card-sub", (ICONIC_PCT[d.name] || 15) + T("% da renda base")));
+  else if (!ALM_STATS[d.name]) b.append(confirmTag());
+  b.addEventListener("click", () => openDroidStats(d));
+  return b;
+}
+function openDroidStats(d) {
+  const sh = $("sheet"); sh.classList.add("wide");
+  openSheet(d.name, body => {
+    const sub = d.rar == null ? T("Icônico") + " · " + typeName(d.type) : RARITY_NAMES[d.rar] + " · " + typeName(d.type) + (d.kind === "fusion" ? " · " + T("Fusão") : "");
+    body.append(el("p", "alm-note", sub));
+    const st = ALM_STATS[d.name];
+    if (d.kind === "iconic") {
+      const ic = ICONIC.find(i => i[0] === d.name);
+      body.append(almList([
+        [T("Renda:"), (ICONIC_PCT[d.name] || 15) + T("% da renda base total, só trabalhando numa vaga da base.")],
+        [T("Efeito:"), ic ? ic[2] : "—"],
+      ]));
+      if (ICONIC_BUFF[d.name]) body.append(almNote(T("Na vaga de protocolo (buff do setor), não rende: aplica ") + ICONIC_BUFF[d.name] + T(" ao setor inteiro.")));
+      body.append(almNote(T("Icônicos não têm carta nem variantes: existem só no Padrão.")));
+      return;
+    }
+    if (!st) {
+      const p = el("p", "alm-note"); p.append(confirmTag(), document.createTextNode(" " + T("A wiki da comunidade ainda não publicou os números deste droid. O custo em chips segue a raridade, como na seção Chips por passo.")));
+      body.append(p);
+      return;
+    }
+    if (st.p) {
+      body.append(almTable([T("Variante"), T("Buff do setor"), T("Renda/s")], ALM_TIERS.map((t, i) => st.p[i] ? [tierTag(t), st.p[i][0], st.p[i][1] + (t > 7 && t < 8 ? "*" : "")] : [tierTag(t), "—", "—"])));
+      body.append(almNote(T("Protocolos só rendem fora da vaga de protocolo. Na vaga de protocolo (buff do setor), aplicam o multiplicador ao setor inteiro.")));
+    } else {
+      body.append(almTable([T("Variante"), T("Compra"), T("Renda/s"), T("Tempo de montagem"), T("Chips/min"), T("Perk de companheiro")],
+        ALM_TIERS.map((t, i) => {
+          const r = st.r[i];
+          if (!r) return [tierTag(t), "—", "—", "—", "—", "—"];
+          return [tierTag(t), r[0], r[1] + (t > 7 && t < 8 ? "*" : ""), fmtTime(r[2]), String(r[4]), perkText(st.k, r[3])];
+        }), "alm-wide"));
+    }
+    body.append(almNote(T("* Valor estimado: vem da wiki da comunidade e ainda depende de confirmação no jogo. — sem dados ainda.")));
+    body.append(almNote(T("Renda da carta, sem bônus: buffs de setor, protocolos, Hive Mind e o bônus Flagelo somam por cima.")));
+  }, () => sh.classList.remove("wide"));
+}
+
+// ---------- Super Renascimento ----------
+function srbRows() {
+  const rows = []; let c = 11, cum = 0;
+  for (let n = 1; n <= MAXN; n++) {
+    cum += CRYSTALS[n - 1] || 0;
+    if (n > 12) c += n - 8;
+    if (n >= 12) rows.push({ n, c, cum, est: n > 40 });
+  }
+  return rows;
+}
+
 function buildAlm() {
   const root = $("alm-list"), nav = $("alm-nav");
-  const sec = (id, title, fill) => {
-    const d = el("details", "notes fold alm-sec"); d.id = "alm-" + id; d.open = true;
+  const secs = {};
+  const sec = (id, title, fill, onOpen, navLabel) => {
+    const d = el("details", "notes fold alm-sec"); d.id = "alm-" + id; d.open = false;
     const sum = el("summary"); sum.append(el("h2", "", title), foldBtn()); d.append(sum);
-    const body = el("div", "alm-body"); fill(body); d.append(body);
-    root.append(d);
-    const b = el("button", "btn mini", title); b.type = "button";
-    b.addEventListener("click", () => { d.open = true; d.scrollIntoView({ block: "start" }); });
+    const body = el("div", "alm-body"); d.append(body);
+    let built = false;
+    const build = () => { if (built) return; built = true; fill(body); };
+    d.addEventListener("toggle", () => { if (d.open) { build(); if (onOpen) onOpen(); } });
+    root.append(d); secs[id] = { d, build };
+    const b = el("button", "btn mini", navLabel || title); b.type = "button";
+    b.addEventListener("click", () => { d.open = true; build(); d.scrollIntoView({ block: "start" }); });
     nav.append(b);
   };
-  // 1. Variantes
+  const openSec = (id, subId) => {
+    const s = secs[id]; s.d.open = true; s.build();
+    const t = subId ? $(subId) : s.d; if (t) t.scrollIntoView({ block: "start" });
+  };
+
+  // 1. Guia
+  sec("guia", T("Guia: como chegar mais rápido ao Super Renascimento"), b => {
+    b.append(almNote(T("Cada Super Renascimento (SRB) dá Cristais Nova e um multiplicador permanente de créditos e de XP. Esses multiplicadores se somam a cada SRB e deixam a corrida seguinte mais rápida. Durante a corrida, cada renascimento também soma um bônus de créditos e de XP, que zera no SRB.")));
+    b.append(almNote(T("O multiplicador que aparece no jogo, abaixo dos créditos, junta tudo: os SRBs, a melhoria Créditos da Nova Shop e os renascimentos da corrida atual. O de XP aparece abaixo do personagem.")));
+    b.append(almList([
+      [T("SRB cedo demais rende pouco."), T("No nível 12, o SRB dá 11 cristais e +22% de créditos. No nível 20, dá 79 cristais e +158%.")],
+      [T("SRB tarde demais faz perder tempo."), T("Cada renascimento custa cerca de 1,5× o anterior, mas o bônus cresce bem mais devagar.")],
+      [T("O ponto ideal sobe com o tempo."), T("Quanto mais SRBs e níveis de Créditos você tem, mais alto vale a pena subir antes do próximo SRB.")],
+    ]));
+    b.append(almH(T("Quando dar o Super Renascimento: a regra do ritmo")), almNote(T("Pense em cristais por hora:")));
+    b.append(almList([
+      T("Some o que a corrida já garantiu: os cristais do SRB no nível em que você está mais os Cristais Nova que os renascimentos a partir do 20 já deram. Esses cristais se repetem em toda corrida."),
+      T("Divida pelas horas desde o último SRB. Essa é a sua média."),
+      T("Veja quanto o próximo renascimento rende: os cristais a mais no SRB mais os cristais do próprio renascimento. Divida pelo tempo que você estima levar até ele."),
+      T("Continue enquanto o próximo renascimento render mais por hora que a sua média. Faça o SRB quando render menos."),
+    ], true));
+    b.append(el("p", "alm-callout", T("Exemplo: no nível 30, a corrida já garantiu 749 cristais (254 do SRB + 495 dos renascimentos) em 10 horas, uma média de 75 por hora. O renascimento 31 rende +23 no SRB e +140 dele mesmo, 163 no total. Se ele levar menos de cerca de 2 horas (163 ÷ 75), vale subir. Se levar mais, faça o SRB.")));
+    b.append(almList([[T("Eventos de créditos:"), T("quando um evento aumenta o multiplicador de créditos, a corrida pode levar metade do tempo. É a melhor hora para subir alguns níveis além da sua meta.")]]));
+    b.append(almH(T("Metas por fase")), almNote(T("As fases seguem o número de SRBs já feitos e o nível da melhoria Créditos na Nova Shop. Os limites são uma referência, não uma regra.")));
+    b.append(almTable([T("Fase"), T("SRBs feitos"), T("Meta da corrida"), T("Por quê")], [
+      [T("1. Primeiro SRB"), "0", T("Renascimento 20 (até 22 se ainda estiver rápido)"), T("Até o 20 os custos são baixos. O SRB salta de 11 para 79 cristais, e o renascimento 20 já dá os primeiros Cristais Nova.")],
+      [T("2. Arrancada"), T("1 a 3"), T("25 a 30"), T("No 30 a corrida garante 749 cristais e +508% de créditos, quase 10× o que garante no 20.")],
+      [T("3. Meio do jogo"), T("4 a 7"), T("30 a 35"), T("A partir do 35, cada renascimento dá 300 cristais por conta própria.")],
+      [T("4. Avançado"), T("8 a 11"), T("35 a 40"), T("O 40 garante 3.504 cristais e +1058% de créditos.")],
+      [T("5. Topo"), T("12 ou mais"), T("40 a 45, e depois até 50"), T("Do 41 ao 50, cada renascimento dá de 350 a 500 cristais.")],
+    ], "alm-guide"));
+    b.append(el("p", "alm-callout", T("Referência real: com 14 SRBs, Créditos no nível 50, Chance de Crítico 20, Quantidade de Crítico 14, Multicríticos 3 e Valor da Sucata 25, uma corrida até o renascimento 42 leva no máximo 2 dias. Com evento de créditos, cerca de 1 dia.")));
+    b.append(almH(T("Onde gastar os Cristais Nova")), almNote(T("Ordem pensada para subir mais rápido. Cosméticos, impecáveis e conforto ficam por último.")));
+    b.append(almH(T("Fase 1 (primeiros ~80 cristais)"), "h4"), almList([
+      [T("Cristais Diários (30):"), T("se paga sozinho em poucos dias.")],
+      [T("Espaço de Saguão nv. 1 (1), Projeto (Sucata) nv. 1 (1) e Coletar Tudo nv. 1 (3):"), T("quase de graça.")],
+      [T("Créditos nv. 1 a 3 (2 + 6 + 10):"), T("+0,6x nos créditos por 18 cristais, enorme no começo.")],
+      [T("Chip de Aprimoramento (Sucata) nv. 1 e 2 (2 + 5), Domínio da Picareta nv. 1 (5) e Velocidade de Movimento nv. 1 a 3 (1 + 2 + 4)."), ""],
+      [T("Alerta de Droide pra Renascimento (10) e Vendedor de Projetos (10):"), T("poupam tempo em toda corrida.")],
+    ], true));
+    b.append(almH(T("Fase 2 (corridas de ~250 a ~750 cristais)"), "h4"), almList([
+      [T("Icônicos:"), T("voltam depois do SRB (recompra de 1M de créditos com o Loadlifter) e rendem uma porcentagem da renda base total, se estiverem trabalhando numa vaga da base. R2-D2 e C-3PO (200 cada) rendem +25% cada; BB-8 (100) dobra os chips; os demais (100 cada) rendem +15% cada.")],
+      [T("Créditos:"), T("continue subindo sempre que puder. É a melhoria que mais encurta as corridas.")],
+      [T("Bônus de Venda de Crédito (25, 40, 55):"), T("barato. Vender o que o caminho não pede mais vira créditos para subir.")],
+      [T("Velocidade de Criação nv. 1 a 3 (18, 33, 48) e Armazenamento de Projetos nv. 1 e 2 (10, 75)."), ""],
+      [T("Estação de Chips de Aprimoramento nv. 1 (120), Dobro de Tarefas Diárias (75), Supercaixotes (10, 25, 50) e Coletar Tudo nv. 2 (25)."), ""],
+      [T("Chance de Crítico nos primeiros níveis (60, 90) e Valor da Sucata."), ""],
+    ], true));
+    b.append(almH(T("Fase 3 (corridas de ~1.000 a ~3.500 cristais)"), "h4"), almList([
+      T("Tanque de Fusão (300 + 300) e Classes de Fusão (500)."),
+      T("Espaço de Mascote (250), Multicríticos (400…), Quantidade de Crítico e Bônus de Venda de Chip."),
+      T("Mais níveis de Créditos, Saguão, Armazenamento de Projetos, Velocidade de Criação e Valor da Sucata."),
+    ]));
+    b.append(almH(T("Fase 4 em diante"), "h4"), almList([
+      T("Estação de Chips nv. 2 (1.200), Venda de Droides de Kyber (1.000), Holograma de Huyang (1.500), Capacidade de Chip de Aprimoramento e as melhorias do Eco (Chance, Quantidade e Carregamento do Golpe de Eco)."),
+      [T("Por último:"), T("os roladores automáticos e o Chip Off-line (5.000 cada), o Amuleto Impecável (500, que ajuda o Droidex mas não acelera a subida), Notificações do Droidex, Monitoramento de Variante e os cosméticos.")],
+      [T("Impulsos do lobby:"), T("guarde para a reta final antes do SRB, quando cada renascimento é mais caro.")],
+    ]));
+    b.append(almH(T("Onde colocar os icônicos e o Scourge Prime")), almList([
+      [T("Icônicos só rendem trabalhando numa vaga da base."), T("Nas vagas de protocolo (buff do setor), não rendem: aplicam um multiplicador ao setor inteiro.")],
+      [T("Scourge Prime"), T("no buff do setor dos Operários.")],
+      [T("C-3PO"), T("no buff do setor dos Astromecânicos.")],
+      [T("Os demais icônicos"), T("nas vagas do setor dos Astromecânicos, enquanto couberem.")],
+      [T("Nas vagas de missão da nave,"), T("não coloque icônicos de Batalha nem de Operários, para a missão não demorar.")],
+    ]));
+    b.append(almNote(T("Por quê: os icônicos não recebem o bônus Hive do Scourge Prime. Por isso o Scourge Prime fica num setor sem icônicos, e os icônicos se concentram num setor só. Se o jogo mudar isso, volte cada icônico para o setor da sua função.")));
+    b.append(almH(T("Em cada corrida")), almList([
+      [T("Siga o caminho na aba Renascimentos."), T("Guarde só o que ainda será pedido; o que aparece com VND pode ser vendido.")],
+      [T("Gaste chips só em droids que voltam a ser pedidos"), T("em variantes altas. O Plano de chips, na aba Renascimentos, mostra quais são.")],
+      [T("Use fusões"), T("para cobrir pedidos. Uma fusão conta para os pedidos dos ingredientes dela.")],
+      [T("Às sextas, entregue Flagelos no Scourgedex."), T("O prestígio dá 500 cristais e +1 Hive Mind permanente.")],
+      [T("Faça as tarefas diárias"), T("(com o Dobro de Tarefas, elas valem duas vezes).")],
+      [T("Antes do SRB,"), T("confira na tabela do Super Renascimento quanto falta para o próximo salto de cristais.")],
+    ]));
+    const go = el("button", "btn mini", T("Ver a tabela do Super Renascimento")); go.type = "button";
+    go.addEventListener("click", () => openSec("srb"));
+    b.append(go);
+  }, null, T("Guia"));
+
+  // 2. Custo e renda por droid
+  sec("custo", T("Custo e renda por droid"), b => {
+    b.append(almNote(T("* Valor estimado: os valores dos Kyber coloridos vêm da wiki da comunidade e ainda dependem de confirmação no jogo. — sem dados ainda.")));
+    const p = el("p", "alm-note"); p.append(confirmTag(), document.createTextNode(" " + T("O droid ainda não tem números publicados na wiki da comunidade.")));
+    b.append(p);
+    b.append(almNote(T("A renda é a da carta, sem bônus: buffs de setor, protocolos, Hive Mind e o bônus Flagelo somam por cima. Toque num droid para ver as variantes.")));
+    const q = el("input"); q.type = "search"; q.placeholder = T("Buscar droid"); q.setAttribute("aria-label", T("Buscar droid")); q.className = "alm-q";
+    const grid = el("div", "alm-grid");
+    const list = CATALOG.slice().sort((a, c) => dexPos(a.name) - dexPos(c.name));
+    const cards = list.map(d => { const c = almDroidCard(d); c.dataset.q = d.name.toLowerCase(); grid.append(c); return c; });
+    q.addEventListener("input", () => { const v = q.value.trim().toLowerCase(); cards.forEach(c => { c.hidden = !!v && !c.dataset.q.includes(v); }); });
+    b.append(q, grid);
+  });
+
+  // 3. Variantes
   sec("variantes", T("Variantes"), b => {
     const chipsHow = T("Projeto, fusão ou chips");
     const how = t => t === FLAGELO ? T("Projeto Flagelo (esteira às sextas e caixas do Scourge) ou fusão; não sobe com chips") : chipsHow;
@@ -6740,40 +7329,75 @@ function buildAlm() {
     b.append(almNote(T("Uma variante maior cumpre qualquer pedido menor. Nos pedidos de Kyber, vale a cor pedida ou superior, na ordem Verde, Azul, Roxo e Amarelo. O Flagelo vale só até Kyber Verde, e o Kyber Amarelo vale para todos.")));
     b.append(almNote(T("Nenhuma variante é exclusiva dos chips: todas também saem de projetos e de fusões. O Kyber sai inativo e só conta depois de ativado no Huyang, com Cristais Kyber (1, 2, 4, 7 ou 10, da raridade Comum à Mítica). A cor é sorteada: são até 15 tentativas, e se o Amarelo não vier até a 14ª, a 15ª garante o Amarelo.")));
   });
-  // 2. Chips por passo
+
+  // 4. Chips por passo (com as fusões)
   sec("chips", T("Chips por passo"), b => {
     const steps = [0, 1, 2, 3, 4, 5, 6].map(i => tierName(i) + " → " + (i === 6 ? "Kyber" : tierName(i + 1)));
+    const total = r => CHIPS[r].reduce((a, x) => a + x, 0);
     b.append(almTable([T("Raridade")].concat(steps, [T("Total até Kyber")]),
-      CHIPS.map((row, r) => [RARITY_NAMES[r]].concat(row.map(fmtInt), [fmtInt(row.reduce((a, x) => a + x, 0))])), "alm-wide"));
+      CHIPS.map((row, r) => [RARITY_NAMES[r]].concat(row.map(fmtInt), [fmtInt(total(r))])), "alm-wide"));
     b.append(almNote(T("Existe um tipo só de chip; o preço de cada passo depende da raridade do droid. O último passo (Estelar → Kyber) é valor estimado.")));
-    const fh = el("h3", "alm-sub", T("Droids de fusão")); fh.append(el("span", "soon", T("Em breve")));
-    b.append(fh, almNote(T("Desde a v1.41.0, os droids de fusão também sobem com chips, na Estação de Chips de Aprimoramento e no Lucky Pit. A tabela de custos das fusões será adicionada numa próxima atualização, assim que os valores forem conferidos.")));
+    const fh = almH(T("Droids de fusão")); fh.id = "alm-fus-chips"; b.append(fh);
+    b.append(almNote(T("Desde a v1.41.0, os droids de fusão também sobem com chips, na Estação de Chips de Aprimoramento e no Lucky Pit. O custo segue a raridade da fusão: uma fusão Mítica custa o mesmo que um Mítico comum, como na tabela acima.")));
+    const fus = FUSION_LIST.slice().sort((a, c) => a[1] - c[1] || dexPos(a[0]) - dexPos(c[0]));
+    b.append(almTable([T("Fusão"), T("Raridade"), T("Função"), T("Total até Kyber")], fus.map(([n, r, type]) => [n, RARITY_NAMES[r], typeName(type), fmtInt(total(r))]), "alm-narrow"));
   });
-  // 3. Renascimentos
+
+  // 5. Estação de Chips
+  sec("estacao", T("Estação de Chips"), b => {
+    const head = [T("Raridade")].concat([0, 1, 2, 3, 4, 5, 6].map(tierName), ["Kyber", tierName(FLAGELO)]);
+    b.append(almTable(head, ALM_CPM.map((row, r) => [RARITY_NAMES[r]].concat(row.map(String))), "alm-wide"));
+    b.append(almNote(T("Chips por minuto que um droid gera na Estação de Chips de Aprimoramento. O valor depende só da raridade e da variante; o Kyber rende o mesmo em qualquer cor.")));
+    b.append(almNote(T("A estação CH01 vem com a Estação de Chips de Aprimoramento nv. 1 da Nova Shop (120 cristais) e a CH02 com o nv. 2 (1.200). O BB-8 dobra os chips coletados.")));
+  });
+
+  // 6. Cristais Kyber
+  sec("kyber", T("Cristais Kyber"), b => {
+    b.append(almTable([T("Raridade"), T("Cristais para ativar")], RARITY_NAMES.map((n, r) => [n, String([1, 2, 4, 7, 10][r])]), "alm-narrow"));
+    b.append(almList([
+      [T("Ativação:"), T("o Kyber sai inativo (Kyber Base). Para ativar, fale com o Huyang, descendo a escada no prédio mais à esquerda da Cantina, ou compre o Holograma de Huyang na Nova Shop para tê-lo na base.")],
+      [T("Cor:"), T("é sorteada na ativação. São até 15 tentativas, e a 15ª garante o Amarelo se ele não vier antes.")],
+      [T("Como conseguir:"), T("missões de mundo (mais estrelas, mais cristais), missões da Cantina (droid mais raro, mais cristais), a melhoria Venda de Droides de Kyber da Nova Shop (vender um droid Kyber dá cristais) e o evento Mega Caixotes às quintas, com caixas grandes a cada 15 minutos.")],
+      [T("Atenção:"), T("os Cristais Kyber zeram no Super Renascimento. Gaste antes.")],
+    ]));
+  });
+
+  // 7. Renascimentos
   sec("renascimentos", T("Renascimentos: créditos e cristais"), b => {
     b.append(almTable([T("Nível"), T("Créditos"), T("Cristais Nova")], CREDITS.slice(0, MAXN).map((c, i) => [(i) + " → " + (i + 1), cr(c), CRYSTALS[i] ? "+" + CRYSTALS[i] : "—"]), "alm-narrow"));
     b.append(almNote(T("Os créditos e os cristais são iguais nos 6 caminhos; só mudam os droids pedidos. Cada renascimento pede três droids ativos na base, gasta os créditos e mantém os droids. O Super Renascimento libera a partir do nível 12 e leva ao próximo caminho. Os níveis 41 a 50 vieram com a v1.42.0.")));
   });
-  // 4. Icônicos
+
+  // 8. Super Renascimento
+  sec("srb", T("Super Renascimento"), b => {
+    b.append(almTable([T("Nível no SRB"), T("Cristais Nova"), T("Créditos"), "XP", T("Cristais dos renascimentos até o nível"), T("Total da corrida")],
+      srbRows().map(({ n, c, cum, est }) => { const s = est ? "*" : ""; return [String(n), fmtInt(c) + s, "+" + fmtInt(c * 2) + "%" + s, "+" + fmtInt(c * 10) + "%" + s, fmtInt(cum), fmtInt(c + cum) + s]; }), "alm-narrow"));
+    b.append(almNote(T("Os bônus de créditos e de XP do SRB são permanentes e se somam a cada SRB. Os Cristais Nova dos renascimentos, a partir do 20, se repetem em toda corrida.")));
+    b.append(almNote(T("* Valor estimado: a wiki da comunidade vai até o nível 40. Do 41 ao 50, segue o mesmo padrão (cada nível soma 1 cristal a mais que o anterior).")));
+  });
+
+  // 9. Icônicos
   sec("iconicos", T("Droides icônicos"), b => {
-    b.append(almTable([T("Icônico"), T("Função"), T("Efeito"), T("Preço na Nova Shop")], ICONIC.map(([n, type, fx]) => {
+    b.append(almTable([T("Icônico"), T("Função"), T("Efeito"), T("Renda"), T("Preço na Nova Shop")], ICONIC.map(([n, type, fx]) => {
       const it = NS_ITEMS.get(n), c = it ? it.costs[0] : null;
-      return [n, typeName(type), fx, c == null ? T("a confirmar") : fmtInt(c) + T(" cristais")];
+      return [n, typeName(type), fx, (ICONIC_PCT[n] || 15) + "%", c == null ? T("a confirmar") : fmtInt(c) + T(" cristais")];
     })));
+    b.append(almNote(T("A renda é uma porcentagem da renda base total e só vale com o icônico trabalhando numa vaga da base. Na vaga de protocolo (buff do setor), o C-3PO e o Scourge Prime aplicam ×1.20 ao setor.")));
     b.append(almNote(T("Icônicos existem só no Padrão e ficam fora do Scourgedex e dos impecáveis. O B1 Mercenary é recompensa do Calendário do Advento.")));
   });
-  // 5. Scourgedex
+
+  // 10. Scourgedex
   sec("scourgedex", "Scourgedex", b => {
     b.append(almTable([T("Marco"), T("Prêmio")], MARKS.map(([n, p]) => [n + "/101", p])));
-    const ul = el("ul");
-    [T("O Scourgedex pede a versão Flagelo dos 101 droids que não são icônicos. A entrega consome o droid."),
-     T("Prestígio: com o livro cheio, numa sexta-feira, fale com o Scourge. Dá +1 de Hive Mind permanente e 500 Cristais Nova e esvazia o livro. Os prêmios dos marcos só valem no primeiro prestígio."),
-     T("Sexta do Scourge: pelo horário da comunidade, de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado."),
-     T("Fusão em Flagelo: um ingrediente Flagelo e os outros dois em Kyber, em qualquer ordem, ou em Estelar com o Flagelo na primeira posição da esquerda. A fusão Flagelo preenche o espaço dela gastando um Flagelo só."),
-    ].forEach(t => ul.append(el("li", "", t)));
-    b.append(ul);
+    b.append(almList([
+      T("O Scourgedex pede a versão Flagelo dos 101 droids que não são icônicos. A entrega consome o droid."),
+      T("Prestígio: com o livro cheio, numa sexta-feira, fale com o Scourge. Dá +1 de Hive Mind permanente e 500 Cristais Nova e esvazia o livro. Os prêmios dos marcos só valem no primeiro prestígio."),
+      T("Sexta do Scourge: pelo horário da comunidade, de quinta 19h a sexta 19h no horário do Pacífico (sexta 03:00 a sábado 03:00 UTC). Valor estimado."),
+      T("Fusão em Flagelo: um ingrediente Flagelo e os outros dois em Kyber, em qualquer ordem, ou em Estelar com o Flagelo na primeira posição da esquerda. A fusão Flagelo preenche o espaço dela gastando um Flagelo só."),
+    ]));
   });
-  // 6. Base
+
+  // 11. Base
   sec("base", T("Vagas da base"), b => {
     const rows = [
       [T("Setor Operário"), "OP01–OP11", "11", T("Protocolos OPpc e OPbf; estações de chips CH01 e CH02 (Estação de Chips de Aprimoramento)")],
@@ -6787,8 +7411,13 @@ function buildAlm() {
     b.append(almTable([T("Área"), T("Vagas"), T("Iniciais"), T("Extras e Nova Shop")], rows));
     b.append(almNote(T("Cada setor de trabalho tem até 2 protocolos: um na bancada de criação (pc) e um que dá buff ao setor todo (bf). As siglas são as mesmas do Inventário.")));
   });
+
+  // Atalho para a parte das fusões dentro de Chips por passo.
+  const fb = el("button", "btn mini", T("Chips das fusões")); fb.type = "button";
+  fb.addEventListener("click", () => openSec("chips", "alm-fus-chips"));
+  nav.insertBefore(fb, nav.children[4]);
   // Próximos temas: só o atalho, com o adesivo Em breve.
-  [T("Custo e renda por droid"), T("Estação de Chips"), T("Chance de impecável"), T("Cristais Kyber"), T("Super Renascimento"), T("Traits"), T("Troca de droids"), T("Picareta"), T("Chips das fusões")].forEach(name => {
+  [T("Chance de impecável"), T("Traits"), T("Troca de droids"), T("Picareta")].forEach(name => {
     const b = el("button", "btn mini alm-soon", name); b.type = "button"; b.disabled = true;
     b.title = T("Em breve no Almanaque"); b.append(el("span", "soon", T("Em breve")));
     nav.append(b);
@@ -6796,9 +7425,8 @@ function buildAlm() {
   const src = el("p", "alm-note alm-src");
   src.append(T("Fontes: o próprio jogo, as notas de atualização da ilha e a "));
   const a = el("a", "", T("wiki da comunidade")); a.href = "https://star-wars-droid-tycoon.fandom.com/wiki/Star_Wars:_Droid_Tycoon_Wiki"; a.target = "_blank"; a.rel = "noopener";
-  src.append(a, T(", conferidas em 07/12/2026."));
+  src.append(a, T(", conferidas em 09/12/2026."));
   root.append(src);
-
 }
 
 /* ================= Novidades da versão ================= */
@@ -6806,13 +7434,13 @@ function buildAlm() {
 // A cada versão: troque NEWS.v e os itens. O adesivo NOVO some da aba depois de aberta;
 // nas partes que mudaram, ele fica até a próxima versão. O card do Início some ao dispensar.
 const NEWS = {
-  v: "0.8",
+  v: "0.9",
   items: [
-    { tab: "fla", text: T("Controle Flagelo: um toque marca entregue, Fusões Flagelo com caixas de Flagelo, Estelar e Kyber, e exibição em lista ou grade.") },
-    { tab: "alm", text: T("Almanaque: as regras e tabelas do jogo em seis temas, com novos temas a caminho.") },
-    { tab: "home", text: T("Início: card Apoie o criador, com o código e o botão de copiar.") },
+    { tab: "alm", text: T("Almanaque: Guia para chegar mais rápido ao Super Renascimento, custo e renda de cada droid e as seções Chips das fusões, Estação de Chips, Cristais Kyber e Super Renascimento.") },
+    { tab: "home", text: T("Abas preferidas: escolha quais abas ficam na barra e em que ordem, em Mais › Personalizar abas. Início é sempre a primeira.") },
+    { tab: "home", text: T("No Site, a barra de abas fica presa no topo ao rolar a página.") },
   ],
-  marks: ["#pane-fla h1", "#fz-fold > summary h2", "#pane-alm h1", "#hc-support .hc-eye"],
+  marks: ["#pane-alm h1", "#alm-guia > summary h2", "#alm-custo > summary h2"],
 };
 const NEWS_TABS = [...new Set(NEWS.items.map(i => i.tab))].filter(t => t !== "home");
 const newTag = () => { const s = el("span", "new-tag", T("Novo")); s.title = T("Novidade desta versão"); return s; };
@@ -6852,6 +7480,94 @@ function updateNewsCard() {
 }
 $("hc-news-close").addEventListener("click", () => { prefs.newsCard = NEWS.v; prefs.touched = true; savePrefs(); updateNewsCard(); });
 
+/* ================= Abas preferidas ================= */
+// Início é sempre a primeira. Depois vêm as preferidas, na ordem escolhida: o App mostra 3 e o Site até 6.
+// As que não cabem abrem o menu Mais, seguidas das outras abas; as "Em breve" ficam sempre no fim.
+const FAV_DEFAULT = ["inv", "ren", "fla"];
+const FAV_FIT = () => APP ? 3 : 6;
+const favOk = t => TABS.includes(t) && t !== "home" && !SOON.has(t);
+function favList() { return (prefs.favTabs || FAV_DEFAULT).filter(favOk); }
+function applyTabs() {
+  const fav = favList(), n = FAV_FIT();
+  MAIN_TABS = ["home"].concat(fav.slice(0, n));
+  const rest = TABS.filter(t => t !== "home" && !fav.includes(t));
+  MORE_TABS = fav.slice(n).concat(rest.filter(t => !SOON.has(t)), rest.filter(t => SOON.has(t)));
+  const box = $("tabs");
+  for (const t of TABS) $("tab-" + t).hidden = !MAIN_TABS.includes(t);
+  for (const t of MAIN_TABS) box.insertBefore($("tab-" + t), $("tab-more"));
+  box.style.setProperty("--ntabs", MAIN_TABS.length + 1);
+}
+function refreshTabs() {
+  applyTabs(); showTab(curTab); markLast(); markNews(); updateTabCounts();
+}
+function setFavs(list) {
+  prefs.favTabs = list.join() === FAV_DEFAULT.join() ? null : list;
+  prefs.touched = true; savePrefs(); refreshTabs();
+}
+function openTabPrefs() {
+  openSheet(T("Personalizar abas"), body => {
+    const draw = () => {
+      body.textContent = "";
+      body.append(el("p", "alm-note", T("Marque com a estrela as abas que você mais usa e ajuste a ordem com as setas. Início é sempre a primeira. No App, a barra mostra Início e as 3 primeiras; no Site, Início e até 6. As outras ficam em Mais.")));
+      const fav = favList();
+      const row = (t, on, i) => {
+        const r = el("div", "fav-row" + (on ? " on" : ""));
+        const star = el("button", "icon-btn fav-star", on ? "★" : "☆"); star.type = "button";
+        star.setAttribute("aria-pressed", String(on));
+        star.setAttribute("aria-label", (on ? T("Tirar das preferidas: ") : T("Marcar como preferida: ")) + TAB_NAME[t]);
+        star.addEventListener("click", () => { setFavs(on ? fav.filter(x => x !== t) : fav.concat(t)); draw(); });
+        r.append(star, el("span", "grow", TAB_NAME[t]));
+        if (on) {
+          const fits = i < FAV_FIT();
+          r.append(el("span", "fav-where", fits ? T("Na barra") : T("Em Mais")));
+          const mv = (d, label, sym) => {
+            const b = el("button", "icon-btn", sym); b.type = "button"; b.setAttribute("aria-label", label + ": " + TAB_NAME[t]);
+            const j = i + d; b.disabled = j < 0 || j >= fav.length;
+            b.addEventListener("click", () => { const l = fav.slice(); [l[i], l[j]] = [l[j], l[i]]; setFavs(l); draw(); });
+            return b;
+          };
+          r.append(mv(-1, T("Subir"), "↑"), mv(1, T("Descer"), "↓"));
+        }
+        return r;
+      };
+      const home = el("div", "fav-row on fixed");
+      home.append(el("span", "fav-pin", "📌"), el("span", "grow", TAB_NAME.home), el("span", "fav-where", T("Sempre a primeira")));
+      body.append(home);
+      fav.forEach((t, i) => body.append(row(t, true, i)));
+      const others = TABS.filter(t => favOk(t) && !fav.includes(t));
+      if (others.length) body.append(el("h3", "fav-h", T("Outras abas")));
+      others.forEach(t => body.append(row(t, false)));
+      for (const t of TABS.filter(t => SOON.has(t))) {
+        const r = el("div", "fav-row soon-row"); r.append(el("span", "fav-pin", "·"), el("span", "grow", TAB_NAME[t]), el("span", "soon", T("Em breve")));
+        body.append(r);
+      }
+      const reset = el("button", "btn mini", T("Voltar ao padrão")); reset.type = "button";
+      reset.disabled = !prefs.favTabs;
+      reset.addEventListener("click", () => { setFavs(FAV_DEFAULT.slice()); draw(); });
+      body.append(reset);
+    };
+    draw();
+  });
+}
+
+/* ---------- Barra de abas presa no topo (Site) ---------- */
+(() => {
+  const bar = $("tabnav"), mark = el("div", "tabs-mark"); mark.setAttribute("aria-hidden", "true");
+  bar.before(mark);
+  const root = document.documentElement;
+  const setH = () => root.style.setProperty("--navh", (APP ? 0 : bar.offsetHeight) + "px");
+  new IntersectionObserver(([e]) => { root.classList.toggle("tabs-stuck", !e.isIntersecting && e.boundingClientRect.top < 0); setH(); }).observe(mark);
+  if (window.ResizeObserver) new ResizeObserver(setH).observe(bar);
+  setH();
+})();
+// Barra com rolagem lateral (Site em tela estreita): mantém a aba aberta à vista.
+function keepTabVisible() {
+  const box = $("tabs"); if (APP || box.scrollWidth <= box.clientWidth) return;
+  const b = $("tab-" + (MAIN_TABS.includes(curTab) ? curTab : "more"));
+  const l = b.offsetLeft - box.offsetLeft, r = l + b.offsetWidth;
+  if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollLeft = Math.max(0, l - 12);
+}
+
 /* ================= Conexão com a conta ================= */
 async function connect() {
   try { await connectAccount(); } finally { conn.done = true; tryMigrate(); }
@@ -6873,7 +7589,7 @@ async function connectAccount() {
         if (CYCLES[p.cycle]) prefs.cycle = p.cycle;
         if (TABS.includes(p.tab)) { prefs.tab = p.tab; LAST_TAB = p.tab; markLast(); }
         if (typeof p.planOpen === "boolean") prefs.planOpen = p.planOpen;
-        readPrefs(p, prefs); applyFolds();
+        readPrefs(p, prefs); applyFolds(); refreshTabs();
       }
     }
   } catch (e) { /* segue com o que está no navegador */ }
@@ -6987,7 +7703,7 @@ $("copy-code").addEventListener("click", () => {
 /* ================= Versões ================= */
 // Versão da ilha (jogo) para a qual os dados estão atualizados, e versão desta ferramenta.
 const GAME_VERSION = "v1.42.0", GAME_DATE = "04/12/2026";
-const SITE_VERSION = IN_CLAUDE ? T("Pré v0.8 Beta") : "v0.8 Beta";
+const SITE_VERSION = IN_CLAUDE ? T("Pré v0.9 Beta") : "v0.9 Beta";
 
 /* ---------- Seletor de idioma ---------- */
 async function setLang(v) {
@@ -7010,7 +7726,7 @@ function applyMode() {
 onSeg("viewmode", v => {
   const was = APP; APP = v === "app";
   try { localStorage.setItem("cdt-mode", v); } catch (e) { /* sem armazenamento */ }
-  applyMode();
+  applyMode(); refreshTabs();
   if (APP && !was) {
     for (const id of ["sell-fold", "fusren-fold", "ren-mine", "chip-plan"]) $(id).open = false;
     if (view.mode === "all") { view.mode = "next"; view.focus = null; setSeg("f-view", "next"); }
@@ -7082,7 +7798,7 @@ applyFolds();
 renderTabs(); renderCycleInfo(); render();
 updateInv(); updateFus(); updateFla(); updateImp(); updateStk(); updateBackupInfo();
 updateEvt(); updateSexta(); updateNs();
-showTab(hashTab() || "home"); markLast(); markNews(); updateTabCounts();
+applyTabs(); showTab(hashTab() || "home"); markLast(); markNews(); updateTabCounts();
 tryMigrate();
 connect();
 </script>
