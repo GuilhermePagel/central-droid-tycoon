@@ -306,6 +306,46 @@ details.fold-tier > summary .fold-btn, details.fold-tier > summary .only { font:
 .sell-item.gone .dname { text-decoration: line-through; }
 
 .list { display: grid; gap: 14px; }
+
+/* Renascimentos simplificado (v0.9.1) */
+.slist { display: grid; gap: 10px; }
+.slist[hidden] { display: none; }
+.rs-row { display: grid; grid-template-columns: 58px repeat(3, minmax(0, 1fr)) 44px; gap: 8px; align-items: stretch; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 10px 10px; scroll-margin-top: calc(var(--navh, 0px) + 12px); }
+.rs-row.now { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.rs-lv { display: grid; align-content: center; justify-items: center; gap: 3px; text-align: center; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; }
+button.rs-lv { cursor: pointer; }
+.rs-lv b { font: 700 17px/1 var(--mono); }
+.rs-lv span { font-size: 12.5px; color: var(--muted); }
+.rs-card { position: relative; display: grid; gap: 5px; align-content: center; min-width: 0; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 8px 10px; color: var(--ink); cursor: pointer; font: inherit; }
+.rs-card:hover { border-color: var(--accent); }
+.rs-card.have { border: 1.5px solid var(--ok); background: var(--ok-bg); }
+.rs-nm { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.rs-name { font: 600 14px/1.25 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rs-card.have .rs-name::before { content: "✓ "; color: var(--ok); }
+.rs-nm .fz-ico { margin-left: 0; width: 16px; height: 16px; flex: none; }
+.rs-rar { font-size: 11px; font-weight: 600; white-space: nowrap; flex: none; }
+.rs-var { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rs-vt { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; font-size: 12.5px; color: var(--muted); }
+.rs-vt::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.rs-vt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rs-stk { flex: none; font: 700 11px/1.25 var(--mono); padding: 1px 6px; border-radius: 999px; border: 1.5px solid var(--dot); color: color-mix(in srgb, var(--dot) 72%, var(--ink)); background: color-mix(in srgb, var(--dot) 16%, var(--panel)); white-space: nowrap; }
+.rs-stk.t3, .rs-max.t3 { border-color: #9a55d0; background: var(--panel); color: #9a55d0; }
+.rs-stk.vnd { border: 1.5px dashed var(--muted); color: var(--muted); background: transparent; }
+.rs-max { position: absolute; top: -10px; left: 10px; max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 999px; border: 1px solid var(--dot); background: var(--panel); color: color-mix(in srgb, var(--dot) 72%, var(--ink)); }
+.rs-go { width: 40px; height: 40px; align-self: center; justify-self: center; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--muted); font-size: 18px; font-weight: 700; cursor: pointer; padding: 0; }
+.rs-go:hover { border-color: var(--ok); color: var(--ok); }
+.rs-go.all { border-color: var(--ok); color: var(--ok); background: var(--ok-bg); }
+.rs-go.on { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+.rs-done { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; border: 1px dashed var(--line); border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; text-align: left; scroll-margin-top: calc(var(--navh, 0px) + 12px); }
+.rs-done b { font-family: var(--mono); color: var(--ink); }
+.rs-done small { margin-left: auto; font-size: 12px; }
+.rs-ok { color: var(--ok); font-weight: 700; }
+@media (max-width: 600px) {
+  .rs-row { grid-template-columns: minmax(0, 1fr) 44px; row-gap: 14px; }
+  .rs-lv { grid-column: 1; grid-row: 1; display: flex; align-items: baseline; justify-content: flex-start; gap: 10px; }
+  .rs-go { grid-column: 2; grid-row: 1; }
+  .rs-card { grid-column: 1 / -1; }
+}
 .card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 12px; scroll-margin-top: 70px; min-width: 0; }
 .card.now { border-top-color: var(--accent); }
 .card.ready { border-top-color: var(--ok); }
@@ -501,6 +541,16 @@ p.empty { display: flex; align-items: center; gap: 12px; }
 .mine-head { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .mine-ctl { display: flex; flex-wrap: wrap; gap: 6px; }
 .mine-row .status { margin-top: 0; }
+.mine-row[hidden] { display: none; }
+.mine-seg { margin: 4px 0 10px; }
+.mine-seg button { min-height: 34px; font-size: 13px; }
+.rs-fus { grid-column: 2 / 5; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); padding-top: 7px; border-top: 1px dashed var(--line); }
+.rs-fp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 5px; min-width: 0; }
+.rs-fp b { color: var(--ink); font: 600 12.5px var(--mono); }
+.rs-fp .fz-ico { margin: 0; width: 16px; height: 16px; flex: none; }
+.rs-fp .on { color: var(--ok); font-weight: 600; }
+.rs-fl { font-weight: 600; }
+@media (max-width: 600px) { .rs-fus { grid-column: 1 / -1; } }
 details.notes { display: block; }
 details.notes > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; }
 details.notes > summary::-webkit-details-marker { display: none; }
@@ -809,6 +859,8 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
 /* Super Renascimento e sexta do Scourge */
 .sr-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--gold); border-radius: 12px; }
 .sexta { padding: 8px 12px; border: 1px dashed var(--scourge); border-radius: 12px; font-size: 14px; color: var(--muted); }
+.fla-print { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font-size: 13.5px; color: var(--muted); }
+.fla-print a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .sexta.on { border-style: solid; background: var(--scourge-bg); color: var(--scourge); font-weight: 700; }
 
 /* Eventos */
@@ -1183,6 +1235,13 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
       <summary><span class="fold-sum"><h2>Meus droids neste caminho</h2><span id="mine-sum"></span></span><span class="fold-btn" aria-hidden="true"><span class="when-closed">Mostrar</span><span class="when-open">Recolher</span></span></summary>
       <div class="fold-body"><button type="button" class="sheet-x" aria-label="Fechar">×</button>
         <p>A variante e o local de cada droid pedido neste caminho, lidos do Inventário. Mudar aqui muda o inventário.</p>
+        <div class="seg mine-seg" id="mine-f" role="group" aria-label="Filtrar por marco">
+          <button type="button" data-v="all" aria-pressed="true">Todos</button>
+          <button type="button" data-v="f12" aria-pressed="false">12 primeiros droids</button>
+          <button type="button" data-v="r12" aria-pressed="false">Até o renascimento 12</button>
+          <button type="button" data-v="r30" aria-pressed="false">Até o renascimento 30</button>
+          <button type="button" data-v="r40" aria-pressed="false">Até o renascimento 40</button>
+        </div>
         <div class="mine-list" id="mine-list"></div>
       </div>
     </details>
@@ -1218,6 +1277,10 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
     </details>
 
     <div class="tools">
+      <div class="seg" id="ren-mode" role="group" aria-label="Forma de ver os renascimentos">
+        <button type="button" data-v="simple" aria-pressed="true">Simplificado</button>
+        <button type="button" data-v="full" aria-pressed="false">Completo</button>
+      </div>
       <input type="search" id="q" placeholder="Buscar droid, como R7" aria-label="Buscar droid nos renascimentos">
       <div class="seg" id="f-view" role="group" aria-label="Quais renascimentos mostrar">
         <button type="button" data-v="all" aria-pressed="true">Todos</button>
@@ -1237,6 +1300,7 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
     <p class="hidden-note" id="hidden-note" hidden></p>
     <nav class="focus-nav" id="focus-nav" hidden><button type="button" class="btn" id="fx-prev">‹ Anterior</button><b id="fx-label"></b><button type="button" class="btn" id="fx-next">Seguinte ›</button></nav>
     <div class="list" id="list"></div>
+    <div class="slist" id="slist" hidden></div>
     <p class="empty" id="empty" hidden><img class="mascot" data-mascot="risada" alt="">Nenhum renascimento para mostrar. Desmarque "Ocultar concluídos", limpe a busca ou escolha "Todos".</p>
 
     <section class="friend" aria-labelledby="friend-title">
@@ -1308,6 +1372,7 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
       </div>
       <p class="cele" id="fla-cele" hidden><img class="mascot" data-mascot="mindblown" alt=""><span>Livro completo: prestigie nesta sexta.</span></p>
       <p class="sexta" id="fla-sexta"></p>
+      <p class="fla-print"><a class="btn mini" href="https://guilhermepagel.github.io/central-droid-tycoon/scourgedex-entregas.pdf" target="_blank" rel="noopener" download>Baixar folha para imprimir (PDF)</a><span>5 páginas com 16 colunas, uma por prestígio, para marcar as entregas à mão.</span></p>
     </header>
 
     <section class="block" aria-labelledby="marks-title">
@@ -1659,7 +1724,7 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
   <footer class="site-foot">
     <p class="support foot-support"><span>Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.</span><button type="button" class="icon-btn copy-creator" aria-label="Copiar o código themasterdjinn" title="Copiar o código themasterdjinn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></p>
     <span id="privacy">Suas marcações são privadas: só a sua conta vê.</span>
-    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.9 Beta</span></span>
+    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.9.1 Beta</span></span>
   </footer>
 </div>
 
@@ -2595,6 +2660,8 @@ const I18N = {
 "Próximo: ": "Next: ",
 "Todos alcançados": "All reached",
 "Apoie o criador": "Support the creator",
+"Baixar folha para imprimir (PDF)": "Download the print sheet (PDF, in Portuguese)",
+"5 páginas com 16 colunas, uma por prestígio, para marcar as entregas à mão.": "5 pages with 16 columns, one per prestige, to tick off deliveries by hand.",
 "Considere ajudar o criador usando o código abaixo na Loja de Itens do Fortnite. Toque no botão ao lado do código para copiar.": "Consider supporting the creator with the code below in the Fortnite Item Shop. Tap the button next to the code to copy it.",
 "O Almanaque é a consulta rápida da Central: reúne as regras e as tabelas do jogo num lugar só. Os números são os mesmos que as outras abas usam nos cálculos. Toque num tema para ir direto a ele; os marcados como Em breve chegam nas próximas versões.": "The Almanac is the Hub's quick reference: it gathers the game's rules and tables in one place. The numbers are the same ones the other tabs use in their math. Tap a topic to jump straight to it; the ones marked Coming soon arrive in upcoming versions.",
 "Projeto, fusão ou chips": "Blueprint, fusion or chips",
@@ -2663,6 +2730,7 @@ const I18N = {
 "Novo": "New",
 "Novidade desta versão": "New in this version",
 "Novidades da v": "What's new in v",
+"Folha do Scourgedex para imprimir: baixe o PDF no Controle Flagelo, com 16 colunas para marcar as entregas de cada prestígio.": "Printable Scourgedex sheet: download the PDF in Scourge Tracker, with 16 columns to tick off the deliveries of each prestige.",
 "Novidades": "What's new",
 "Abrir ": "Open ",
 "Dispensar": "Dismiss",
@@ -2836,7 +2904,39 @@ const I18N = {
 "Descer": "Move down",
 "Sempre a primeira": "Always first",
 "Outras abas": "Other tabs",
-"Voltar ao padrão": "Reset to default"
+"Voltar ao padrão": "Reset to default",
+"Versão do site: Pré v0.9.1 Beta": "Site version: Pre v0.9.1 Beta",
+"Pré v0.9.1 Beta": "Pre v0.9.1 Beta",
+"Forma de ver os renascimentos": "How to view rebirths",
+"Simplificado": "Simple",
+"Completo": "Full",
+"VND": "SELL",
+"Nenhum renascimento seguinte até a sua meta pede este droid: pode vender depois deste.": "No later rebirth up to your goal asks for this droid: you can sell it after this one.",
+"Volta no renascimento ": "Comes back in rebirth ",
+"Variante mais alta pedida depois: ": "Highest variant asked later: ",
+" no renascimento ": " in rebirth ",
+"Pronto no Inventário": "Ready in the Inventory",
+"Marcado como tenho. Toque para desmarcar.": "Marked as owned. Tap to unmark.",
+"Toque para marcar que você tem este droid": "Tap to mark that you own this droid",
+"Renascimento concluído. Para mudar, desmarque a conclusão no botão ✓.": "Rebirth done. To change it, unmark it with the ✓ button.",
+"Já está no Inventário na variante pedida.": "It's already in the Inventory in the requested variant.",
+"toque para ver": "tap to view",
+"Desmarcar a conclusão do renascimento ": "Unmark rebirth ",
+"Concluir o renascimento ": "Complete rebirth ",
+"Concluído. Toque para desmarcar.": "Done. Tap to unmark.",
+"Concluir: marca os três droids como possuídos.": "Complete: marks all three droids as owned.",
+": tenho": ": owned",
+": não tenho": ": not owned",
+"Renascimentos simplificado: uma linha por nível, com os créditos, a variante pedida, a raridade e um adesivo que diz se o droid pode ser vendido ou em que nível volta. Toque no droid para marcar que tem e no ✓ para concluir o nível.": "Simple rebirths view: one row per level, with the credits, the requested variant, the rarity and a sticker that says whether the droid can be sold or in which level it comes back. Tap a droid to mark it as owned and ✓ to complete the level.",
+"Filtrar por marco": "Filter by milestone",
+"12 primeiros droids": "First 12 droids",
+"Até o renascimento 12": "Up to rebirth 12",
+"Até o renascimento 30": "Up to rebirth 30",
+"Até o renascimento 40": "Up to rebirth 40",
+"Fusões que servem: ": "Fusions that work: ",
+"Fusão montada neste caminho": "Fusion built on this path",
+"Em cada renascimento, uma linha com a receita das fusões pedidas e as fusões que servem para os droids daquele nível.": "In each rebirth, a line with the recipe of the requested fusions and the fusions that work for the droids of that level.",
+"Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).": "My droids on this path: milestone filters (first 12 droids and up to rebirths 12, 30 and 40)."
 },
 "es": {
 "Versão da ilha no Fortnite para a qual os dados desta página estão atualizados": "Versión de la isla de Fortnite con la que están actualizados los datos de esta página",
@@ -3752,6 +3852,8 @@ const I18N = {
 "Próximo: ": "Próximo: ",
 "Todos alcançados": "Todos alcanzados",
 "Apoie o criador": "Apoya al creador",
+"Baixar folha para imprimir (PDF)": "Descargar hoja para imprimir (PDF, en portugués)",
+"5 páginas com 16 colunas, uma por prestígio, para marcar as entregas à mão.": "5 páginas con 16 columnas, una por prestigio, para marcar las entregas a mano.",
 "Considere ajudar o criador usando o código abaixo na Loja de Itens do Fortnite. Toque no botão ao lado do código para copiar.": "Considera apoyar al creador con el código de abajo en la Tienda de objetos de Fortnite. Toca el botón junto al código para copiarlo.",
 "O Almanaque é a consulta rápida da Central: reúne as regras e as tabelas do jogo num lugar só. Os números são os mesmos que as outras abas usam nos cálculos. Toque num tema para ir direto a ele; os marcados como Em breve chegam nas próximas versões.": "El Almanaque es la consulta rápida de la Central: reúne las reglas y las tablas del juego en un solo lugar. Los números son los mismos que las otras pestañas usan en sus cálculos. Toca un tema para ir directo a él; los marcados como Próximamente llegan en las próximas versiones.",
 "Projeto, fusão ou chips": "Plano, fusión o chips",
@@ -3820,6 +3922,7 @@ const I18N = {
 "Novo": "Nuevo",
 "Novidade desta versão": "Novedad de esta versión",
 "Novidades da v": "Novedades de la v",
+"Folha do Scourgedex para imprimir: baixe o PDF no Controle Flagelo, com 16 colunas para marcar as entregas de cada prestígio.": "Hoja del Scourgedex para imprimir: descarga el PDF en Control Scourge, con 16 columnas para marcar las entregas de cada prestigio.",
 "Novidades": "Novedades",
 "Abrir ": "Abrir ",
 "Dispensar": "Descartar",
@@ -3993,7 +4096,39 @@ const I18N = {
 "Descer": "Bajar",
 "Sempre a primeira": "Siempre la primera",
 "Outras abas": "Otras pestañas",
-"Voltar ao padrão": "Volver a lo predeterminado"
+"Voltar ao padrão": "Volver a lo predeterminado",
+"Versão do site: Pré v0.9.1 Beta": "Versión del sitio: Pre v0.9.1 Beta",
+"Pré v0.9.1 Beta": "Pre v0.9.1 Beta",
+"Forma de ver os renascimentos": "Forma de ver los renacimientos",
+"Simplificado": "Simplificado",
+"Completo": "Completo",
+"VND": "VENDE",
+"Nenhum renascimento seguinte até a sua meta pede este droid: pode vender depois deste.": "Ningún renacimiento siguiente hasta tu meta pide este droid: puedes venderlo después de este.",
+"Volta no renascimento ": "Vuelve en el renacimiento ",
+"Variante mais alta pedida depois: ": "Variante más alta pedida después: ",
+" no renascimento ": " en el renacimiento ",
+"Pronto no Inventário": "Listo en el Inventario",
+"Marcado como tenho. Toque para desmarcar.": "Marcado como lo tengo. Toca para desmarcar.",
+"Toque para marcar que você tem este droid": "Toca para marcar que tienes este droid",
+"Renascimento concluído. Para mudar, desmarque a conclusão no botão ✓.": "Renacimiento completado. Para cambiarlo, desmárcalo en el botón ✓.",
+"Já está no Inventário na variante pedida.": "Ya está en el Inventario en la variante pedida.",
+"toque para ver": "toca para ver",
+"Desmarcar a conclusão do renascimento ": "Desmarcar el renacimiento ",
+"Concluir o renascimento ": "Completar el renacimiento ",
+"Concluído. Toque para desmarcar.": "Completado. Toca para desmarcar.",
+"Concluir: marca os três droids como possuídos.": "Completar: marca los tres droids como obtenidos.",
+": tenho": ": lo tengo",
+": não tenho": ": no lo tengo",
+"Renascimentos simplificado: uma linha por nível, com os créditos, a variante pedida, a raridade e um adesivo que diz se o droid pode ser vendido ou em que nível volta. Toque no droid para marcar que tem e no ✓ para concluir o nível.": "Renacimientos simplificado: una fila por nivel, con los créditos, la variante pedida, la rareza y una etiqueta que dice si el droid se puede vender o en qué nivel vuelve. Toca el droid para marcar que lo tienes y ✓ para completar el nivel.",
+"Filtrar por marco": "Filtrar por hito",
+"12 primeiros droids": "12 primeros droids",
+"Até o renascimento 12": "Hasta el renacimiento 12",
+"Até o renascimento 30": "Hasta el renacimiento 30",
+"Até o renascimento 40": "Hasta el renacimiento 40",
+"Fusões que servem: ": "Fusiones que sirven: ",
+"Fusão montada neste caminho": "Fusión montada en este camino",
+"Em cada renascimento, uma linha com a receita das fusões pedidas e as fusões que servem para os droids daquele nível.": "En cada renacimiento, una línea con la receta de las fusiones pedidas y las fusiones que sirven para los droids de ese nivel.",
+"Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).": "Mis droids en este camino: filtros por hito (12 primeros droids y hasta los renacimientos 12, 30 y 40)."
 }
 };
 const LANGS = { pt: "pt-BR", en: "en-US", es: "es" };
@@ -4668,7 +4803,7 @@ const TAB_HASH = { home: "inicio", inv: "droidex", ren: "renascimentos", fla: "f
 const TAB_NAME = { home: T("Início"), inv: "Droidex", ren: T("Renascimentos"), fla: T("Controle Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora da base") };
 const TAB_SHORT = { home: T("Início"), inv: "Droidex", ren: T("Renascer"), fla: T("Flagelo"), stk: T("Inventário"), fus: T("Fusões"), imp: T("Impecáveis"), evt: T("Eventos"), alm: T("Almanaque"), shop: "Nova Shop", base: T("Minha Base"), calc: T("Calculadora") };
 const SOON = new Set(["base", "calc"]);
-const prefs = { cycle: 2, hideDone: false, tab: "", renFold: "all", flaView: "grid", planOpen: true, sellOpen: true, fusRenOpen: false, mineOpen: false, cpOpen: true, invClosed: [], flaClosed: [], flaCompact: false, newsSeen: {}, newsCard: "", favTabs: null, touched: false };
+const prefs = { cycle: 2, hideDone: false, tab: "", renFold: "all", flaView: "grid", planOpen: true, sellOpen: true, fusRenOpen: false, mineOpen: false, cpOpen: true, invClosed: [], flaClosed: [], flaCompact: false, newsSeen: {}, newsCard: "", favTabs: null, renSimple: true, mineF: "all", touched: false };
 const INV_KEYS = ["r0", "r1", "r2", "r3", "r4", "ic"], FLA_KEYS = ["p1", "p2", "p3", "p4", "p5"];
 function readPrefs(p, into) {
   if (typeof p.sellOpen === "boolean") into.sellOpen = p.sellOpen;
@@ -4685,8 +4820,10 @@ function readPrefs(p, into) {
   if (typeof p.newsCard === "string") into.newsCard = p.newsCard;
   if (Array.isArray(p.favTabs)) into.favTabs = [...new Set(p.favTabs.filter(t => typeof t === "string"))];
   else if (p.favTabs === null) into.favTabs = null;
+  if (typeof p.renSimple === "boolean") into.renSimple = p.renSimple;
+  if (["all", "f12", "r12", "r30", "r40"].includes(p.mineF)) into.mineF = p.mineF;
 }
-const prefsBody = () => ({ cycle: prefs.cycle, hideDone: prefs.hideDone, tab: prefs.tab, planOpen: prefs.planOpen, sellOpen: prefs.sellOpen, fusRenOpen: prefs.fusRenOpen, mineOpen: prefs.mineOpen, cpOpen: prefs.cpOpen, renFold: prefs.renFold, flaView: prefs.flaView, fzOpen: prefs.fzOpen, invClosed: prefs.invClosed, flaClosed: prefs.flaClosed, flaCompact: prefs.flaCompact, newsSeen: prefs.newsSeen, newsCard: prefs.newsCard, favTabs: prefs.favTabs });
+const prefsBody = () => ({ cycle: prefs.cycle, hideDone: prefs.hideDone, tab: prefs.tab, planOpen: prefs.planOpen, sellOpen: prefs.sellOpen, fusRenOpen: prefs.fusRenOpen, mineOpen: prefs.mineOpen, cpOpen: prefs.cpOpen, renFold: prefs.renFold, flaView: prefs.flaView, fzOpen: prefs.fzOpen, invClosed: prefs.invClosed, flaClosed: prefs.flaClosed, flaCompact: prefs.flaCompact, newsSeen: prefs.newsSeen, newsCard: prefs.newsCard, favTabs: prefs.favTabs, renSimple: prefs.renSimple, mineF: prefs.mineF });
 (() => { const p = readLS(PREF_KEY); if (!p) return; if (CYCLES[p.cycle]) prefs.cycle = p.cycle; prefs.hideDone = !!p.hideDone; if (TABS.includes(p.tab)) prefs.tab = p.tab; if (typeof p.planOpen === "boolean") prefs.planOpen = p.planOpen; readPrefs(p, prefs); })();
 let LAST_TAB = prefs.tab;   // aba usada por último na sessão anterior: ganha uma marca na barra
 function savePrefs() {
@@ -6230,13 +6367,13 @@ function renderFlaShots() {
 /* ================= Renascimentos ================= */
 // loc[droid]: 1 = projeto guardado; 3 = montado, em uso; 4 = montado, no saguão; 5 = montado, em bancada ou tanque.
 // fus[fusão]: raridade (índice de TIERS) da fusão montada neste ciclo.
-const blank = () => ({ have: {}, done: {}, sold: {}, held: {}, loc: {}, fus: {}, target: 50, tv: 2 });
+const blank = () => ({ have: {}, done: {}, got: {}, sold: {}, held: {}, loc: {}, fus: {}, target: 50, tv: 2 });
 function clean(o) {
   const t0 = Number(o && o.target), t = !(o && o.tv) && t0 === 40 ? 50 : t0;
   const loc = {}, fus = {};
   for (const [k, v] of Object.entries(rnObj(obj(o && o.loc)))) if (isLoc(v)) loc[k] = v;
   for (const [k, v] of Object.entries(rnObj(obj(o && o.fus)))) if (isRank(v) && FUSIONS.some(f => f.name === k)) fus[k] = v;
-  return { have: rnObj(obj(o && o.have)), done: obj(o && o.done), sold: rnObj(obj(o && o.sold)), held: rnObj(obj(o && o.held)), loc, fus, target: t >= 12 && t <= 50 ? t : 50, tv: 2 };
+  return { have: rnObj(obj(o && o.have)), done: obj(o && o.done), got: obj(o && o.got), sold: rnObj(obj(o && o.sold)), held: rnObj(obj(o && o.held)), loc, fus, target: t >= 12 && t <= 50 ? t : 50, tv: 2 };
 }
 // O "Você tem" e o local vêm do inventário (v0.5): vale a melhor cópia montada; sem nenhuma montada, o projeto.
 const locOf = droid => { const b = bestCopy(droid); return b ? SEC_LOC[b.sec] : 0; };
@@ -6371,6 +6508,7 @@ function markLabel(kind, key, val) {
   if (kind === "fus") return key + ": " + (val === null ? T("não montada") : tierName(val));
   if (kind === "sold") return key + (val ? T(" vendido") : T(" não vendido"));
   if (kind === "held") return key + (val ? T(" com o amigo") : T(" não está com o amigo"));
+  if (kind === "got") { const [n, dr] = key.split("|"); return dr + " · R" + n + (val ? T(": tenho") : T(": não tenho")); }
   return key;
 }
 function setMark(kind, key, val) {
@@ -6489,32 +6627,53 @@ function render() {
 
 /* ---------- Meus droids neste caminho ---------- */
 let mineRows = [];
+// Filtro por marco: até que renascimento contar; "12 primeiros" são os 12 primeiros droids pedidos no caminho.
+const MINE_LIM = { r12: 12, r30: 30, r40: 40 };
+function mineStats() {
+  const lim = Math.min(state.target, MINE_LIM[prefs.mineF] || state.target), seen = new Map();
+  REBIRTHS.slice(0, lim).forEach(([, reqs]) => { for (const [x, t] of reqs) { const o = seen.get(x) || { max: -1, n: 0 }; o.max = Math.max(o.max, t); o.n++; seen.set(x, o); } });
+  if (prefs.mineF === "f12") { const keep = new Set([...seen.keys()].slice(0, 12)); for (const k of [...seen.keys()]) if (!keep.has(k)) seen.delete(k); }
+  return seen;
+}
 function renderMine() {
   const box = $("mine-list"); box.textContent = ""; mineRows = [];
-  const seen = new Map();
-  REBIRTHS.slice(0, state.target).forEach(([, reqs]) => { for (const [d, t] of reqs) { const o = seen.get(d) || { max: -1, n: 0 }; o.max = Math.max(o.max, t); o.n++; seen.set(d, o); } });
-  for (const [d, o] of seen) {
-    const row = el("div", "mine-row"), head = el("div", "mine-head");
-    head.append(el("span", "dname", d), el("span", "type", (o.n === 1 ? T("1 pedido") : o.n + T(" pedidos")) + T(" · até ")), tierTag(o.max));
-    const sel = haveSelect(d, "mine-have-" + slug(d)), loc = whereSelect(d, "mine-loc-" + slug(d));
+  const seen = new Set();
+  REBIRTHS.slice(0, state.target).forEach(([, reqs]) => { for (const [x] of reqs) seen.add(x); });
+  for (const x of seen) {
+    const row = el("div", "mine-row"), head = el("div", "mine-head"), type = el("span", "type"), tag = el("span");
+    head.append(el("span", "dname", x), type, tag);
+    const sel = haveSelect(x, "mine-have-" + slug(x)), loc = whereSelect(x, "mine-loc-" + slug(x));
     const ctl = el("div", "mine-ctl"); ctl.append(sel._wrap, loc._wrap);
     const st = el("span", "status");
     row.append(head, ctl, st); box.append(row);
-    if (!selects.has(d)) selects.set(d, []); selects.get(d).push(sel);
-    if (!locSelects.has(d)) locSelects.set(d, []); locSelects.get(d).push(loc);
-    mineRows.push({ d, max: o.max, st });
+    if (!selects.has(x)) selects.set(x, []); selects.get(x).push(sel);
+    if (!locSelects.has(x)) locSelects.set(x, []); locSelects.get(x).push(loc);
+    mineRows.push({ d: x, max: -1, n: 0, st, row, type, tag });
   }
 }
 function updateMine() {
-  let ready = 0;
+  setSeg("mine-f", prefs.mineF);
+  const stats = mineStats();
+  let ready = 0, shown = 0;
   for (const r of mineRows) {
+    const o = stats.get(r.d);
+    r.row.hidden = !o;
+    if (!o) continue;
+    shown++;
+    if (r.max !== o.max || r.n !== o.n) {
+      r.max = o.max; r.n = o.n;
+      r.type.textContent = (o.n === 1 ? T("1 pedido") : o.n + T(" pedidos")) + T(" · até ");
+      r.tag.textContent = ""; r.tag.append(tierTag(o.max));
+    }
     const h = haveOf(r.d), ok = h >= r.max && locOf(r.d) !== 1;
     if (ok) ready++;
     r.st.className = "status" + (ok ? " good" : "");
     r.st.textContent = ok ? T("Pronto para todos os pedidos") : h < 0 ? T("Falta conseguir") : h >= r.max ? T("Variante certa, mas é projeto: monte para contar") : T("Falta subir para ") + tierName(r.max);
   }
-  $("mine-sum").textContent = mineRows.length + T(" droids pedidos · ") + ready + T(" prontos na variante máxima");
+  const fb = document.querySelector('#mine-f [aria-pressed="true"]');
+  $("mine-sum").textContent = shown + T(" droids pedidos · ") + ready + T(" prontos na variante máxima") + (prefs.mineF !== "all" && fb ? " · " + fb.textContent : "");
 }
+onSeg("mine-f", v => { prefs.mineF = v; prefs.touched = true; savePrefs(); updateMine(); });
 
 /* ---------- Plano de chips ---------- */
 // Na ordem dos renascimentos que faltam: desconta os concluídos, o que você já tem e os pedidos cobertos por fusão.
@@ -6658,6 +6817,7 @@ function renderFriend() {
   });
 }
 function jumpTo(n) {
+  if (prefs.renSimple) { simpleJump(n); return; }
   const c = cards.find(x => x.n === n);
   if (!c) return;
   if (!cardOpen(n)) { renManual.set(n, true); update(); }
@@ -6754,6 +6914,9 @@ function update() {
     c.node.hidden = !(matched && modeOk) || hideIt;
     if (!c.node.hidden) visible++;
   }
+  $("ren-fold").hidden = prefs.renSimple;
+  if (prefs.renSimple) { for (const c of cards) c.node.hidden = true; const r = renderSimple(shown); visible = r.visible; hiddenDone = r.hiddenDone; }
+  else $("slist").hidden = true;
   $("empty").hidden = visible > 0;
   $("hidden-note").hidden = !hiddenDone;
   $("hidden-note").textContent = hiddenDone === 1 ? T("1 renascimento concluído oculto.") : hiddenDone + T(" renascimentos concluídos ocultos.");
@@ -6807,6 +6970,136 @@ function update() {
   if (stkRows.size) updateStk();
   updateHome();
 }
+/* ---------- Renascimentos: exibição simplificada (v0.9.1) ---------- */
+// Uma linha por nível: créditos, três cards de droid (raridade, variante pedida, adesivo do próximo pedido ou VND,
+// selo da variante mais alta pedida depois) e o botão ✓ que conclui o nível e marca os três droids como possuídos.
+const sOpen = new Set();   // níveis concluídos abertos para ver os droids
+const gotKey = (n, d) => n + "|" + d;
+function simpleSticker(a) {
+  if (!a.next) {
+    const s = el("span", "rs-stk vnd", T("VND"));
+    s.title = T("Nenhum renascimento seguinte até a sua meta pede este droid: pode vender depois deste.");
+    return s;
+  }
+  const s = el("span", "rs-stk " + tierClass(a.next.t), "R" + a.next.n);
+  s.title = T("Volta no renascimento ") + a.next.n + T(" em ") + tierName(a.next.t);
+  return s;
+}
+function simpleCard(n, d, need, isDone) {
+  const a = adviceFor(d, n, state.target), rs = reqState(d, need), got = !!state.got[gotKey(n, d)];
+  const have = isDone || got || rs.ok;
+  const c = el("button", "rs-card" + (have ? " have" : "")); c.type = "button";
+  c.setAttribute("aria-pressed", String(have));
+  const nm = el("span", "rs-nm");
+  nm.append(el("span", "rs-name", d));
+  if (CAT.get(d) && CAT.get(d).kind === "fusion") nm.append(fusIcon());
+  const rr = RARITY[d];
+  if (rr != null) { const r = el("span", "rs-rar", RARITY_NAMES[rr]); r.style.color = "var(" + RCOLOR[rr] + ")"; nm.append(r); }
+  const vt = el("span", "rs-vt " + tierClass(need)); vt.append(el("span", "", tierName(need)));
+  const vl = el("span", "rs-var"); vl.append(vt, simpleSticker(a));
+  c.append(nm, vl);
+  // Selo da variante mais alta: só quando um pedido depois do próximo é maior que ele.
+  const later = requestsOf(d, state.target).filter(r => r.n > n);
+  if (later.length > 1) {
+    const m = later.reduce((b, r) => r.t > b.t ? r : b, later[0]);
+    if (m.t > later[0].t) {
+      const mx = el("span", "rs-max " + tierClass(m.t));
+      mx.append(el("b", "", "↑ "), document.createTextNode(tierName(m.t) + " R" + m.n));
+      mx.title = T("Variante mais alta pedida depois: ") + tierName(m.t) + T(" no renascimento ") + m.n;
+      c.append(mx);
+    }
+  }
+  c.title = isDone ? T("Renascimento concluído") : rs.ok && !got ? T("Pronto no Inventário") : got ? T("Marcado como tenho. Toque para desmarcar.") : T("Toque para marcar que você tem este droid");
+  c.addEventListener("click", () => {
+    if (isDone) { toast(T("Renascimento concluído. Para mudar, desmarque a conclusão no botão ✓.")); return; }
+    if (rs.ok && !got) { toast(T("Já está no Inventário na variante pedida.")); return; }
+    setMark("got", gotKey(n, d), got ? null : true);
+  });
+  return { node: c, have };
+}
+function simpleDone(n) {
+  const reqs = REBIRTHS[n - 1][1];
+  undoable(cur, T("Renascimento ") + (n - 1) + " → " + n + T(" concluído."), st => {
+    for (const [d] of reqs) st.got[gotKey(n, d)] = true;
+    for (let i = 1; i <= n; i++) st.done[String(i)] = true;
+  });
+  if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) { /* sem vibração */ } }
+}
+// Receita de cada fusão pedida e, para os outros droids, as fusões que valem pelo pedido deles.
+function simpleFusLine(reqs) {
+  const parts = [], seen = new Set(); let recipes = 0;
+  for (const [x] of reqs) {
+    const c = CAT.get(x);
+    if (!c || c.kind !== "fusion") continue;
+    const p = el("span", "rs-fp"); p.append(fusIcon(), el("b", "", x), document.createTextNode(" = " + c.items.join(" + ")));
+    parts.push(p); recipes++;
+  }
+  // Para os outros droids: as fusões que valem pelo pedido de cada um (as montadas neste caminho em verde).
+  for (const [x] of reqs) {
+    if (seen.has(x)) continue; seen.add(x);
+    const fs = fusionsUsing(x);
+    if (!fs.length) continue;
+    const p = el("span", "rs-fp"); p.append(fusIcon(), el("b", "", x + ":"));
+    fs.forEach((f, i) => {
+      if (i) p.append(document.createTextNode(", "));
+      const t = state.fus[f];
+      if (t != null) { const s = el("span", "on", f + " (" + tierName(t) + ")"); s.title = T("Fusão montada neste caminho"); p.append(s); }
+      else p.append(document.createTextNode(f));
+    });
+    parts.push(p);
+  }
+  if (!parts.length) return null;
+  const line = el("div", "rs-fus");
+  line.append(...parts.slice(0, recipes));
+  if (parts.length > recipes) line.append(el("span", "rs-fl", T("Fusões que servem: ")), ...parts.slice(recipes));
+  return line;
+}
+function renderSimple(shown) {
+  const box = $("slist"); box.hidden = false; box.textContent = "";
+  const next = nextRebirth();
+  let visible = 0, hiddenDone = 0;
+  REBIRTHS.slice(0, state.target).forEach(([credits, reqs], i) => {
+    const n = i + 1, isDone = !!state.done[n];
+    const matched = !view.q || reqs.some(([d]) => norm(d).includes(view.q) || fusionsUsing(d).some(f => norm(f).includes(view.q)));
+    if (!matched || !(view.mode === "all" || n === shown)) return;
+    if (prefs.hideDone && isDone) { hiddenDone++; return; }
+    visible++;
+    if (isDone && !sOpen.has(n)) {
+      const b = el("button", "rs-done"); b.type = "button"; b.id = "s" + n;
+      b.append(el("span", "rs-ok", "✓"), el("b", "", "R" + n), el("span", "", cr(credits) + " · " + T("concluído")), el("small", "", T("toque para ver")));
+      b.addEventListener("click", () => { sOpen.add(n); update(); });
+      box.append(b); return;
+    }
+    const row = el("div", "rs-row" + (isDone ? " done" : n === next ? " now" : "")); row.id = "s" + n;
+    const lv = el(isDone ? "button" : "div", "rs-lv");
+    lv.append(el("b", "", "R" + n), el("span", "", cr(credits)));
+    if (isDone) { lv.type = "button"; lv.title = T("Recolher"); lv.addEventListener("click", () => { sOpen.delete(n); update(); }); }
+    row.append(lv);
+    let all = true;
+    for (const [d, need] of reqs) { const c = simpleCard(n, d, need, isDone); if (!c.have) all = false; row.append(c.node); }
+    const go = el("button", "rs-go" + (isDone ? " on" : all ? " all" : "")); go.type = "button";
+    go.textContent = "✓";
+    const lvl = (n - 1) + " → " + n;
+    go.setAttribute("aria-label", isDone ? T("Desmarcar a conclusão do renascimento ") + lvl : T("Concluir o renascimento ") + lvl);
+    go.title = isDone ? T("Concluído. Toque para desmarcar.") : T("Concluir: marca os três droids como possuídos.");
+    go.addEventListener("click", () => { if (isDone) { sOpen.delete(n); setDone(n, false); } else simpleDone(n); });
+    row.append(go);
+    const fl = simpleFusLine(reqs); if (fl) row.append(fl);
+    box.append(row);
+  });
+  return { visible, hiddenDone };
+}
+function simpleJump(n) {
+  if (view.q || (view.mode === "next" ? false : prefs.hideDone && state.done[n])) {
+    view.q = ""; $("q").value = "";
+    if (prefs.hideDone && state.done[n]) { prefs.hideDone = false; $("hide-done").checked = false; savePrefs(); }
+  }
+  if (view.mode === "next") view.focus = n;
+  update();
+  const r = $("s" + n); if (r) r.scrollIntoView({ block: "start" });
+}
+onSeg("ren-mode", v => { prefs.renSimple = v === "simple"; prefs.touched = true; savePrefs(); update(); });
+setSeg("ren-mode", prefs.renSimple ? "simple" : "full");
 function refreshCount(s) {
   const n = Object.keys(s.state.done).length;
   const id = Number(s.docId.slice(5));
@@ -7434,13 +7727,14 @@ function buildAlm() {
 // A cada versão: troque NEWS.v e os itens. O adesivo NOVO some da aba depois de aberta;
 // nas partes que mudaram, ele fica até a próxima versão. O card do Início some ao dispensar.
 const NEWS = {
-  v: "0.9",
+  v: "0.9.1",
   items: [
-    { tab: "alm", text: T("Almanaque: Guia para chegar mais rápido ao Super Renascimento, custo e renda de cada droid e as seções Chips das fusões, Estação de Chips, Cristais Kyber e Super Renascimento.") },
-    { tab: "home", text: T("Abas preferidas: escolha quais abas ficam na barra e em que ordem, em Mais › Personalizar abas. Início é sempre a primeira.") },
-    { tab: "home", text: T("No Site, a barra de abas fica presa no topo ao rolar a página.") },
+    { tab: "ren", text: T("Renascimentos simplificado: uma linha por nível, com os créditos, a variante pedida, a raridade e um adesivo que diz se o droid pode ser vendido ou em que nível volta. Toque no droid para marcar que tem e no ✓ para concluir o nível.") },
+    { tab: "ren", text: T("Em cada renascimento, uma linha com a receita das fusões pedidas e as fusões que servem para os droids daquele nível.") },
+    { tab: "ren", text: T("Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).") },
+    { tab: "fla", text: T("Folha do Scourgedex para imprimir: baixe o PDF no Controle Flagelo, com 16 colunas para marcar as entregas de cada prestígio.") },
   ],
-  marks: ["#pane-alm h1", "#alm-guia > summary h2", "#alm-custo > summary h2"],
+  marks: ["#ren-mode", "#ren-mine summary h2", ".fla-print a"],
 };
 const NEWS_TABS = [...new Set(NEWS.items.map(i => i.tab))].filter(t => t !== "home");
 const newTag = () => { const s = el("span", "new-tag", T("Novo")); s.title = T("Novidade desta versão"); return s; };
@@ -7703,7 +7997,7 @@ $("copy-code").addEventListener("click", () => {
 /* ================= Versões ================= */
 // Versão da ilha (jogo) para a qual os dados estão atualizados, e versão desta ferramenta.
 const GAME_VERSION = "v1.42.0", GAME_DATE = "04/12/2026";
-const SITE_VERSION = IN_CLAUDE ? T("Pré v0.9 Beta") : "v0.9 Beta";
+const SITE_VERSION = IN_CLAUDE ? T("Pré v0.9.1 Beta") : "v0.9.1 Beta";
 
 /* ---------- Seletor de idioma ---------- */
 async function setLang(v) {

@@ -2,7 +2,7 @@
 
 Ferramenta de fã para a ilha **Star Wars: Droid Tycoon** do Fortnite (código da ilha `7865-8305-9184`, criada por FOAD). Disponível em português (PT), inglês (EN) e espanhol (ES). Feita por Master Djinn.
 
-- **Versão do site:** v0.9 Beta
+- **Versão do site:** v0.9.1 Beta
 - **Dados atualizados para a ilha:** v1.42.0, de 04/12/2026
 
 Tudo roda numa página só, sem cadastro. A barra começa com **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**, e cada pessoa pode escolher as abas preferidas e a ordem delas (Início é sempre a primeira):
@@ -11,7 +11,7 @@ Tudo roda numa página só, sem cadastro. A barra começa com **Início, Droidex
 - **Busca única:** um campo no topo procura o droid em todas as abas e leva direto a ele.
 - **Droidex:** marque as variantes que você já fez de cada um dos 112 droids, como no Droidex do jogo (Padrão a Estelar, as cinco cores de Kyber e Flagelo). A estrela ao lado do nome marca o droid como impecável. Também dá para ler prints do Droidex do jogo.
 - **Renascimentos:** os 50 renascimentos de cada um dos 6 caminhos, com a variante pedida (inclusive a cor do Kyber), os Cristais Nova de cada nível, os chips que faltam, o plano de chips, o botão de Super Renascimento, onde o droid volta a ser pedido, as fusões que valem por ele e o que já pode ser vendido.
-- **Controle Flagelo:** os 101 espaços do Scourgedex em 5 páginas: um toque marca o droid como entregue. A parte Fusões Flagelo organiza cada receita com caixas de Flagelo, Estelar e Kyber, a sugestão do plano mais barato e o aviso de pronta para fundir. Também tem os marcos, o contador de prestígios e a leitura de prints.
+- **Controle Flagelo:** os 101 espaços do Scourgedex em 5 páginas: um toque marca o droid como entregue. A parte Fusões Flagelo organiza cada receita com caixas de Flagelo, Estelar e Kyber, a sugestão do plano mais barato e o aviso de pronta para fundir. Também tem os marcos, o contador de prestígios e a leitura de prints. Para quem prefere papel, a aba tem um botão para baixar a folha de entregas em PDF (5 páginas, 16 colunas, uma por prestígio).
 - **Em Mais:**
   - **Inventário:** a base vaga por vaga (setores, saguão, fusões e projetos), com etiquetas curtas e venda por vaga.
   - **Fusões:** as 28 receitas, com ingredientes separados, fusões fabricadas e favoritas.
@@ -35,10 +35,16 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 ## Arquivos
 
 - `index.html`: a página inteira.
+- `scourgedex-entregas.pdf`: folha do Scourgedex para imprimir, baixada pelo botão do Controle Flagelo.
 - `manifest.webmanifest`, `sw.js` e a pasta `icons/`: instalação como app e uso sem internet.
 
 ## Novidades
 
+- **v0.9.1 Beta:**
+  - **Renascimentos simplificado** (padrão; troque em "Simplificado / Completo" na barra de filtros): uma linha por nível com os créditos, a variante pedida e a raridade de cada droid, o adesivo "VND" ou o próximo nível em que ele volta e o selo da variante máxima. Toque no droid para marcar que tem e no ✓ para concluir o nível.
+  - Em cada renascimento, a receita das fusões pedidas e as fusões que servem para os droids daquele nível.
+  - **Meus droids neste caminho** com filtros por marco: Todos, 12 primeiros droids e até os renascimentos 12, 30 e 40.
+  - **Folha do Scourgedex para imprimir:** botão no Controle Flagelo para baixar o PDF, com a sigla da função de cada droid, a receita das fusões e 16 colunas, uma por prestígio.
 - **v0.9 Beta:**
   - **Abas preferidas:** em Mais › Personalizar abas, escolha quais abas ficam na barra e em que ordem. Início é sempre a primeira. No App cabem 3 preferidas; no Site, até 6. As outras ficam em Mais, com as "Em breve" no fim.
   - **No Site, a barra de abas fica presa no topo** ao rolar a página, numa versão compacta.

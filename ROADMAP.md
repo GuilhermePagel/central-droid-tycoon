@@ -1,6 +1,6 @@
 # Roadmap: Central Droid Tycoon
 
-Versão atual: **v0.9 Beta**, com dados da ilha v1.42.0.
+Versão atual: **v0.9.1 Beta**, com dados da ilha v1.42.0.
 
 ## v0.5 Beta: concluída em 01/12/2026
 
@@ -138,6 +138,21 @@ Versão atual: **v0.9 Beta**, com dados da ilha v1.42.0.
 - [x] Guia: regra do ritmo, metas por fase, Nova Shop por custo-benefício, icônicos e Scourge Prime, rotina de cada corrida.
 - [x] Custo e renda por droid: grade no estilo do Droidex com tabela de variantes (Compra, Renda/s, Tempo de montagem, Chips/min, Perk de companheiro).
 - [x] Chips das fusões (seguem a raridade), Estação de Chips, Cristais Kyber e Super Renascimento.
+
+## v0.9.1 Beta: pronta em 11/12/2026
+
+### Renascimentos simplificado
+- [x] Uma linha por nível, com os créditos abaixo do número do renascimento.
+- [x] Card de cada droid com raridade, variante pedida e adesivo: "VND" ou o próximo nível em que ele volta, na cor da variante pedida lá.
+- [x] Selo com a variante mais alta pedida mais adiante.
+- [x] Tocar no droid marca "tenho"; o botão ✓ da linha conclui o nível, marca os três droids e recolhe a linha.
+- [x] Receita das fusões pedidas e fusões que servem, dentro de cada renascimento.
+
+### Meus droids neste caminho
+- [x] Filtros por marco: Todos, 12 primeiros droids e até os renascimentos 12, 30 e 40.
+
+### Controle Flagelo
+- [x] Folha do Scourgedex em PDF para imprimir, com 16 colunas (uma por prestígio), sigla da função e receita das fusões.
 
 ## v1.0 Beta: próxima versão
 
