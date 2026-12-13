@@ -2,7 +2,7 @@
 
 Ferramenta de fã para a ilha **Star Wars: Droid Tycoon** do Fortnite (código da ilha `7865-8305-9184`, criada por FOAD). Disponível em português (PT), inglês (EN) e espanhol (ES). Feita por Master Djinn.
 
-- **Versão do site:** v0.9.1 Beta
+- **Versão do site:** v0.9.2 Beta
 - **Dados atualizados para a ilha:** v1.42.0, de 04/12/2026
 
 Tudo roda numa página só, sem cadastro. A barra começa com **Início, Droidex, Renascimentos, Controle Flagelo** e **Mais**, e cada pessoa pode escolher as abas preferidas e a ordem delas (Início é sempre a primeira):
@@ -40,6 +40,9 @@ Limpar os dados do navegador apaga o progresso. Faça backup de vez em quando.
 
 ## Novidades
 
+- **v0.9.2 Beta:**
+  - **Renascimentos simplificado mais compacto:** no celular, cada droid ocupa uma linha só, e cada nível mostra ao lado dos créditos os droids prontos e os chips que faltam. No computador, o selo da variante máxima fica dentro do card.
+  - **Adesivos que marcam:** toque no adesivo do próximo pedido ou no selo da variante máxima para marcar que já tem o droid naquele renascimento e nos pedidos do meio que essa variante cobre.
 - **v0.9.1 Beta:**
   - **Renascimentos simplificado** (padrão; troque em "Simplificado / Completo" na barra de filtros): uma linha por nível com os créditos, a variante pedida e a raridade de cada droid, o adesivo "VND" ou o próximo nível em que ele volta e o selo da variante máxima. Toque no droid para marcar que tem e no ✓ para concluir o nível.
   - Em cada renascimento, a receita das fusões pedidas e as fusões que servem para os droids daquele nível.

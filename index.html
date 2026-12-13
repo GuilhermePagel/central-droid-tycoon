@@ -307,31 +307,38 @@ details.fold-tier > summary .fold-btn, details.fold-tier > summary .only { font:
 
 .list { display: grid; gap: 14px; }
 
-/* Renascimentos simplificado (v0.9.1) */
+/* Renascimentos simplificado (v0.9.1, compacto na v0.9.2) */
 .slist { display: grid; gap: 10px; }
 .slist[hidden] { display: none; }
-.rs-row { display: grid; grid-template-columns: 58px repeat(3, minmax(0, 1fr)) 44px; gap: 8px; align-items: stretch; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 10px 10px; scroll-margin-top: calc(var(--navh, 0px) + 12px); }
+.rs-row { display: grid; grid-template-columns: 66px repeat(3, minmax(0, 1fr)) 44px; gap: 8px; align-items: stretch; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; scroll-margin-top: calc(var(--navh, 0px) + 12px); }
 .rs-row.now { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.rs-lv { display: grid; align-content: center; justify-items: center; gap: 3px; text-align: center; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; }
+.rs-lv { display: grid; align-content: center; justify-items: center; gap: 3px; text-align: center; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; min-width: 0; }
 button.rs-lv { cursor: pointer; }
 .rs-lv b { font: 700 17px/1 var(--mono); }
 .rs-lv span { font-size: 12.5px; color: var(--muted); }
-.rs-card { position: relative; display: grid; gap: 5px; align-content: center; min-width: 0; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 8px 10px; color: var(--ink); cursor: pointer; font: inherit; }
-.rs-card:hover { border-color: var(--accent); }
+.rs-lv .rs-st { font-size: 11.5px; line-height: 1.3; }
+.rs-lv .rs-st.ok { color: var(--ok); font-weight: 600; }
+.rs-card { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm mx" "vt stk"; gap: 5px 6px; align-content: center; align-items: center; min-width: 0; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 8px 10px; color: var(--ink); cursor: pointer; font: inherit; }
+.rs-card:hover, .rs-card:focus-visible { border-color: var(--accent); }
 .rs-card.have { border: 1.5px solid var(--ok); background: var(--ok-bg); }
-.rs-nm { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.rs-nm { grid-area: nm; display: flex; align-items: center; gap: 5px; min-width: 0; }
 .rs-name { font: 600 14px/1.25 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .rs-card.have .rs-name::before { content: "✓ "; color: var(--ok); }
 .rs-nm .fz-ico { margin-left: 0; width: 16px; height: 16px; flex: none; }
 .rs-rar { font-size: 11px; font-weight: 600; white-space: nowrap; flex: none; }
-.rs-var { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.rs-vt { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; font-size: 12.5px; color: var(--muted); }
+.rs-vt { grid-area: vt; display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 12.5px; color: var(--muted); }
 .rs-vt::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
 .rs-vt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.rs-stk { flex: none; font: 700 11px/1.25 var(--mono); padding: 1px 6px; border-radius: 999px; border: 1.5px solid var(--dot); color: color-mix(in srgb, var(--dot) 72%, var(--ink)); background: color-mix(in srgb, var(--dot) 16%, var(--panel)); white-space: nowrap; }
+.rs-stk, .rs-max { font: 700 11px/1.25 var(--mono); padding: 2px 7px; border-radius: 999px; border: 1.5px solid var(--dot); color: color-mix(in srgb, var(--dot) 72%, var(--ink)); background: color-mix(in srgb, var(--dot) 16%, var(--panel)); white-space: nowrap; justify-self: end; }
+.rs-stk { grid-area: stk; }
+.rs-max { grid-area: mx; display: inline-flex; gap: 3px; align-items: center; max-width: 100%; overflow: hidden; }
+.rs-max .vn { display: none; font-weight: 600; }
+@container (min-width: 230px) { .rs-max .vn { display: inline; } }
+.rs-stk[role="button"], .rs-max[role="button"] { cursor: pointer; }
+.rs-stk[role="button"]:hover, .rs-max[role="button"]:hover { filter: brightness(1.2); outline: 1px solid var(--dot); }
 .rs-stk.t3, .rs-max.t3 { border-color: #9a55d0; background: var(--panel); color: #9a55d0; }
 .rs-stk.vnd { border: 1.5px dashed var(--muted); color: var(--muted); background: transparent; }
-.rs-max { position: absolute; top: -10px; left: 10px; max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 999px; border: 1px solid var(--dot); background: var(--panel); color: color-mix(in srgb, var(--dot) 72%, var(--ink)); }
+.rs-stk.got, .rs-max.got { box-shadow: 0 0 0 2px var(--ok); }
 .rs-go { width: 40px; height: 40px; align-self: center; justify-self: center; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--muted); font-size: 18px; font-weight: 700; cursor: pointer; padding: 0; }
 .rs-go:hover { border-color: var(--ok); color: var(--ok); }
 .rs-go.all { border-color: var(--ok); color: var(--ok); background: var(--ok-bg); }
@@ -341,10 +348,13 @@ button.rs-lv { cursor: pointer; }
 .rs-done small { margin-left: auto; font-size: 12px; }
 .rs-ok { color: var(--ok); font-weight: 700; }
 @media (max-width: 600px) {
-  .rs-row { grid-template-columns: minmax(0, 1fr) 44px; row-gap: 14px; }
-  .rs-lv { grid-column: 1; grid-row: 1; display: flex; align-items: baseline; justify-content: flex-start; gap: 10px; }
-  .rs-go { grid-column: 2; grid-row: 1; }
-  .rs-card { grid-column: 1 / -1; }
+  .rs-row { grid-template-columns: minmax(0, 1fr) 40px; gap: 6px; padding: 8px; }
+  .rs-lv { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 2px 10px; padding-left: 4px; }
+  .rs-lv .rs-st { font-size: 12.5px; }
+  .rs-go { grid-column: 2; grid-row: 1; width: 36px; height: 36px; }
+  .rs-card { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) auto auto; grid-template-areas: "nm vt mx stk"; gap: 6px; padding: 7px 8px 7px 10px; }
+  .rs-vt { justify-self: end; }
+  .rs-max .vn { display: none; }
 }
 .card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 12px; scroll-margin-top: 70px; min-width: 0; }
 .card.now { border-top-color: var(--accent); }
@@ -1724,7 +1734,7 @@ h1 .new-tag { font-size: 11px; margin-left: 8px; }
   <footer class="site-foot">
     <p class="support foot-support"><span>Estas ferramentas são feitas, revisadas, atualizadas e mantidas de graça. Para apoiar o criador, use o código <b>themasterdjinn</b> na Loja de Itens do Fortnite.</span><button type="button" class="icon-btn copy-creator" aria-label="Copiar o código themasterdjinn" title="Copiar o código themasterdjinn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></p>
     <span id="privacy">Suas marcações são privadas: só a sua conta vê.</span>
-    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.9.1 Beta</span></span>
+    <span>Central Droid Tycoon · Master Djinn · <span class="site-ver" id="site-ver" title="Versão desta ferramenta, não do jogo">Versão do site: Pré v0.9.2 Beta</span></span>
   </footer>
 </div>
 
@@ -2936,7 +2946,15 @@ const I18N = {
 "Fusões que servem: ": "Fusions that work: ",
 "Fusão montada neste caminho": "Fusion built on this path",
 "Em cada renascimento, uma linha com a receita das fusões pedidas e as fusões que servem para os droids daquele nível.": "In each rebirth, a line with the recipe of the requested fusions and the fusions that work for the droids of that level.",
-"Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).": "My droids on this path: milestone filters (first 12 droids and up to rebirths 12, 30 and 40)."
+"Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).": "My droids on this path: milestone filters (first 12 droids and up to rebirths 12, 30 and 40).",
+": tenho em ": ": owned as ",
+", marcado até o R": ", marked up to R",
+": desmarcado até o R": ": unmarked up to R",
+". Toque para marcar que já tem nessa variante.": ". Tap to mark that you already own it in this variant.",
+"Versão do site: Pré v0.9.2 Beta": "Site version: Pre v0.9.2 Beta",
+"Pré v0.9.2 Beta": "Pre v0.9.2 Beta",
+"Renascimentos simplificado mais compacto: no celular, cada droid numa linha só, e o nível mostra os droids prontos e os chips que faltam.": "More compact simple rebirths view: on phones, each droid fits in one line, and each level shows the ready droids and the chips still needed.",
+"Toque no adesivo do próximo pedido ou no selo da variante máxima para marcar que já tem o droid nesse renascimento (e nos do meio).": "Tap the next-request sticker or the highest-variant badge to mark that you already own the droid for that rebirth (and the ones in between)."
 },
 "es": {
 "Versão da ilha no Fortnite para a qual os dados desta página estão atualizados": "Versión de la isla de Fortnite con la que están actualizados los datos de esta página",
@@ -4128,7 +4146,15 @@ const I18N = {
 "Fusões que servem: ": "Fusiones que sirven: ",
 "Fusão montada neste caminho": "Fusión montada en este camino",
 "Em cada renascimento, uma linha com a receita das fusões pedidas e as fusões que servem para os droids daquele nível.": "En cada renacimiento, una línea con la receta de las fusiones pedidas y las fusiones que sirven para los droids de ese nivel.",
-"Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).": "Mis droids en este camino: filtros por hito (12 primeros droids y hasta los renacimientos 12, 30 y 40)."
+"Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).": "Mis droids en este camino: filtros por hito (12 primeros droids y hasta los renacimientos 12, 30 y 40).",
+": tenho em ": ": lo tengo en ",
+", marcado até o R": ", marcado hasta R",
+": desmarcado até o R": ": desmarcado hasta R",
+". Toque para marcar que já tem nessa variante.": ". Toca para marcar que ya lo tienes en esta variante.",
+"Versão do site: Pré v0.9.2 Beta": "Versión del sitio: Pre v0.9.2 Beta",
+"Pré v0.9.2 Beta": "Pre v0.9.2 Beta",
+"Renascimentos simplificado mais compacto: no celular, cada droid numa linha só, e o nível mostra os droids prontos e os chips que faltam.": "Renacimientos simplificado más compacto: en el celular, cada droid en una sola línea, y el nivel muestra los droids listos y los chips que faltan.",
+"Toque no adesivo do próximo pedido ou no selo da variante máxima para marcar que já tem o droid nesse renascimento (e nos do meio).": "Toca la etiqueta del próximo pedido o el sello de la variante máxima para marcar que ya tienes el droid en ese renacimiento (y en los del medio)."
 }
 };
 const LANGS = { pt: "pt-BR", en: "en-US", es: "es" };
@@ -6985,10 +7011,26 @@ function simpleSticker(a) {
   s.title = T("Volta no renascimento ") + a.next.n + T(" em ") + tierName(a.next.t);
   return s;
 }
+// Pedidos do droid entre este nível e "upto" que a variante t cobre (os não concluídos).
+function aheadReqs(d, n, upto, t) { return requestsOf(d, state.target).filter(r => r.n >= n && r.n <= upto && meets(t, r.t) && !state.done[r.n]); }
+// Tocar num adesivo marca "tenho" no renascimento dele (e nos pedidos do meio que essa variante cobre); de novo, desmarca os futuros.
+function markAhead(d, n, upto, t) {
+  const list = aheadReqs(d, n, upto, t);
+  if (!list.length) { toast(T("Renascimento concluído. Para mudar, desmarque a conclusão no botão ✓.")); return; }
+  const on = !state.got[gotKey(upto, d)];
+  const lab = on ? d + T(": tenho em ") + tierName(t) + T(", marcado até o R") + upto + "." : d + T(": desmarcado até o R") + upto + ".";
+  undoable(cur, lab, st => { for (const r of list) { if (on) st.got[gotKey(r.n, d)] = true; else if (r.n > n) delete st.got[gotKey(r.n, d)]; } });
+}
+function stickerBtn(s, fn) {
+  s.setAttribute("role", "button"); s.tabIndex = 0;
+  s.addEventListener("click", e => { e.stopPropagation(); fn(); });
+  s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); fn(); } });
+  return s;
+}
 function simpleCard(n, d, need, isDone) {
   const a = adviceFor(d, n, state.target), rs = reqState(d, need), got = !!state.got[gotKey(n, d)];
   const have = isDone || got || rs.ok;
-  const c = el("button", "rs-card" + (have ? " have" : "")); c.type = "button";
+  const c = el("div", "rs-card" + (have ? " have" : "")); c.setAttribute("role", "button"); c.tabIndex = 0;
   c.setAttribute("aria-pressed", String(have));
   const nm = el("span", "rs-nm");
   nm.append(el("span", "rs-name", d));
@@ -6996,25 +7038,33 @@ function simpleCard(n, d, need, isDone) {
   const rr = RARITY[d];
   if (rr != null) { const r = el("span", "rs-rar", RARITY_NAMES[rr]); r.style.color = "var(" + RCOLOR[rr] + ")"; nm.append(r); }
   const vt = el("span", "rs-vt " + tierClass(need)); vt.append(el("span", "", tierName(need)));
-  const vl = el("span", "rs-var"); vl.append(vt, simpleSticker(a));
-  c.append(nm, vl);
+  c.append(nm, vt);
+  const stk = simpleSticker(a);
+  if (a.next) {
+    if (state.got[gotKey(a.next.n, d)]) stk.classList.add("got");
+    stk.title += T(". Toque para marcar que já tem nessa variante.");
+    stickerBtn(stk, () => markAhead(d, n, a.next.n, a.next.t));
+  }
   // Selo da variante mais alta: só quando um pedido depois do próximo é maior que ele.
   const later = requestsOf(d, state.target).filter(r => r.n > n);
   if (later.length > 1) {
     const m = later.reduce((b, r) => r.t > b.t ? r : b, later[0]);
     if (m.t > later[0].t) {
-      const mx = el("span", "rs-max " + tierClass(m.t));
-      mx.append(el("b", "", "↑ "), document.createTextNode(tierName(m.t) + " R" + m.n));
-      mx.title = T("Variante mais alta pedida depois: ") + tierName(m.t) + T(" no renascimento ") + m.n;
-      c.append(mx);
+      const mx = el("span", "rs-max " + tierClass(m.t) + (state.got[gotKey(m.n, d)] ? " got" : ""));
+      mx.append(el("b", "", "↑"), el("span", "vn", tierName(m.t)), document.createTextNode("R" + m.n));
+      mx.title = T("Variante mais alta pedida depois: ") + tierName(m.t) + T(" no renascimento ") + m.n + T(". Toque para marcar que já tem nessa variante.");
+      c.append(stickerBtn(mx, () => markAhead(d, n, m.n, m.t)));
     }
   }
+  c.append(stk);
   c.title = isDone ? T("Renascimento concluído") : rs.ok && !got ? T("Pronto no Inventário") : got ? T("Marcado como tenho. Toque para desmarcar.") : T("Toque para marcar que você tem este droid");
-  c.addEventListener("click", () => {
+  const act = () => {
     if (isDone) { toast(T("Renascimento concluído. Para mudar, desmarque a conclusão no botão ✓.")); return; }
     if (rs.ok && !got) { toast(T("Já está no Inventário na variante pedida.")); return; }
     setMark("got", gotKey(n, d), got ? null : true);
-  });
+  };
+  c.addEventListener("click", act);
+  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
   return { node: c, have };
 }
 function simpleDone(n) {
@@ -7075,8 +7125,11 @@ function renderSimple(shown) {
     lv.append(el("b", "", "R" + n), el("span", "", cr(credits)));
     if (isDone) { lv.type = "button"; lv.title = T("Recolher"); lv.addEventListener("click", () => { sOpen.delete(n); update(); }); }
     row.append(lv);
-    let all = true;
-    for (const [d, need] of reqs) { const c = simpleCard(n, d, need, isDone); if (!c.have) all = false; row.append(c.node); }
+    let all = true, nHave = 0;
+    for (const [d, need] of reqs) { const c = simpleCard(n, d, need, isDone); if (!c.have) all = false; else nHave++; row.append(c.node); }
+    const fc = cards.find(x => x.n === n), chips = isDone || !fc ? 0 : fc.chipTotal || 0;
+    const st = el("span", "rs-st" + (all ? " ok" : ""), isDone ? T("concluído") : nHave + "/3 droids" + (chips ? " · " + fmtInt(chips) + " chips" : ""));
+    lv.append(st);
     const go = el("button", "rs-go" + (isDone ? " on" : all ? " all" : "")); go.type = "button";
     go.textContent = "✓";
     const lvl = (n - 1) + " → " + n;
@@ -7727,14 +7780,12 @@ function buildAlm() {
 // A cada versão: troque NEWS.v e os itens. O adesivo NOVO some da aba depois de aberta;
 // nas partes que mudaram, ele fica até a próxima versão. O card do Início some ao dispensar.
 const NEWS = {
-  v: "0.9.1",
+  v: "0.9.2",
   items: [
-    { tab: "ren", text: T("Renascimentos simplificado: uma linha por nível, com os créditos, a variante pedida, a raridade e um adesivo que diz se o droid pode ser vendido ou em que nível volta. Toque no droid para marcar que tem e no ✓ para concluir o nível.") },
-    { tab: "ren", text: T("Em cada renascimento, uma linha com a receita das fusões pedidas e as fusões que servem para os droids daquele nível.") },
-    { tab: "ren", text: T("Meus droids neste caminho: filtros por marco (12 primeiros droids e até os renascimentos 12, 30 e 40).") },
-    { tab: "fla", text: T("Folha do Scourgedex para imprimir: baixe o PDF no Controle Flagelo, com 16 colunas para marcar as entregas de cada prestígio.") },
+    { tab: "ren", text: T("Renascimentos simplificado mais compacto: no celular, cada droid numa linha só, e o nível mostra os droids prontos e os chips que faltam.") },
+    { tab: "ren", text: T("Toque no adesivo do próximo pedido ou no selo da variante máxima para marcar que já tem o droid nesse renascimento (e nos do meio).") },
   ],
-  marks: ["#ren-mode", "#ren-mine summary h2", ".fla-print a"],
+  marks: ["#ren-mode"],
 };
 const NEWS_TABS = [...new Set(NEWS.items.map(i => i.tab))].filter(t => t !== "home");
 const newTag = () => { const s = el("span", "new-tag", T("Novo")); s.title = T("Novidade desta versão"); return s; };
@@ -7997,7 +8048,7 @@ $("copy-code").addEventListener("click", () => {
 /* ================= Versões ================= */
 // Versão da ilha (jogo) para a qual os dados estão atualizados, e versão desta ferramenta.
 const GAME_VERSION = "v1.42.0", GAME_DATE = "04/12/2026";
-const SITE_VERSION = IN_CLAUDE ? T("Pré v0.9.1 Beta") : "v0.9.1 Beta";
+const SITE_VERSION = IN_CLAUDE ? T("Pré v0.9.2 Beta") : "v0.9.2 Beta";
 
 /* ---------- Seletor de idioma ---------- */
 async function setLang(v) {

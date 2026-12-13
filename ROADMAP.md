@@ -1,6 +1,6 @@
 # Roadmap: Central Droid Tycoon
 
-Versão atual: **v0.9.1 Beta**, com dados da ilha v1.42.0.
+Versão atual: **v0.9.2 Beta**, com dados da ilha v1.42.0.
 
 ## v0.5 Beta: concluída em 01/12/2026
 
@@ -153,6 +153,13 @@ Versão atual: **v0.9.1 Beta**, com dados da ilha v1.42.0.
 
 ### Controle Flagelo
 - [x] Folha do Scourgedex em PDF para imprimir, com 16 colunas (uma por prestígio), sigla da função e receita das fusões.
+
+## v0.9.2 Beta: pronta em 13/12/2026
+
+### Renascimentos simplificado
+- [x] Layout compacto: no celular, cada droid numa linha só; o nível mostra créditos, droids prontos e chips que faltam ao lado do ✓.
+- [x] Selo da variante máxima dentro do card (com o nome da variante quando cabe).
+- [x] Tocar no adesivo do próximo pedido ou no selo da variante máxima marca "tenho" naquele renascimento e nos pedidos do meio que a variante cobre.
 
 ## v1.0 Beta: próxima versão
 
